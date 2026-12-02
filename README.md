@@ -10,6 +10,20 @@
 🎯 [A+B](https://www.acmicpc.net/problem/1000) · 백준 1000 · Bronze V
 
 **전민규** — · **최동영** —
+
+<details>
+<summary>오늘의 문제 힌트</summary>
+
+Java는 `Scanner.nextInt()`로 정수 두 개를 읽어보세요. Python은 `input().split()`으로 입력을 둘로 나누고 각각 정수로 바꿔보세요.
+
+</details>
+
+<details>
+<summary>지난 문제 보관함</summary>
+
+지난 문제는 다음 문제 공개 후 여기에 표시됩니다.
+
+</details>
 <!-- daily-problem:end -->
 
 매일 오전 8시(한국 시간)에 백준과 프로그래머스에서 번갈아 한 문제씩 공개합니다. 각자 폴더의 플랫폼 하위에 문제 번호가 포함된 파일을 올리면 풀이 링크가 표시됩니다.
