@@ -55,6 +55,9 @@ h1{font-size:clamp(1.05rem,3vw,1.4rem);letter-spacing:-.045em}
 .choice b{min-width:1.55rem;aspect-ratio:1;display:grid;place-items:center;background:#363f58;border-radius:4px;font-family:var(--mono)}
 .foot{margin-top:14px;align-items:flex-start;color:var(--quiet);font-size:.88rem}
 .foot ol{padding-left:25px}
+.game-reference{min-width:0;max-width:590px}
+.game-reference details+details{margin-top:8px}
+.game-reference details p{margin-top:8px}
 .foot-links a{color:var(--mint);padding:5px 0}
 summary{cursor:pointer}
 dialog{border:1px solid #595779;background:#191b2a;color:var(--text);border-radius:10px;width:min(calc(100% - 28px),500px);padding:0;box-shadow:0 20px 80px #000b}

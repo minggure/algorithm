@@ -77,27 +77,7 @@
 오늘의 문제나 지난 문제를 하나 풀어 행동권을 얻으세요.
 
 [🎮 플레이 화면 열기](https://minggure.github.io/algorithm/game/)
-
-<details>
-<summary>탐험 기록</summary>
-
-- [#1](https://github.com/minggure/algorithm/issues/1) 민규 · Java · 알이 환풍구에서 메트로놈처럼 통통 튀었다.
-
-</details>
 <!-- dungeon:end -->
-
-<details>
-<summary>조작법과 스토리</summary>
-
-정전된 실험실에서 발견한 알을 들고 지상으로 탈출하세요. 민규(Java)와 동영(Python)이 한 캐릭터를 번갈아 조종합니다.
-
-1. 공개된 오늘의 문제나 보관함의 문제를 풀어 올리면 **사람당 문제 하나에 행동권 1개**가 생깁니다. 준비 운동인 백준 2557번도 포함됩니다.
-2. **플레이 화면**에서 내 차례에 도트 장면 속 행동을 고르세요. GitHub에 커밋하면 두 사람의 공동 기록에 반영됩니다. 게임에서 GitHub에 연결한 경우 장면을 클릭하면 바로 저장됩니다.
-3. 둘 다 같은 문제를 풀면 **동기화 신호**가 생깁니다. 1개로 중계실을 열고, 3개로 선택 구역인 비밀 금고를 열 수 있습니다.
-
-도중에 챙긴 물건과 선택이 엔딩을 바꿉니다. 지난 문제를 뒤늦게 풀어도 행동권과 동기화 신호를 얻을 수 있습니다.
-
-</details>
 
 ## GitHub 프로필 잔디
 
@@ -113,12 +93,3 @@
 [![최동영의 GitHub 기여 그래프](./assets/contributions/ehdduddl-calendar.svg)](https://github.com/ehdduddl#contribution-graph)
 
 </details>
-
-## 풀이 올리는 법
-
-| 이름 | 사용 언어 | 파일 경로 예시 |
-| --- | --- | --- |
-| 전민규 | Java | `minggure/백준/Bronze/1000. A+B/Main.java` |
-| 최동영 | Python | `ehdduddl/백준/Bronze/1000. A+B/solution.py` |
-
-각자 폴더에 풀이를 커밋하고 `main`에 푸시하거나 PR을 병합하면 GitHub Actions가 출석표를 갱신합니다. 출석은 커밋 작성 시각의 한국 날짜로 기록합니다.

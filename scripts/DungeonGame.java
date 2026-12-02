@@ -75,7 +75,6 @@ class DungeonGame {
     }
 
     public static void main(String[] args) throws IOException {
-        String repository = System.getenv().getOrDefault("GITHUB_REPOSITORY", "minggure/algorithm");
         Map<String, Room> rooms = loadRooms();
         Expedition game = loadJournal(rooms);
         int[] credits = DailyProblem.dungeonCredits();
@@ -108,7 +107,7 @@ class DungeonGame {
         int end = original.indexOf(END);
         if (start < 0 || end < start) throw new IllegalStateException("Missing dungeon markers");
         String rendered = original.substring(0, start + START.length())
-            + "\n" + render(game, rooms, credits, repository) + "\n" + original.substring(end);
+            + "\n" + render(game, rooms, credits) + "\n" + original.substring(end);
         if (!rendered.equals(original)) Files.writeString(readme, rendered);
     }
 
@@ -153,9 +152,8 @@ class DungeonGame {
         return new Request(fields[0], player, Integer.parseInt(command.group(2)), command.group(3));
     }
 
-    private static String render(Expedition game, Map<String, Room> rooms, int[] credits, String repository) {
+    private static String render(Expedition game, Map<String, Room> rooms, int[] credits) {
         Room room = rooms.get(game.room);
-        String base = "https://github.com/" + repository;
         var lines = new ArrayList<String>();
         lines.add("![실험실 도트 장면](./assets/dungeon.png?v=" + game.turn + ")");
         lines.add("");
@@ -180,28 +178,6 @@ class DungeonGame {
             lines.add("");
             lines.add("[🎮 플레이 화면 열기](https://minggure.github.io/algorithm/game/)");
 
-        }
-        if (!game.entries.isEmpty()) {
-            lines.add("");
-            lines.add("<details>");
-            lines.add("<summary>탐험 기록</summary>");
-            lines.add("");
-            String former = "airlock";
-            for (Entry entry : game.entries) {
-                Request request = entry.request();
-                String result = entry.outcome().label;
-                if (entry.outcome() == Outcome.ACCEPTED) {
-                    Move move = rooms.get(former).moves().get(request.choice());
-                    result = move.result();
-                    former = move.next();
-                }
-                boolean legacy = request.ref().matches("[0-9]+");
-                String label = legacy ? "#" + request.ref() : request.ref().substring(0, 7);
-                lines.add("- [" + label + "](" + base + (legacy ? "/issues/" : "/commit/") + request.ref() + ") "
-                    + NAMES.get(request.player()) + " · " + result);
-            }
-            lines.add("");
-            lines.add("</details>");
         }
         return String.join("\n", lines);
     }
