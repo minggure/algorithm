@@ -9,7 +9,7 @@
 <tr><td colspan="2">
 <p><strong>2026-12-02 · 1/90일차</strong></p>
 <h3><a href="https://www.acmicpc.net/problem/10872">팩토리얼</a></h3>
-<p>백준 10872번 · Bronze V · 자정(KST)에 갱신</p>
+<p>백준 10872번 · Bronze V · 00시 갱신</p>
 </td></tr>
 <tr>
 <td width="50%"><strong>전민규</strong> · Java<br>○ 풀이 대기</td>
@@ -62,6 +62,7 @@
 
 <!-- dungeon:start -->
 ![실험실 도트 장면](./assets/dungeon.png?v=2)
+[🎮 플레이 화면 열기](https://minggure.github.io/algorithm/game/)
 
 ### 02 · 환풍구 시장
 
@@ -75,7 +76,7 @@
 
 오늘의 문제나 지난 문제를 하나 풀어 행동권을 얻으세요.
 
-[🎮 플레이 화면 열기](https://minggure.github.io/algorithm/game/)
+
 <!-- dungeon:end -->
 
 ## GitHub 프로필 잔디
