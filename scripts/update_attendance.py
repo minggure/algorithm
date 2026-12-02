@@ -52,6 +52,7 @@ def collect():
 def pass_status(today, records):
     accepted = set()
     balances = {}
+    streaks = {}
     for member in MEMBERS:
         solved_dates = {day for (day, login), paths in records.items()
                         if login == member and paths and day <= today}
@@ -64,13 +65,14 @@ def pass_status(today, records):
                 streak += 1
                 if streak % PASS_DAYS == 0:
                     balance += 1
-            else:
+            elif day < today:
                 streak = 0
-                if AUTO_PASS_START <= day < today and balance > 0:
+                if day >= AUTO_PASS_START and balance > 0:
                     balance -= 1
                     accepted.add((day, member))
         balances[member] = balance
-    return accepted, balances
+        streaks[member] = streak
+    return accepted, balances, streaks
 
 
 def solution_url(path):
@@ -78,7 +80,7 @@ def solution_url(path):
 
 
 def render(today, records):
-    used_passes, balances = pass_status(today, records)
+    used_passes, balances, streaks = pass_status(today, records)
     monday = today - timedelta(days=today.weekday())
     days = [monday + timedelta(days=offset) for offset in range(7)]
     completed = sum(bool(records.get((today, member))) for member in MEMBERS)
@@ -116,7 +118,16 @@ def render(today, records):
         "<tr>",
     ])
     for member, name in zip(MEMBERS, NAMES):
-        rows.append(f'<td width="50%" align="center">{name}<br><strong>{balances[member]}장</strong></td>')
+        progress = streaks[member] % PASS_DAYS
+        meter = "■" * progress + "□" * (PASS_DAYS - progress)
+        solved_today = bool(records.get((today, member)))
+        hint = ""
+        if not solved_today and progress == PASS_DAYS - 1:
+            hint = "<br><strong>오늘 풀면 +1장</strong>"
+        elif solved_today and progress == 0:
+            hint = "<br><strong>오늘 +1장 적립</strong>"
+        rows.append(f'<td width="50%" align="center">{name}<br><strong>{balances[member]}장</strong><br>'
+                    f'<kbd>{meter}</kbd> {progress}/{PASS_DAYS}일{hint}</td>')
     rows.extend([
         "</tr>", "</table>", "",
         "<details>", "<summary>패스권 적립·사용 규칙</summary>", "",
