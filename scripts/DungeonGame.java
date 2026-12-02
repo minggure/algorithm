@@ -215,12 +215,11 @@ class DungeonGame {
 
     private static String ending(Set<String> items) {
         if (items.contains("broadcast") && items.contains("light")) return "등대 · 구조팀이 두 불빛을 따라 돌아왔습니다.";
+        if (items.contains("map") && items.contains("safety")) return "길잡이 · 다음 탐험대에 지도와 대피로 안내를 남겼습니다.";
+        if (items.contains("battery") && items.contains("light")) return "마지막 불빛 · 처음 챙긴 배터리가 옥상의 두 불빛을 계속 밝혔습니다.";
         if (items.contains("friend")) return "동행 · 슬라임이 두 사람보다 먼저 구조선의 자리를 잡았습니다.";
         if (items.contains("archive")) return "기록 보관자 · 유실된 연구를 지상으로 가져왔습니다.";
-        if (items.contains("robot")) return "구조 완료 · 로봇이 첫 번째 생존 보고서를 보냈습니다.";
-        if (items.contains("map") || items.contains("safety") || items.contains("shortcut")) return "길잡이 · 다음 탐험대에 탈출 경로를 남겼습니다.";
-        if (items.contains("battery") || items.contains("warmth") || items.contains("light")) return "마지막 불빛 · 두 사람은 작은 불씨를 남기고 떠났습니다.";
-        return "지상 복귀 · 구조선이 둘을 집으로 데려다줍니다.";
+        return "구조 완료 · 로봇이 첫 번째 생존 보고서를 보냈습니다.";
     }
 
     private static void draw(String scene, int active) throws IOException {
@@ -315,10 +314,18 @@ class DungeonGame {
                 fill(g, accent, 93, 20, 1, 5);
                 fill(g, accent, 91, 22, 5, 1);
             }
-            case "exit", "finish" -> {
+            case "exit" -> {
                 fill(g, "#434d74", 82, 12, 23, 22);
                 fill(g, accent, 82, 28, 23, 3);
                 fill(g, "#f8d091", 96, 18, 4, 4);
+            }
+            case "finish" -> {
+                fill(g, "#554874", 81, 12, 25, 22);
+                fill(g, "#d888a4", 81, 23, 25, 5);
+                fill(g, "#f6bc86", 89, 18, 9, 9);
+                fill(g, "#373e64", 81, 29, 25, 5);
+                fill(g, accent, 85, 14, 2, 1);
+                fill(g, accent, 101, 16, 2, 1);
             }
             default -> {
                 fill(g, "#494868", 84, 13, 19, 20);
