@@ -257,7 +257,11 @@ class DailyProblem {
             Map<Member, List<Path>> solutions) {
         var rows = new ArrayList<String>();
         rows.add("<table>");
-        rows.add("<tr><td colspan=\"2\"><img src=\"./assets/daily-mission.gif\" width=\"720\" alt=\"\"></td></tr>");
+        rows.add("<tr><td colspan=\"2\"><picture>");
+        rows.add("<source media=\"(max-width: 1120px)\" "
+            + "srcset=\"https://raw.githubusercontent.com/minggure/algorithm/main/assets/daily-mission-mobile.png\">");
+        rows.add("<img src=\"./assets/daily-mission-card.png\" alt=\"\">");
+        rows.add("</picture></td></tr>");
         rows.add("<tr><td colspan=\"2\">");
         rows.add(dateLine);
         rows.add(titleLine);

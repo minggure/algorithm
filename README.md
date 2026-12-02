@@ -4,7 +4,10 @@
 
 <!-- daily-problem:start -->
 <table>
-<tr><td colspan="2"><img src="./assets/daily-mission.gif" width="720" alt=""></td></tr>
+<tr><td colspan="2"><picture>
+<source media="(max-width: 1120px)" srcset="https://raw.githubusercontent.com/minggure/algorithm/main/assets/daily-mission-mobile.png">
+<img src="./assets/daily-mission-card.png" alt="">
+</picture></td></tr>
 <tr><td colspan="2">
 <p><strong>2026-12-02 · 1/90일차</strong></p>
 <h3><a href="https://www.acmicpc.net/problem/1000">A+B</a></h3>
