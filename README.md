@@ -26,7 +26,7 @@
 <p>백준 10872번 · Bronze V · 자정(KST)에 갱신</p>
 </td></tr>
 <tr>
-<td width="50%"><strong>전민규</strong> · Java<br>○ 풀이 대기</td>
+<td width="50%"><strong>전민규</strong> · Java<br><a href="./minggure/%EB%B0%B1%EC%A4%80/Bronze/10872.%20%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%96%BC/%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%96%BC.java">✅ 풀이 보기</a></td>
 <td width="50%"><strong>최동영</strong> · Python<br>○ 풀이 대기</td>
 </tr>
 <tr><td colspan="2"><details><summary>막혔을 때 힌트</summary>
@@ -68,7 +68,7 @@
 <details>
 <summary>이번 주 풀이 전체 보기</summary>
 
-- **12/02 · 전민규** [풀이 1](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2557.%20Hello%E2%80%85World/Hello%E2%80%85World.java)
+- **12/02 · 전민규** [풀이 1](./minggure/%EB%B0%B1%EC%A4%80/Bronze/10872.%20%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%96%BC/%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%96%BC.java), [풀이 2](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2557.%20Hello%E2%80%85World/Hello%E2%80%85World.java)
 
 </details>
 <!-- attendance:end -->
@@ -85,7 +85,7 @@
 </td></tr>
 <tr><th colspan="3" align="left">탐험 인벤토리</th></tr>
 <tr>
-<td width="33%" align="center"><img src="./docs/ui/action-credit.png" width="40" height="40" alt=""><br>전민규 행동권<br><strong>0개</strong></td>
+<td width="33%" align="center"><img src="./docs/ui/action-credit.png" width="40" height="40" alt=""><br>전민규 행동권<br><strong>1개</strong></td>
 <td width="33%" align="center"><img src="./docs/ui/action-credit.png" width="40" height="40" alt=""><br>최동영 행동권<br><strong>0개</strong></td>
 <td width="33%" align="center"><img src="./docs/ui/sync-signal.png" width="40" height="40" alt=""><br>동기화 신호<br><strong>0개</strong></td>
 </tr>
