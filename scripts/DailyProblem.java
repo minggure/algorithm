@@ -7,9 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.time.LocalDate;
-import java.time.LocalTime;
 import java.time.ZoneId;
-import java.time.ZonedDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -24,7 +22,6 @@ class DailyProblem {
     private static final String START = "<!-- daily-problem:start -->";
     private static final String END = "<!-- daily-problem:end -->";
     private static final LocalDate FIRST_DAY = LocalDate.of(2026, 12, 2);
-    private static final LocalTime PUBLICATION_TIME = LocalTime.of(8, 0);
     private static final ZoneId SEOUL = ZoneId.of("Asia/Seoul");
     private static final List<Member> MEMBERS = List.of(
         new Member("minggure", "전민규"), new Member("ehdduddl", "최동영")
@@ -166,9 +163,7 @@ class DailyProblem {
     private record Member(String account, String name) {}
 
     public static void main(String[] args) throws IOException, InterruptedException {
-        ZonedDateTime now = ZonedDateTime.now(SEOUL);
-        LocalDate day = now.toLocalTime().isBefore(PUBLICATION_TIME)
-            ? now.toLocalDate().minusDays(1) : now.toLocalDate();
+        LocalDate day = LocalDate.now(SEOUL);
         if (day.isBefore(FIRST_DAY)) {
             day = FIRST_DAY;
         }
