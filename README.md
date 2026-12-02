@@ -28,23 +28,25 @@
 <!-- arena:end -->
 </td></tr>
 <tr><td colspan="2" align="center">
-<p><strong><a href="https://www.acmicpc.net/problem/10872">팩토리얼 ↗</a></strong></p>
-<p><strong>Bronze V</strong> · 백준 10872번 · 1/90일차</p>
+<p><strong><a href="https://school.programmers.co.kr/learn/courses/30/lessons/120848">팩토리얼 ↗</a></strong></p>
+<p><strong>Lv.0</strong> · 프로그래머스 120848번 · 2/90일차</p>
 </td></tr>
-<tr><td colspan="2" align="center"><a href="https://www.acmicpc.net/problem/10872" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-baekjoon.png" width="216" alt="백준에서 풀기"></a></td></tr>
+<tr><td colspan="2" align="center"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/120848" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-programmers.png" width="216" alt="프로그래머스에서 풀기"></a></td></tr>
 <tr>
-<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%EB%B0%B1%EC%A4%80/Bronze/10872.%20%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%96%BC/%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%96%BC.java">어떻게 풀었을까?</a></td>
-<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/10872.%20%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%96%BC/%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%96%BC.py">어떻게 풀었을까?</a></td>
+<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br>○ 오늘 문제를 풀지 않았어요!</td>
+<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br>○ 오늘 문제를 풀지 않았어요!</td>
 </tr>
 <tr><td colspan="2"><details><summary>힌트 보기</summary>
-<p>누적값을 1로 두고 1부터 N까지 곱해보세요. N이 0이면 반복을 한 번도 하지 않아요.</p>
+<p>1부터 차례로 곱해 보고, 처음 기준을 넘겼을 때 직전 숫자가 무엇인지 생각해보세요.</p>
 </details></td></tr>
 </table>
 
 <details>
 <summary>지난 문제 보관함</summary>
 
-지난 문제는 다음 문제 공개 후 여기에 표시됩니다.
+| 일차 | 날짜 (KST) | 문제 | 전민규 | 최동영 |
+| --- | --- | --- | --- | --- |
+| 1 | 2026-12-02 | 백준 10872 · [팩토리얼](https://www.acmicpc.net/problem/10872) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/10872.%20%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%96%BC/%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%96%BC.java) | ✅ [풀이 보기](./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/10872.%20%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%96%BC/%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%96%BC.py) |
 
 </details>
 <!-- daily-problem:end -->
@@ -53,8 +55,8 @@
 
 <!-- attendance:start -->
 <picture>
-<source media="(max-width: 1120px)" srcset="https://raw.githubusercontent.com/minggure/algorithm/main/assets/attendance/week-mobile.svg?v=ef33e322ad">
-<img src="./assets/attendance/week.svg?v=ef33e322ad" alt="11/30부터 12/06까지의 주간 출석. 오늘 12/02 2/2명 완료. 전민규 1일, 최동영 1일 출석.">
+<source media="(max-width: 1120px)" srcset="https://raw.githubusercontent.com/minggure/algorithm/main/assets/attendance/week-mobile.svg?v=48ba069d29">
+<img src="./assets/attendance/week.svg?v=48ba069d29" alt="11/30부터 12/06까지의 주간 출석. 오늘 12/03 0/2명 완료. 전민규 1일, 최동영 1일 출석.">
 </picture>
 
 <table>
@@ -117,7 +119,7 @@
 <summary>이번 달 스터디 달력</summary>
 
 <!-- monthly-attendance:start -->
-![2026년 12월 스터디 달력](./assets/attendance/month.svg?v=de324d8970)
+![2026년 12월 스터디 달력](./assets/attendance/month.svg?v=bdfec50454)
 <!-- monthly-attendance:end -->
 
 </details>
