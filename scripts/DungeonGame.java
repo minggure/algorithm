@@ -161,8 +161,8 @@ class DungeonGame {
         lines.add("<tr><td colspan=\"3\"><img src=\"./assets/dungeon.png?v=" + game.turn
             + "\" alt=\"실험실 도트 장면\"></td></tr>");
         if (!game.room.equals("finish")) {
-            lines.add("<tr><td colspan=\"3\" align=\"center\"><a href=\"https://minggure.github.io/algorithm/game/\">"
-                + "<kbd><strong>▶ 플레이 화면 열기</strong></kbd></a></td></tr>");
+            lines.add("<tr><td colspan=\"3\" align=\"center\"><h3><a href=\"https://minggure.github.io/algorithm/game/\">"
+                + "<kbd>▶</kbd> 플레이 화면 열기</a></h3></td></tr>");
         }
         lines.add("<tr><td colspan=\"3\">");
         lines.add("<h3>" + DailyProblem.escapeHtml(room.title()) + "</h3>");

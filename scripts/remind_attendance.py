@@ -2,7 +2,7 @@ from datetime import datetime
 import os
 import subprocess
 
-from update_attendance import KST, MEMBERS, collect
+from update_attendance import KST, MEMBERS, collect, pass_status
 
 TITLE = "하루 한 문제 · 출석 알림"
 
@@ -11,8 +11,9 @@ def github(*arguments):
     return subprocess.check_output(["gh", "api", *arguments], text=True).strip()
 
 
-def reminder(day, records):
-    missing = [f"@{member}" for member in MEMBERS if not records.get((day, member))]
+def reminder(day, records, requests):
+    used_passes, _ = pass_status(day, records, requests)
+    missing = [f"@{member}" for member in MEMBERS if not records.get((day, member)) and (day, member) not in used_passes]
     if not missing:
         return None
     mentions = " ".join(missing)
@@ -31,9 +32,9 @@ def main():
         print("Skipped a delayed run outside the 23:00–23:59 KST window.")
         return
 
-    result = reminder(now.date(), collect())
+    result = reminder(now.date(), *collect())
     if result is None:
-        print("Both members have recorded a solution today.")
+        print("Both members have completed attendance today.")
         return
 
     marker, message = result

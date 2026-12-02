@@ -7,6 +7,7 @@ INK = "#f3f6ff"
 MUTED = "#aebcd4"
 QUIET = "#7d8da8"
 TODAY = "#74e3e1"
+PASS = "#ffcf86"
 MEMBER_COLORS = ("#c9acff", "#89edb5")
 FONT = "system-ui, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif"
 
@@ -28,6 +29,8 @@ def mark(x, y, state, color):
             f'<path d="M{x - 4} {y}l3 3 5-6" stroke="{BACKGROUND}" stroke-width="2" '
             'stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
         )
+    if state == "pass":
+        return label("P", x, y + 5, 15, PASS, 750, "middle")
     if state == "future":
         return f'<path d="M{x - 5} {y}h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>'
     return f'<circle cx="{x}" cy="{y}" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>'
@@ -54,6 +57,7 @@ def key(y):
         mark(28, y - 4, "done", TODAY), label("출석", 43, y, 12, MUTED),
         mark(98, y - 4, "empty", TODAY), label("기록 없음", 111, y, 12, MUTED),
         mark(179, y - 4, "future", TODAY), label("예정", 191, y, 12, MUTED),
+        mark(235, y - 4, "pass", PASS), label("패스", 246, y, 12, MUTED),
     ]
 
 
