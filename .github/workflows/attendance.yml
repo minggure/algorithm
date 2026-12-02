@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 15 * * *'
+    - cron: '0 15 * * *' # 00:00 KST
+    - cron: '7 15 * * *' # 00:07 KST fallback for delayed midnight runs
   workflow_dispatch:
 
 permissions:
