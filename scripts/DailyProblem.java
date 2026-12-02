@@ -24,8 +24,6 @@ import java.util.stream.Stream;
 class DailyProblem {
     private static final String START = "<!-- daily-problem:start -->";
     private static final String END = "<!-- daily-problem:end -->";
-    private static final String TIER_START = "<!-- study-tier:start -->";
-    private static final String TIER_END = "<!-- study-tier:end -->";
     private static final LocalDate FIRST_DAY = LocalDate.of(2026, 12, 2);
     private static final ZoneId SEOUL = ZoneId.of("Asia/Seoul");
     private static final List<Member> MEMBERS = List.of(
@@ -95,27 +93,9 @@ class DailyProblem {
         String updated = original.substring(0, start + START.length())
             + "\n" + content + "\n\n" + collapsed("지난 문제 보관함", archive(courseDay, solutions))
             + "\n" + original.substring(end);
-        int tierStart = updated.indexOf(TIER_START);
-        int tierEnd = updated.indexOf(TIER_END);
-        if (tierStart < 0 || tierEnd < tierStart) {
-            throw new IllegalStateException("README의 스터디 티어 표시 영역이 없습니다.");
-        }
-        updated = updated.substring(0, tierStart + TIER_START.length())
-            + "\n" + studyTier(courseDay) + "\n" + updated.substring(tierEnd);
         if (!updated.equals(original)) {
             Files.writeString(readme, updated);
         }
-    }
-
-    private static String studyTier(int courseDay) {
-        for (int index = Math.min(courseDay, COURSE_DAYS); index >= 1; index--) {
-            Problem problem = select(index);
-            if (problem.site() == Site.BAEKJOON) {
-                return "**" + problem.level() + "** · 전민규와 최동영 공동\n\n"
-                    + "최근 백준 문제 기준 · " + problemLink(problem, problem.title());
-            }
-        }
-        return "첫 백준 문제가 공개되면 표시됩니다.";
     }
 
     private static List<Problem> loadCourse() {

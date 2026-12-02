@@ -85,11 +85,12 @@
 
 ### 공동 스터디 티어
 
-<!-- study-tier:start -->
-**Bronze V** · 전민규와 최동영 공동
-
-최근 백준 문제 기준 · [팩토리얼](https://www.acmicpc.net/problem/10872)
-<!-- study-tier:end -->
+<table>
+<tr>
+<td align="center"><img src="./docs/ui/study-tier-bronze.png" width="52" height="52" alt=""></td>
+<td><strong>브론즈 · Bronze</strong><br>전민규 · 최동영</td>
+</tr>
+</table>
 
 <details>
 <summary>90일 학습 순서</summary>
