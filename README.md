@@ -1,12 +1,16 @@
+<!-- 자동 갱신은 이름:start와 이름:end 사이를 갱신합니다. README 편집 시 두 주석을 함께 옮겨주세요. -->
 ### 공동 스터디 티어
 
 <!-- study-tier:start -->
 <table>
 <tr>
 <td align="center"><img src="./docs/ui/study-tier-bronze.png" width="52" height="52" alt=""></td>
-<td><strong>브론즈 · Bronze</strong><br>전민규 · 최동영<br></td>
+<td><strong>브론즈 · Bronze</strong><br>전민규 · 최동영<br>실버 승급까지 <strong>0/5</strong></td>
 </tr>
 </table>
+
+공개된 백준 실버 문제 5개를 두 사람 모두 풀면 실버로 승급합니다.
+<!-- study-tier:end -->
 
 ## 오늘의 문제
 
@@ -89,7 +93,7 @@
 <p><strong>2번째 차례 · 동영 · Python</strong><br>오늘의 문제나 지난 문제를 하나 풀어 행동권을 얻으세요.</p>
 </td></tr>
 </table>
-
+<!-- dungeon:end -->
 
 ## 스터디 자료
 
