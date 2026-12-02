@@ -2,12 +2,10 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -19,7 +17,7 @@ import javax.imageio.ImageIO;
 class DungeonGame {
     private static final List<String> ACCOUNTS = List.of("minggure", "ehdduddl");
     private static final List<String> NAMES = List.of("민규 · Java", "동영 · Python");
-    private static final Pattern COMMAND = Pattern.compile("Escape move ([1-9][0-9]?) ([a-z]+)");
+    private static final Pattern COMMAND = Pattern.compile("game/turns/(minggure|ehdduddl)/([1-9][0-9]?)\\-([a-z]+)-[a-z0-9]{8,24}\\.txt");
     private static final String START = "<!-- dungeon:start -->";
     private static final String END = "<!-- dungeon:end -->";
     private static final Path JOURNAL = Path.of("game/journal.tsv");
@@ -27,7 +25,7 @@ class DungeonGame {
 
     record Move(String label, String next, String item, int signal, String result) {}
     record Room(String title, String text, String art, Map<String, Move> moves) {}
-    record Request(int issue, int player, int turn, String choice) {}
+    record Request(String ref, int player, int turn, String choice) {}
     record Entry(Request request, Outcome outcome) {}
 
     enum Outcome {
@@ -45,14 +43,14 @@ class DungeonGame {
         final int[] spent = new int[2];
         final Set<String> items = new HashSet<>();
         final List<Entry> entries = new ArrayList<>();
-        final Set<Integer> seen = new HashSet<>();
+        final Set<String> seen = new HashSet<>();
 
         int active() { return (turn - 1) % 2; }
 
         void add(Entry entry, Map<String, Room> rooms) {
             entries.add(entry);
             Request request = entry.request();
-            seen.add(request.issue());
+            seen.add(request.ref());
             if (entry.outcome() == Outcome.ACCEPTED) {
                 Move move = rooms.get(room).moves().get(request.choice());
                 if (!move.item().equals("-")) {
@@ -84,13 +82,13 @@ class DungeonGame {
         if (args.length == 1) {
             var requests = Files.readAllLines(Path.of(args[0])).stream()
                 .map(DungeonGame::parseRequest).filter(java.util.Objects::nonNull)
-                .sorted(Comparator.comparingInt(Request::issue)).toList();
+                .toList();
             var newLines = new ArrayList<String>();
             for (Request request : requests) {
-                if (!game.seen.contains(request.issue())) {
+                if (!game.seen.contains(request.ref())) {
                     Outcome result = game.assess(request, credits, rooms);
                     game.add(new Entry(request, result), rooms);
-                    newLines.add(String.join("\t", Integer.toString(request.issue()),
+                    newLines.add(String.join("\t", request.ref(),
                         Integer.toString(request.player()), Integer.toString(request.turn()),
                         request.choice(), result.name()));
                 }
@@ -103,6 +101,7 @@ class DungeonGame {
 
         Room room = rooms.get(game.room);
         draw(room.art(), game.active());
+        Files.writeString(Path.of("game/state.json"), stateJson(game, rooms, credits));
         Path readme = Path.of("README.md");
         String original = Files.readString(readme);
         int start = original.indexOf(START);
@@ -138,7 +137,7 @@ class DungeonGame {
         Expedition game = new Expedition();
         for (String row : Files.readAllLines(JOURNAL)) {
             String[] fields = row.split("\t");
-            var request = new Request(Integer.parseInt(fields[0]), Integer.parseInt(fields[1]),
+            var request = new Request(fields[0], Integer.parseInt(fields[1]),
                 Integer.parseInt(fields[2]), fields[3]);
             game.add(new Entry(request, Outcome.valueOf(fields[4])), rooms);
         }
@@ -147,11 +146,11 @@ class DungeonGame {
 
     private static Request parseRequest(String line) {
         String[] fields = line.split("\t", 3);
-        if (fields.length != 3 || !fields[0].matches("[0-9]{1,9}")) return null;
+        if (fields.length != 3 || !fields[0].matches("[0-9a-f]{40}")) return null;
         int player = ACCOUNTS.indexOf(fields[1]);
         var command = COMMAND.matcher(fields[2]);
-        if (player < 0 || !command.matches()) return null;
-        return new Request(Integer.parseInt(fields[0]), player, Integer.parseInt(command.group(1)), command.group(2));
+        if (player < 0 || !command.matches() || !command.group(1).equals(fields[1])) return null;
+        return new Request(fields[0], player, Integer.parseInt(command.group(2)), command.group(3));
     }
 
     private static String render(Expedition game, Map<String, Room> rooms, int[] credits, String repository) {
@@ -166,7 +165,9 @@ class DungeonGame {
         lines.add("");
         int first = Math.max(0, credits[0] - game.spent[0]);
         int second = Math.max(0, credits[1] - game.spent[1]);
-        lines.add("**행동권** 민규 " + first + " · 동영 " + second + "  |  **동기화 신호** " + credits[2] + "개");
+        lines.add("| 전민규 행동권 | 최동영 행동권 | 동기화 신호 |");
+        lines.add("| :---: | :---: | :---: |");
+        lines.add("| **" + first + "개** | **" + second + "개** | **" + credits[2] + "개** |");
         lines.add("");
         if (game.room.equals("finish")) {
             lines.add("**엔딩 · " + ending(game.items) + "**");
@@ -177,18 +178,8 @@ class DungeonGame {
                 lines.add("오늘의 문제나 지난 문제를 하나 풀어 행동권을 얻으세요.");
             }
             lines.add("");
-            for (var item : room.moves().entrySet()) {
-                Move move = item.getValue();
-                if (move.signal() > credits[2]) {
-                    lines.add("- 🔒 " + move.label() + " · 동기화 신호 " + move.signal() + "개 필요");
-                } else if ((game.active() == 0 ? first : second) > 0) {
-                    String title = URLEncoder.encode("Escape move " + game.turn + " " + item.getKey(), StandardCharsets.UTF_8);
-                    String body = URLEncoder.encode(move.label() + "\n\n이대로 이슈를 제출하면 선택이 처리됩니다.", StandardCharsets.UTF_8);
-                    lines.add("- [▶ " + move.label() + "](" + base + "/issues/new?title=" + title + "&body=" + body + ")");
-                } else {
-                    lines.add("- " + move.label());
-                }
-            }
+            lines.add("[🎮 플레이 화면 열기](https://minggure.github.io/algorithm/game/)");
+
         }
         if (!game.entries.isEmpty()) {
             lines.add("");
@@ -204,13 +195,50 @@ class DungeonGame {
                     result = move.result();
                     former = move.next();
                 }
-                lines.add("- [#" + request.issue() + "](" + base + "/issues/" + request.issue() + ") "
+                boolean legacy = request.ref().matches("[0-9]+");
+                String label = legacy ? "#" + request.ref() : request.ref().substring(0, 7);
+                lines.add("- [" + label + "](" + base + (legacy ? "/issues/" : "/commit/") + request.ref() + ") "
                     + NAMES.get(request.player()) + " · " + result);
             }
             lines.add("");
             lines.add("</details>");
         }
         return String.join("\n", lines);
+    }
+
+    private static String stateJson(Expedition game, Map<String, Room> rooms, int[] credits) {
+        Room current = rooms.get(game.room);
+        var choices = new ArrayList<String>();
+        for (var item : current.moves().entrySet()) {
+            Move move = item.getValue();
+            choices.add("{\"id\":" + json(item.getKey()) + ",\"label\":" + json(move.label())
+                + ",\"signal\":" + move.signal() + "}");
+        }
+        var history = new ArrayList<String>();
+        String former = "airlock";
+        for (Entry entry : game.entries) {
+            Request request = entry.request();
+            String description = entry.outcome().label;
+            if (entry.outcome() == Outcome.ACCEPTED) {
+                Move move = rooms.get(former).moves().get(request.choice());
+                description = move.result();
+                former = move.next();
+            }
+            history.add("{\"ref\":" + json(request.ref()) + ",\"player\":" + request.player()
+                + ",\"accepted\":" + (entry.outcome() == Outcome.ACCEPTED) + ",\"text\":" + json(description) + "}");
+        }
+        return "{\"turn\":" + game.turn + ",\"active\":" + game.active()
+            + ",\"room\":" + json(game.room) + ",\"art\":" + json(current.art())
+            + ",\"title\":" + json(current.title()) + ",\"description\":" + json(current.text())
+            + ",\"credits\":[" + Math.max(0, credits[0] - game.spent[0]) + "," + Math.max(0, credits[1] - game.spent[1])
+            + "],\"signal\":" + credits[2] + ",\"choices\":[" + String.join(",", choices) + "]"
+            + ",\"history\":[" + String.join(",", history) + "],\"ending\":"
+            + (game.room.equals("finish") ? json(ending(game.items)) : "null") + "}\n";
+    }
+
+    private static String json(String value) {
+        return "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"")
+            .replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t") + "\"";
     }
 
     private static String ending(Set<String> items) {

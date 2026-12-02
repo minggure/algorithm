@@ -5,13 +5,10 @@ on:
     branches: [main]
   schedule:
     - cron: '0 15 * * *'
-  issues:
-    types: [opened]
   workflow_dispatch:
 
 permissions:
   contents: write
-  issues: read
 
 concurrency:
   group: readme-attendance
@@ -19,10 +16,6 @@ concurrency:
 
 jobs:
   attendance:
-    if: >-
-      github.event_name != 'issues' ||
-      (startsWith(github.event.issue.title, 'Escape move ') &&
-       (github.event.issue.user.login == 'minggure' || github.event.issue.user.login == 'ehdduddl'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -42,8 +35,7 @@ jobs:
             python3 scripts/update_attendance.py
             java scripts/DailyProblem.java
             requests="$RUNNER_TEMP/dungeon-requests.tsv"
-            if ! gh api "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=100" --paginate \
-              --jq '.[] | select(.pull_request == null and (.title | startswith("Escape move "))) | [.number, .user.login, .title] | @tsv' > "$requests"; then
+            if ! bash scripts/collect_game_moves.sh > "$requests"; then
               echo "::warning::탐험 선택을 불러오지 못했습니다. 다음 실행에서 다시 확인합니다."
               : > "$requests"
             fi
@@ -53,7 +45,7 @@ jobs:
             if ! python3 -B scripts/update_profile_charts.py; then
               echo '::warning::GitHub 프로필 잔디를 갱신하지 못했습니다.'
             fi
-            git add README.md assets/contributions assets/dungeon.png game/journal.tsv
+            git add README.md assets/contributions assets/dungeon.png game/journal.tsv game/state.json
             if git diff --cached --quiet; then
               exit 0
             fi
