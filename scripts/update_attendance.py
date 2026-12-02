@@ -109,10 +109,21 @@ def render(today, records):
         "</picture>",
     ]
 
-    rows.extend(["", "| 출석 패스권 | 남은 장수 |", "| --- | ---: |"])
+    rows.extend([
+        "", "<table>",
+        '<tr><th colspan="2" align="left"><img src="./docs/ui/attendance-pass.png" '
+        'width="36" height="36" alt="" align="middle"> 출석 패스권 · 남은 장수</th></tr>',
+        "<tr>",
+    ])
     for member, name in zip(MEMBERS, NAMES):
-        rows.append(f"| **{name}** | {balances[member]}장 |")
-    rows.extend(["", "실제로 문제를 3일 연속 풀 때마다 1장 적립됩니다. 패스 사용일과 미출석일에는 연속 풀이가 끊깁니다. 한국시간 자정까지 풀이 기록이 없으면 1장을 자동으로 사용합니다. 남은 패스권이 없으면 미출석(X)으로 표시됩니다."])
+        rows.append(f'<td width="50%" align="center">{name}<br><strong>{balances[member]}장</strong></td>')
+    rows.extend([
+        "</tr>", "</table>", "",
+        "<details>", "<summary>패스권 적립·사용 규칙</summary>", "",
+        "3일 연속 풀 때마다 1장이 적립됩니다. 한국시간 자정에 풀이 기록이 없으면 "
+        "1장이 자동 차감되며, 잔액이 0장이면 X로 표시됩니다. 패스 사용일과 미출석일에는 연속 풀이가 끊깁니다.",
+        "", "</details>",
+    ])
     links = []
     for day in days:
         for member, name in zip(MEMBERS, NAMES):

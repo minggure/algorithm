@@ -36,12 +36,20 @@
 <img src="./assets/attendance/week.svg?v=953dec502e" alt="11/30부터 12/06까지의 주간 출석. 오늘 12/02 1/2명 완료. 전민규 1일, 최동영 0일 출석.">
 </picture>
 
-| 출석 패스권 | 남은 장수 |
-| --- | ---: |
-| **전민규** | 0장 |
-| **최동영** | 0장 |
+<table>
+<tr><th colspan="2" align="left"><img src="./docs/ui/attendance-pass.png" width="36" height="36" alt="" align="middle"> 출석 패스권 · 남은 장수</th></tr>
+<tr>
+<td width="50%" align="center">전민규<br><strong>0장</strong></td>
+<td width="50%" align="center">최동영<br><strong>0장</strong></td>
+</tr>
+</table>
 
-실제로 문제를 3일 연속 풀 때마다 1장 적립됩니다. 패스 사용일과 미출석일에는 연속 풀이가 끊깁니다. 한국시간 자정까지 풀이 기록이 없으면 1장을 자동으로 사용합니다. 남은 패스권이 없으면 미출석(X)으로 표시됩니다.
+<details>
+<summary>패스권 적립·사용 규칙</summary>
+
+3일 연속 풀 때마다 1장이 적립됩니다. 한국시간 자정에 풀이 기록이 없으면 1장이 자동 차감되며, 잔액이 0장이면 X로 표시됩니다. 패스 사용일과 미출석일에는 연속 풀이가 끊깁니다.
+
+</details>
 
 <details>
 <summary>이번 주 풀이 전체 보기</summary>
@@ -56,15 +64,16 @@
 <!-- dungeon:start -->
 <table>
 <tr><td colspan="3"><img src="./assets/dungeon.png?v=2" alt="실험실 도트 장면"></td></tr>
-<tr><td colspan="3" align="center"><h3><a href="https://minggure.github.io/algorithm/game/"><kbd>▶</kbd> 플레이 화면 열기</a></h3></td></tr>
+<tr><td colspan="3" align="center"><a href="https://minggure.github.io/algorithm/game/"><img src="./docs/ui/play-button.png" width="228" alt="▶ 플레이 화면 열기"></a></td></tr>
 <tr><td colspan="3">
 <h3>02 · 환풍구 시장</h3>
 <p>통풍구에 작은 상점이 있다. 상인은 말 대신 문 열림 소리를 흉내 낸다.</p>
 </td></tr>
+<tr><th colspan="3" align="left">탐험 인벤토리</th></tr>
 <tr>
-<td><strong>전민규 행동권</strong><br>0개</td>
-<td><strong>최동영 행동권</strong><br>0개</td>
-<td><strong>동기화 신호</strong><br>0개</td>
+<td width="33%" align="center"><img src="./docs/ui/action-credit.png" width="40" height="40" alt=""><br>전민규 행동권<br><strong>0개</strong></td>
+<td width="33%" align="center"><img src="./docs/ui/action-credit.png" width="40" height="40" alt=""><br>최동영 행동권<br><strong>0개</strong></td>
+<td width="33%" align="center"><img src="./docs/ui/sync-signal.png" width="40" height="40" alt=""><br>동기화 신호<br><strong>0개</strong></td>
 </tr>
 <tr><td colspan="3">
 <p><strong>2번째 차례 · 동영 · Python</strong><br>오늘의 문제나 지난 문제를 하나 풀어 행동권을 얻으세요.</p>

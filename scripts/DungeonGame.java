@@ -161,17 +161,18 @@ class DungeonGame {
         lines.add("<tr><td colspan=\"3\"><img src=\"./assets/dungeon.png?v=" + game.turn
             + "\" alt=\"실험실 도트 장면\"></td></tr>");
         if (!game.room.equals("finish")) {
-            lines.add("<tr><td colspan=\"3\" align=\"center\"><h3><a href=\"https://minggure.github.io/algorithm/game/\">"
-                + "<kbd>▶</kbd> 플레이 화면 열기</a></h3></td></tr>");
+            lines.add("<tr><td colspan=\"3\" align=\"center\"><a href=\"https://minggure.github.io/algorithm/game/\">"
+                + "<img src=\"./docs/ui/play-button.png\" width=\"228\" alt=\"▶ 플레이 화면 열기\"></a></td></tr>");
         }
         lines.add("<tr><td colspan=\"3\">");
         lines.add("<h3>" + DailyProblem.escapeHtml(room.title()) + "</h3>");
         lines.add("<p>" + DailyProblem.escapeHtml(room.text()) + "</p>");
         lines.add("</td></tr>");
+        lines.add("<tr><th colspan=\"3\" align=\"left\">탐험 인벤토리</th></tr>");
         lines.add("<tr>");
-        lines.add(counterCell("전민규 행동권", first));
-        lines.add(counterCell("최동영 행동권", second));
-        lines.add(counterCell("동기화 신호", credits[2]));
+        lines.add(counterCell("전민규 행동권", "action-credit", first));
+        lines.add(counterCell("최동영 행동권", "action-credit", second));
+        lines.add(counterCell("동기화 신호", "sync-signal", credits[2]));
         lines.add("</tr>");
         lines.add("<tr><td colspan=\"3\">");
         if (game.room.equals("finish")) {
@@ -188,8 +189,10 @@ class DungeonGame {
         return String.join("\n", lines);
     }
 
-    private static String counterCell(String label, int count) {
-        return "<td><strong>" + label + "</strong><br>" + count + "개</td>";
+    private static String counterCell(String label, String icon, int count) {
+        return "<td width=\"33%\" align=\"center\"><img src=\"./docs/ui/" + icon
+            + ".png\" width=\"40\" height=\"40\" alt=\"\"><br>"
+            + label + "<br><strong>" + count + "개</strong></td>";
     }
 
     private static String stateJson(Expedition game, Map<String, Room> rooms, int[] credits) {
