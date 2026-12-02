@@ -155,31 +155,41 @@ class DungeonGame {
     private static String render(Expedition game, Map<String, Room> rooms, int[] credits) {
         Room room = rooms.get(game.room);
         var lines = new ArrayList<String>();
-        lines.add("![실험실 도트 장면](./assets/dungeon.png?v=" + game.turn + ")");
-        lines.add("");
-        lines.add("### " + room.title());
-        lines.add("");
-        lines.add(room.text());
-        lines.add("");
         int first = Math.max(0, credits[0] - game.spent[0]);
         int second = Math.max(0, credits[1] - game.spent[1]);
-        lines.add("| 전민규 행동권 | 최동영 행동권 | 동기화 신호 |");
-        lines.add("| :---: | :---: | :---: |");
-        lines.add("| **" + first + "개** | **" + second + "개** | **" + credits[2] + "개** |");
-        lines.add("");
-        if (game.room.equals("finish")) {
-            lines.add("**엔딩 · " + ending(game.items) + "**");
-        } else {
-            lines.add("**" + game.turn + "번째 차례 · " + NAMES.get(game.active()) + "**");
-            if ((game.active() == 0 ? first : second) == 0) {
-                lines.add("");
-                lines.add("오늘의 문제나 지난 문제를 하나 풀어 행동권을 얻으세요.");
-            }
-            lines.add("");
-            lines.add("[🎮 플레이 화면 열기](https://minggure.github.io/algorithm/game/)");
-
+        lines.add("<table>");
+        lines.add("<tr><td colspan=\"3\"><img src=\"./assets/dungeon.png?v=" + game.turn
+            + "\" alt=\"실험실 도트 장면\"></td></tr>");
+        if (!game.room.equals("finish")) {
+            lines.add("<tr><td colspan=\"3\" align=\"center\"><a href=\"https://minggure.github.io/algorithm/game/\">"
+                + "<kbd><strong>▶ 플레이 화면 열기</strong></kbd></a></td></tr>");
         }
+        lines.add("<tr><td colspan=\"3\">");
+        lines.add("<h3>" + DailyProblem.escapeHtml(room.title()) + "</h3>");
+        lines.add("<p>" + DailyProblem.escapeHtml(room.text()) + "</p>");
+        lines.add("</td></tr>");
+        lines.add("<tr>");
+        lines.add(counterCell("전민규 행동권", first));
+        lines.add(counterCell("최동영 행동권", second));
+        lines.add(counterCell("동기화 신호", credits[2]));
+        lines.add("</tr>");
+        lines.add("<tr><td colspan=\"3\">");
+        if (game.room.equals("finish")) {
+            lines.add("<strong>엔딩 · " + DailyProblem.escapeHtml(ending(game.items)) + "</strong>");
+        } else {
+            String turn = "<strong>" + game.turn + "번째 차례 · " + NAMES.get(game.active()) + "</strong>";
+            if ((game.active() == 0 ? first : second) == 0) {
+                turn += "<br>오늘의 문제나 지난 문제를 하나 풀어 행동권을 얻으세요.";
+            }
+            lines.add("<p>" + turn + "</p>");
+        }
+        lines.add("</td></tr>");
+        lines.add("</table>");
         return String.join("\n", lines);
+    }
+
+    private static String counterCell(String label, int count) {
+        return "<td><strong>" + label + "</strong><br>" + count + "개</td>";
     }
 
     private static String stateJson(Expedition game, Map<String, Room> rooms, int[] credits) {
