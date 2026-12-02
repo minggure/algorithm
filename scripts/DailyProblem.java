@@ -228,9 +228,9 @@ class DailyProblem {
         for (int index = 0; index < MEMBERS.size(); index++) {
             Member member = MEMBERS.get(index);
             String status = findSolution(member, problem, solutions)
-                .map(path -> "<strong>✅ 오늘의 미션 완료!</strong><br>"
-                    + "<a href=\"./" + escapeHtml(relativeUrl(path)) + "\">풀이 보기</a>")
-                .orElse("○ 오늘 풀이 대기");
+                .map(path -> "<strong>✅ 오늘의 문제풀이 완료!</strong><br>"
+                    + "<a href=\"./" + escapeHtml(relativeUrl(path)) + "\">어떻게 풀었을까?</a>")
+                .orElse("○ 오늘 문제를 풀지 않았어요!");
             String language = index == 0 ? "Java" : "Python";
             rows.add("<td width=\"50%\"><strong>" + member.name() + "</strong> · " + language
                 + "<br>" + status + "</td>");
