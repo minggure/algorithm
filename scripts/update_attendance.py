@@ -1,0 +1,76 @@
+from datetime import datetime, timedelta
+from pathlib import Path
+import subprocess
+from urllib.parse import quote
+from zoneinfo import ZoneInfo
+
+KST = ZoneInfo("Asia/Seoul")
+MEMBERS = ("minggure", "ehdduddl")
+START = "<!-- attendance:start -->"
+END = "<!-- attendance:end -->"
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args])
+
+
+def collect():
+    records = {}
+    history = git(
+        "log", "--no-merges", "--format=%x00%H%x00%aI%x00",
+        "--name-only", "--diff-filter=AM", "--no-renames", "-z", "--", *MEMBERS
+    ).split(b"\0")
+    day = None
+    fields = iter(history)
+    for field in fields:
+        if not field:
+            continue
+        if len(field) in (40, 64) and all(byte in b"0123456789abcdef" for byte in field):
+            day = datetime.fromisoformat(next(fields).decode()).astimezone(KST).date()
+            continue
+        path = field.removeprefix(b"\n").decode("utf-8", errors="surrogateescape")
+        member, _, filename = path.partition("/")
+        if day is None or member not in MEMBERS or not filename:
+            continue
+        if any(part.startswith(".") for part in Path(filename).parts):
+            continue
+        if Path(filename).name.lower().startswith(("readme.", "license.")):
+            continue
+        if Path(path).is_file():
+            records.setdefault((day, member), set()).add(path)
+    return records
+
+
+def render(today, records):
+    monday = today - timedelta(days=today.weekday())
+    completed = sum(bool(records.get((today, member))) for member in MEMBERS)
+    rows = [
+        f"**오늘 ({today:%m/%d}, KST) · {completed}/2명 완료**",
+        "",
+        "| 날짜 | 전민규 | 최동영 |",
+        "| --- | --- | --- |",
+    ]
+    for offset, weekday in enumerate("월화수목금토일"):
+        day = monday + timedelta(days=offset)
+        cells = []
+        for member in MEMBERS:
+            paths = sorted(records.get((day, member), ()))
+            links = ", ".join(
+                f"[풀이 {index}](./{quote(path, errors='surrogateescape')})"
+                for index, path in enumerate(paths, start=1)
+            )
+            cells.append(f"✅ {links}" if paths else "—")
+        rows.append(f"| {day:%m/%d} ({weekday}) | {' | '.join(cells)} |")
+    return "\n".join(rows)
+
+
+def main():
+    readme = Path("README.md")
+    before, middle = readme.read_text(encoding="utf-8").split(START, 1)
+    _, after = middle.split(END, 1)
+    attendance = render(datetime.now(KST).date(), collect())
+    readme.write_text(f"{before}{START}\n{attendance}\n{END}{after}", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
