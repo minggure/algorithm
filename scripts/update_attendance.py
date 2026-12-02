@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta
+from html import escape
 from pathlib import Path
 import subprocess
 from urllib.parse import quote
@@ -43,29 +44,59 @@ def collect():
     return records
 
 
+def solution_url(path):
+    return "./" + quote(path, errors="surrogateescape")
+
+
 def render(today, records):
     monday = today - timedelta(days=today.weekday())
+    days = [monday + timedelta(days=offset) for offset in range(7)]
     completed = sum(bool(records.get((today, member))) for member in MEMBERS)
     rows = [
-        f"**오늘 ({today:%m/%d}, KST) · {completed}/2명 완료**",
-        "",
-        f"| 날짜 | {' | '.join(NAMES)} |",
-        "| --- | --- | --- |",
+        "<table>",
+        f'<tr><td colspan="7"><strong>{days[0]:%m/%d}–{days[-1]:%m/%d}</strong>'
+        f'<br>오늘 {today:%m/%d} · {completed}/2명 완료</td></tr>',
+        "<tr>",
     ]
-    for offset, weekday in enumerate(WEEKDAYS):
-        day = monday + timedelta(days=offset)
-        cells = []
-        for member in MEMBERS:
+    for day, weekday in zip(days, WEEKDAYS):
+        label = f"{day:%m/%d} {weekday}요일"
+        number = f"<strong>{day:%d}</strong><br>◆" if day == today else f"{day:%d}<br>&nbsp;"
+        title = f"{label} · 오늘" if day == today else label
+        rows.append(f'<th scope="col" align="center" title="{title}">{weekday}<br>{number}</th>')
+    rows.append("</tr>")
+
+    for member, name, color in zip(MEMBERS, NAMES, ("🟣", "🟢")):
+        week = [sorted(records.get((day, member), ())) for day in days]
+        total = sum(bool(paths) for paths in week)
+        rows.append(f'<tr><td colspan="7"><strong>{color} {name}</strong> · {total}일 출석</td></tr>')
+        rows.append("<tr>")
+        for day, paths in zip(days, week):
+            description = f"{day:%m/%d} {name}"
+            if paths:
+                link = escape(solution_url(paths[0]), quote=True)
+                title = f"{description} · {len(paths)}개 풀이"
+                cell = f'<a href="{link}" title="{title}" aria-label="{title}">{color}</a>'
+            elif day > today:
+                cell = f'<span title="{description} · 아직 오지 않은 날">—</span>'
+            else:
+                cell = f'<span title="{description} · 풀이 기록 없음">·</span>'
+            rows.append(f'<td align="center">{cell}</td>')
+        rows.append("</tr>")
+    rows.append("</table>")
+
+    links = []
+    for day in days:
+        for member, name in zip(MEMBERS, NAMES):
             paths = sorted(records.get((day, member), ()))
-            links = ", ".join(
-                f"[풀이 {index}](./{quote(path, errors='surrogateescape')})"
-                for index, path in enumerate(paths, start=1)
-            )
-            cells.append(f"✅ {links}" if paths else "—")
-        date_label = f"{day:%m/%d} ({weekday})"
-        if day == today:
-            date_label = f"**{date_label}**"
-        rows.append(f"| {date_label} | {' | '.join(cells)} |")
+            if paths:
+                files = ", ".join(
+                    f"[풀이 {index}]({solution_url(path)})"
+                    for index, path in enumerate(paths, start=1)
+                )
+                links.append(f"- **{day:%m/%d} · {name}** {files}")
+    if links:
+        rows.extend(["", "<details>", "<summary>이번 주 풀이 전체 보기</summary>", "",
+                     *links, "", "</details>"])
     return "\n".join(rows)
 
 
