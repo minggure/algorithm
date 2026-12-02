@@ -1,3 +1,4 @@
+from calendar import Calendar
 from datetime import date, datetime, timedelta
 from hashlib import sha256
 from html import escape
@@ -6,7 +7,7 @@ import subprocess
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
-from attendance_art import narrow, wide
+from attendance_art import month_grid, narrow, wide
 
 KST = ZoneInfo("Asia/Seoul")
 MEMBERS = ("minggure", "ehdduddl")
@@ -14,6 +15,8 @@ NAMES = ("전민규", "최동영")
 WEEKDAYS = "월화수목금토일"
 START = "<!-- attendance:start -->"
 END = "<!-- attendance:end -->"
+MONTH_START = "<!-- monthly-attendance:start -->"
+MONTH_END = "<!-- monthly-attendance:end -->"
 PASS_DAYS = 3
 AUTO_PASS_START = date(2026, 12, 2)
 
@@ -79,17 +82,21 @@ def solution_url(path):
     return "./" + quote(path, errors="surrogateescape")
 
 
+def attendance_state(day, today, member, records, used_passes):
+    if records.get((day, member)):
+        return "done"
+    if (day, member) in used_passes:
+        return "pass"
+    return "future" if day > today else "empty" if day == today else "missed"
+
+
 def render(today, records):
     used_passes, balances, streaks = pass_status(today, records)
     monday = today - timedelta(days=today.weekday())
     days = [monday + timedelta(days=offset) for offset in range(7)]
     completed = sum(bool(records.get((today, member))) for member in MEMBERS)
-    states = [
-        ["done" if records.get((day, member)) else "pass" if (day, member) in used_passes
-         else "future" if day > today else "empty" if day == today else "missed"
-         for member in MEMBERS]
-        for day in days
-    ]
+    states = [[attendance_state(day, today, member, records, used_passes) for member in MEMBERS]
+              for day in days]
     totals = [sum(status[index] in ("done", "pass") for status in states) for index in range(len(MEMBERS))]
     arguments = (days, WEEKDAYS, today, states, totals, completed)
     assets = Path("assets/attendance")
@@ -151,12 +158,32 @@ def render(today, records):
     return "\n".join(rows)
 
 
+def render_month(today, records):
+    used_passes, _, _ = pass_status(today, records)
+    weeks = Calendar().monthdatescalendar(today.year, today.month)
+    states = {day: [attendance_state(day, today, member, records, used_passes) for member in MEMBERS]
+              for week in weeks for day in week if day.month == today.month}
+    chart = month_grid(today, weeks, states)
+    asset = Path("assets/attendance/month.svg")
+    asset.parent.mkdir(parents=True, exist_ok=True)
+    asset.write_text(chart, encoding="utf-8")
+    version = sha256(chart.encode()).hexdigest()[:10]
+    return f"![{today:%Y년 %m월} 스터디 달력](./{asset.as_posix()}?v={version})"
+
+
+def replace_section(readme, start, end, content):
+    before, middle = readme.split(start, 1)
+    _, after = middle.split(end, 1)
+    return f"{before}{start}\n{content}\n{end}{after}"
+
+
 def main():
     readme = Path("README.md")
-    before, middle = readme.read_text(encoding="utf-8").split(START, 1)
-    _, after = middle.split(END, 1)
-    attendance = render(datetime.now(KST).date(), collect())
-    readme.write_text(f"{before}{START}\n{attendance}\n{END}{after}", encoding="utf-8")
+    today = datetime.now(KST).date()
+    records = collect()
+    updated = replace_section(readme.read_text(encoding="utf-8"), START, END, render(today, records))
+    updated = replace_section(updated, MONTH_START, MONTH_END, render_month(today, records))
+    readme.write_text(updated, encoding="utf-8")
 
 
 if __name__ == "__main__":

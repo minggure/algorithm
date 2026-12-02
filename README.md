@@ -127,3 +127,12 @@
 [![최동영의 GitHub 기여 그래프](./assets/contributions/ehdduddl-calendar.svg)](https://github.com/ehdduddl#contribution-graph)
 
 </details>
+
+<details>
+<summary>이번 달 스터디 달력</summary>
+
+<!-- monthly-attendance:start -->
+![2026년 12월 스터디 달력](./assets/attendance/month.svg?v=57252970de)
+<!-- monthly-attendance:end -->
+
+</details>

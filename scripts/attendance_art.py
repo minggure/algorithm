@@ -39,11 +39,11 @@ def mark(x, y, state, color):
     return f'<circle cx="{x}" cy="{y}" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>'
 
 
-def svg(width, height, elements):
+def svg(width, height, elements, title="이번 주 알고리즘 출석"):
     return "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
         f'width="{width}" height="{height}" role="img" font-family="{FONT}">',
-        '<title>이번 주 알고리즘 출석</title>',
+        f'<title>{escape(title)}</title>',
         box(0.5, 0.5, width - 1, height - 1, 19, BACKGROUND, BORDER),
         *elements,
         "</svg>",
@@ -120,3 +120,31 @@ def narrow(days, weekdays, today, states, totals, completed):
             ])
     elements.extend(key(388))
     return svg(344, 403, elements)
+
+
+def month_grid(today, weeks, states):
+    header = 100
+    row_height = 53
+    legend = header + len(weeks) * row_height + 20
+    elements = [
+        label(f"{today:%Y년} {today.month}월", 21, 40, 26, INK, 780),
+        label("전민규 · 왼쪽", 22, 66, 13, MEMBER_COLORS[0], 700),
+        label("최동영 · 오른쪽", 144, 66, 13, MEMBER_COLORS[1], 700),
+    ]
+    for column, weekday in enumerate("월화수목금토일"):
+        elements.append(label(weekday, 40 + 48 * column, 88, 13, MUTED, 650, "middle"))
+    for row, week in enumerate(weeks):
+        for column, day in enumerate(week):
+            if day.month != today.month:
+                continue
+            x = 18 + 48 * column
+            y = header + row * row_height
+            current = day == today
+            elements.extend([
+                box(x, y, 43, 48, 6, "#172b40" if current else CARD, TODAY if current else BORDER),
+                label(str(day.day), x + 7, y + 16, 13, TODAY if current else INK, 760),
+            ])
+            for index, state in enumerate(states[day]):
+                elements.append(mark(x + 12 + 19 * index, y + 32, state, MEMBER_COLORS[index]))
+    elements.extend(key(legend))
+    return svg(370, legend + 17, elements, f"{today:%Y년 %m월} 알고리즘 출석")
