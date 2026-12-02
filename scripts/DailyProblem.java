@@ -221,7 +221,8 @@ class DailyProblem {
         rows.add(dateLine);
         rows.add("</td></tr>");
         String buttonImage = "./docs/ui/solve-" + problem.site().name().toLowerCase(Locale.ROOT) + ".png";
-        rows.add("<tr><td colspan=\"2\" align=\"center\"><a href=\"" + problem.url() + "\">"
+        rows.add("<tr><td colspan=\"2\" align=\"center\"><a href=\"" + problem.url()
+            + "\" target=\"_blank\" rel=\"noopener noreferrer\">"
             + "<img src=\"" + buttonImage + "\" width=\"216\" alt=\"" + problem.site().label
             + "에서 풀기\"></a></td></tr>");
         rows.add("<tr>");
