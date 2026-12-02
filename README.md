@@ -28,7 +28,7 @@
 <!-- arena:end -->
 </td></tr>
 <tr><td colspan="2" align="center">
-<h3><a href="https://www.acmicpc.net/problem/10872">팩토리얼</a></h3>
+<p><strong><a href="https://www.acmicpc.net/problem/10872">팩토리얼 ↗</a></strong></p>
 <p><strong>Bronze V</strong> · 백준 10872번 · 1/90일차</p>
 </td></tr>
 <tr><td colspan="2" align="center"><a href="https://www.acmicpc.net/problem/10872" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-baekjoon.png" width="216" alt="백준에서 풀기"></a></td></tr>

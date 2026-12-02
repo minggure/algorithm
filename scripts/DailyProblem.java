@@ -93,12 +93,12 @@ class DailyProblem {
             Problem problem = select(courseDay);
             String dayLabel = courseDay + "/" + COURSE_DAYS + "일차";
             String current = original.substring(start + START.length(), end);
-            String titlePrefix = "<h3><a href=\"" + problem.url() + "\">";
+            String titlePrefix = "<p><strong><a href=\"" + problem.url() + "\">";
             String titleLine = current.contains(" · " + dayLabel + "<")
                 ? current.lines().filter(line -> line.startsWith(titlePrefix)).findFirst().orElse(null)
                 : null;
             if (titleLine == null) {
-                titleLine = titlePrefix + escapeHtml(liveTitle(problem)) + "</a></h3>";
+                titleLine = titlePrefix + escapeHtml(liveTitle(problem)) + " ↗</a></strong></p>";
             }
             content = missionCard(problem, dayLabel, titleLine, solutions, arena);
         }
