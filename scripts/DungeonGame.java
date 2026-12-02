@@ -16,10 +16,7 @@ import javax.imageio.ImageIO;
 
 class DungeonGame {
     private static final List<String> ACCOUNTS = List.of("minggure", "ehdduddl");
-    private static final List<String> NAMES = List.of("민규 · Java", "동영 · Python");
     private static final Pattern COMMAND = Pattern.compile("game/turns/(minggure|ehdduddl)/([1-9][0-9]?)\\-([a-z]+)-[a-z0-9]{8,24}\\.txt");
-    private static final String START = "<!-- dungeon:start -->";
-    private static final String END = "<!-- dungeon:end -->";
     private static final Path JOURNAL = Path.of("game/journal.tsv");
     private static final Path ART = Path.of("assets/dungeon.png");
 
@@ -101,14 +98,6 @@ class DungeonGame {
         Room room = rooms.get(game.room);
         draw(room.art(), game.active());
         Files.writeString(Path.of("game/state.json"), stateJson(game, rooms, credits));
-        Path readme = Path.of("README.md");
-        String original = Files.readString(readme);
-        int start = original.indexOf(START);
-        int end = original.indexOf(END);
-        if (start < 0 || end < start) throw new IllegalStateException("Missing dungeon markers");
-        String rendered = original.substring(0, start + START.length())
-            + "\n" + render(game, rooms, credits) + "\n" + original.substring(end);
-        if (!rendered.equals(original)) Files.writeString(readme, rendered);
     }
 
     private static Map<String, Room> loadRooms() throws IOException {
@@ -150,49 +139,6 @@ class DungeonGame {
         var command = COMMAND.matcher(fields[2]);
         if (player < 0 || !command.matches() || !command.group(1).equals(fields[1])) return null;
         return new Request(fields[0], player, Integer.parseInt(command.group(2)), command.group(3));
-    }
-
-    private static String render(Expedition game, Map<String, Room> rooms, int[] credits) {
-        Room room = rooms.get(game.room);
-        var lines = new ArrayList<String>();
-        int first = Math.max(0, credits[0] - game.spent[0]);
-        int second = Math.max(0, credits[1] - game.spent[1]);
-        lines.add("<table>");
-        lines.add("<tr><td colspan=\"3\"><img src=\"./assets/dungeon.png?v=" + game.turn
-            + "\" width=\"360\" alt=\"실험실 도트 장면\"></td></tr>");
-        if (!game.room.equals("finish")) {
-            lines.add("<tr><td colspan=\"3\" align=\"center\"><a href=\"https://minggure.github.io/algorithm/game/\">"
-                + "<img src=\"./docs/ui/play-button.png\" width=\"228\" alt=\"▶ 플레이 화면 열기\"></a></td></tr>");
-        }
-        lines.add("<tr><td colspan=\"3\">");
-        lines.add("<h3>" + DailyProblem.escapeHtml(room.title()) + "</h3>");
-        lines.add("<p>" + DailyProblem.escapeHtml(room.text()) + "</p>");
-        lines.add("</td></tr>");
-        lines.add("<tr><th colspan=\"3\" align=\"left\">탐험 인벤토리</th></tr>");
-        lines.add("<tr>");
-        lines.add(counterCell("전민규 행동권", "action-credit", first));
-        lines.add(counterCell("최동영 행동권", "action-credit", second));
-        lines.add(counterCell("동기화 신호", "sync-signal", credits[2]));
-        lines.add("</tr>");
-        lines.add("<tr><td colspan=\"3\">");
-        if (game.room.equals("finish")) {
-            lines.add("<strong>엔딩 · " + DailyProblem.escapeHtml(ending(game.items)) + "</strong>");
-        } else {
-            String turn = "<strong>" + game.turn + "번째 차례 · " + NAMES.get(game.active()) + "</strong>";
-            if ((game.active() == 0 ? first : second) == 0) {
-                turn += "<br>오늘의 문제나 지난 문제를 하나 풀어 행동권을 얻으세요.";
-            }
-            lines.add("<p>" + turn + "</p>");
-        }
-        lines.add("</td></tr>");
-        lines.add("</table>");
-        return String.join("\n", lines);
-    }
-
-    private static String counterCell(String label, String icon, int count) {
-        return "<td width=\"33%\" align=\"center\"><img src=\"./docs/ui/" + icon
-            + ".png\" width=\"40\" height=\"40\" alt=\"\"><br>"
-            + label + "<br><strong>" + count + "개</strong></td>";
     }
 
     private static String stateJson(Expedition game, Map<String, Room> rooms, int[] credits) {

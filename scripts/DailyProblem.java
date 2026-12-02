@@ -24,6 +24,8 @@ import java.util.stream.Stream;
 class DailyProblem {
     private static final String START = "<!-- daily-problem:start -->";
     private static final String END = "<!-- daily-problem:end -->";
+    private static final String ARENA_START = "<!-- arena:start -->";
+    private static final String ARENA_END = "<!-- arena:end -->";
     private static final String TIER_START = "<!-- study-tier:start -->";
     private static final String TIER_END = "<!-- study-tier:end -->";
     private static final int SILVER_TARGET = 5;
@@ -76,10 +78,17 @@ class DailyProblem {
             throw new IllegalStateException("README의 오늘의 문제 표시 영역이 없습니다.");
         }
 
+        int arenaStart = original.indexOf(ARENA_START, start);
+        int arenaEnd = original.indexOf(ARENA_END, arenaStart);
+        if (arenaStart < 0 || arenaEnd < arenaStart || arenaEnd > end) {
+            throw new IllegalStateException("오늘의 문제 카드의 주간 아레나 표시 영역이 없습니다.");
+        }
+        String arena = original.substring(arenaStart, arenaEnd + ARENA_END.length());
         Map<Member, List<Path>> solutions = solutionFiles();
         String content;
         if (courseDay > COURSE_DAYS) {
-            content = "**" + COURSE_DAYS + "일 과정 완료!** 이번 과정의 문제를 모두 공개했습니다.";
+            content = "<table>\n" + arenaRow(arena) + "\n<tr><td colspan=\"2\"><strong>"
+                + COURSE_DAYS + "일 과정 완료!</strong> 이번 과정의 문제를 모두 공개했습니다.</td></tr>\n</table>";
         } else {
             Problem problem = select(courseDay);
             String dateLine = "<p><strong>" + day + " · " + courseDay + "/" + COURSE_DAYS + "일차</strong></p>";
@@ -91,7 +100,7 @@ class DailyProblem {
             if (titleLine == null) {
                 titleLine = titlePrefix + escapeHtml(liveTitle(problem)) + "</a></h3>";
             }
-            content = missionCard(problem, dateLine, titleLine, solutions);
+            content = missionCard(problem, dateLine, titleLine, solutions, arena);
         }
         String updated = original.substring(0, start + START.length())
             + "\n" + content + "\n\n" + collapsed("지난 문제 보관함", archive(courseDay, solutions))
@@ -195,7 +204,7 @@ class DailyProblem {
         return problem.title();
     }
 
-    static String escapeHtml(String text) {
+    private static String escapeHtml(String text) {
         return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
             .replace("\"", "&quot;");
     }
@@ -206,9 +215,10 @@ class DailyProblem {
     }
 
     private static String missionCard(Problem problem, String dateLine, String titleLine,
-            Map<Member, List<Path>> solutions) {
+            Map<Member, List<Path>> solutions, String arena) {
         var rows = new ArrayList<String>();
         rows.add("<table>");
+        rows.add(arenaRow(arena));
         rows.add("<tr><td colspan=\"2\"><picture>");
         rows.add("<source media=\"(max-width: 1120px)\" "
             + "srcset=\"https://raw.githubusercontent.com/minggure/algorithm/main/assets/daily-mission-mobile.png\">");
@@ -242,6 +252,11 @@ class DailyProblem {
         rows.add("</details></td></tr>");
         rows.add("</table>");
         return String.join("\n", rows);
+    }
+
+    private static String arenaRow(String arena) {
+        return "<tr><td colspan=\"2\" align=\"center\">\n<h3>⚔ 주간 아레나</h3>\n"
+            + arena + "\n</td></tr>";
     }
 
     private static String collapsed(String title, String body) {

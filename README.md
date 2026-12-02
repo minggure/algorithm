@@ -16,6 +16,16 @@
 
 <!-- daily-problem:start -->
 <table>
+<tr><td colspan="2" align="center">
+<h3>⚔ 주간 아레나</h3>
+<!-- arena:start -->
+<img src="./assets/attendance/arena.svg?v=3d770cd4d1" width="300" alt="전민규 1 대 0 최동영">
+<p>그날의 문제를 자정 전에 풀면 1점. 패스권은 0점.</p>
+<details><summary>지난 우승 기록</summary>
+<p>첫 주가 끝나면 우승 기록이 표시됩니다.</p>
+</details>
+<!-- arena:end -->
+</td></tr>
 <tr><td colspan="2"><picture>
 <source media="(max-width: 1120px)" srcset="https://raw.githubusercontent.com/minggure/algorithm/main/assets/daily-mission-mobile.png">
 <img src="./assets/daily-mission-card.png" alt="">
@@ -73,44 +83,6 @@
 
 </details>
 <!-- attendance:end -->
-
-## 👾 00시 실험실 탈출
-
-<table>
-<tr><th width="50%">실험실 탈출</th><th width="50%">⚔ 주간 아레나</th></tr>
-<tr>
-<td width="50%" valign="top">
-<!-- dungeon:start -->
-<table>
-<tr><td colspan="3"><img src="./assets/dungeon.png?v=2" width="360" alt="실험실 도트 장면"></td></tr>
-<tr><td colspan="3" align="center"><a href="https://minggure.github.io/algorithm/game/"><img src="./docs/ui/play-button.png" width="228" alt="▶ 플레이 화면 열기"></a></td></tr>
-<tr><td colspan="3">
-<h3>02 · 환풍구 시장</h3>
-<p>통풍구에 작은 상점이 있다. 상인은 말 대신 문 열림 소리를 흉내 낸다.</p>
-</td></tr>
-<tr><th colspan="3" align="left">탐험 인벤토리</th></tr>
-<tr>
-<td width="33%" align="center"><img src="./docs/ui/action-credit.png" width="40" height="40" alt=""><br>전민규 행동권<br><strong>1개</strong></td>
-<td width="33%" align="center"><img src="./docs/ui/action-credit.png" width="40" height="40" alt=""><br>최동영 행동권<br><strong>0개</strong></td>
-<td width="33%" align="center"><img src="./docs/ui/sync-signal.png" width="40" height="40" alt=""><br>동기화 신호<br><strong>0개</strong></td>
-</tr>
-<tr><td colspan="3">
-<p><strong>2번째 차례 · 동영 · Python</strong><br>오늘의 문제나 지난 문제를 하나 풀어 행동권을 얻으세요.</p>
-</td></tr>
-</table>
-<!-- dungeon:end -->
-</td>
-<td width="50%" valign="top">
-<!-- arena:start -->
-<img src="./assets/attendance/arena.svg?v=3d770cd4d1" width="360" alt="전민규 1 대 0 최동영">
-<p>그날의 문제를 자정 전에 풀면 1점. 패스권은 0점.</p>
-<details><summary>지난 우승 기록</summary>
-<p>첫 주가 끝나면 우승 기록이 표시됩니다.</p>
-</details>
-<!-- arena:end -->
-</td>
-</tr>
-</table>
 
 ## 스터디 자료
 

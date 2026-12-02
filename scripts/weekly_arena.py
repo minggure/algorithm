@@ -117,7 +117,7 @@ def render_arena(today, records, members, names):
     version = sha256(chart.encode()).hexdigest()[:10]
     score = f"{names[0]} {len(current[0])} 대 {len(current[1])} {names[1]}"
     rows = [
-        f'<img src="./{asset.as_posix()}?v={version}" width="360" alt="{escape(score, quote=True)}">',
+        f'<img src="./{asset.as_posix()}?v={version}" width="300" alt="{escape(score, quote=True)}">',
         "<p>그날의 문제를 자정 전에 풀면 1점. 패스권은 0점.</p>",
         "<details><summary>지난 우승 기록</summary>",
     ]
