@@ -13,22 +13,22 @@
 <body>
   <main class="shell">
     <header class="masthead">
-      <div class="wordmark"><span class="logo" aria-hidden="true">▰</span><h1>00시 실험실 탈출</h1></div>
+      <div class="wordmark"><span class="logo" aria-hidden="true"></span><h1>00시 실험실 탈출</h1></div>
       <div class="tools">
-        <button id="practice" type="button">장면 연습</button>
         <button id="audio" type="button" aria-pressed="false">소리 끔</button>
+        <button id="practice" type="button" aria-pressed="false">장면 연습</button>
       </div>
     </header>
 
     <section class="hud" aria-label="탐험 행동권과 차례">
-      <div class="metric min" id="player-0"><span>전민규 <small>JAVA</small></span><strong id="credit-0">–</strong><small>행동권</small></div>
-      <div class="metric dong" id="player-1"><span>최동영 <small>PYTHON</small></span><strong id="credit-1">–</strong><small>행동권</small></div>
-      <div class="metric signal"><span>동기화 신호</span><strong id="signal">–</strong><small id="signal-goal">공동 풀이</small></div>
       <div class="turn"><small id="mode">공동 탐험</small><strong id="turn">연결 중</strong><small id="step"></small></div>
+      <div class="metric min" id="player-0"><span>전민규 <small>Java</small></span><strong id="credit-0">–</strong><small>행동권</small></div>
+      <div class="metric dong" id="player-1"><span>최동영 <small>Python</small></span><strong id="credit-1">–</strong><small>행동권</small></div>
+      <div class="metric signal"><span>동기화 신호</span><strong id="signal">–</strong><small id="signal-goal">공동 풀이</small></div>
     </section>
 
     <section class="game" aria-label="플레이 화면">
-      <div id="stage" class="stage">
+      <div id="stage" class="stage" tabindex="0" aria-label="탐험 장면. 키보드 A 또는 B로 행동을 선택할 수 있어요.">
         <canvas id="canvas" width="384" height="216" aria-label="움직이는 도트 탐험 장면"></canvas>
         <div class="stage-top"><span id="room-label">실험실</span><span id="scene-status">연결 중</span></div>
         <div class="hotspots" id="hotspots" aria-label="장면 속 행동"></div>
@@ -36,19 +36,26 @@
       </div>
       <div class="story">
         <div class="story-text"><h2 id="title">실험실에 접속하는 중</h2><p id="description">두 사람의 진행 상황을 불러오고 있어요.</p></div>
+        <div class="command">
+          <div class="command-heading">
+            <h3 id="choice-title">행동 선택</h3>
+            <span id="keys" aria-label="키보드 단축키 A 또는 B" hidden><kbd>A</kbd> <kbd>B</kbd></span>
+          </div>
+          <div id="choices" class="choices" aria-labelledby="choice-title"></div>
+        </div>
         <p id="notice" class="notice" role="status" aria-live="polite"></p>
-        <div id="choices" class="choices" aria-label="선택 가능한 행동"></div>
+        <a id="solve-link" class="solve-link" href="https://github.com/minggure/algorithm#오늘의-문제" hidden>오늘의 문제 풀기 <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
     <footer class="foot">
       <div class="game-reference">
         <details>
-          <summary>조작법과 스토리</summary>
+          <summary>플레이 방법</summary>
           <p>정전된 실험실에서 발견한 알을 들고 지상으로 탈출하세요. 전민규와 최동영이 한 캐릭터를 번갈아 조종합니다.</p>
           <ol>
             <li>공개된 오늘의 문제나 지난 문제를 풀면 사람당 문제 하나에 행동권 1개가 생겨요. 백준 2557번도 포함돼요.</li>
-            <li>내 차례에는 도트 장면 속 A·B나 아래 선택지를 누르세요. GitHub에 연결했다면 여기서 바로 저장돼요.</li>
+            <li>내 차례에는 선택지를 누르거나, 장면에 포커스를 두고 A 또는 B를 누르세요. GitHub에 연결했다면 여기서 바로 저장돼요.</li>
             <li>둘 다 같은 문제를 풀면 동기화 신호가 생겨요. 1개로 중계실을, 3개로 비밀 금고를 열 수 있어요.</li>
           </ol>
           <p>어떤 물건을 챙겼는지에 따라 엔딩이 달라져요. 장면 연습은 공동 탐험에 반영되지 않아요.</p>
@@ -68,15 +75,15 @@
       <button class="close" value="cancel" aria-label="닫기">×</button>
       <h2 id="save-title">선택을 공동 탐험에 저장</h2>
       <p id="save-choice"></p>
-      <div id="editor-options">
+      <section id="editor-options" class="save-option">
         <p>GitHub에서 제안된 파일을 커밋하면 두 사람의 장면이 함께 갱신돼요.</p>
         <p id="editor-hint"></p>
         <div class="filename"><code id="filename"></code><button type="button" id="copy">복사</button></div>
-        <a class="primary" id="editor" target="_blank" rel="noopener">GitHub에서 커밋</a>
-      </div>
+        <a class="primary" id="editor" target="_blank" rel="noopener">GitHub에서 커밋 ↗</a>
+      </section>
       <details id="token-options">
         <summary>플레이 화면에서 바로 저장하기</summary>
-        <p>이 저장소에 Contents 쓰기 권한이 있는 내 GitHub 토큰으로 연결하면, 이 화면에서 다음 선택부터 바로 저장돼요. 토큰은 현재 탭의 메모리에만 있어요.</p>
+        <p>이 저장소에 Contents 쓰기 권한이 있는 내 GitHub 토큰으로 연결하면, 이 화면에서 선택을 이 화면에서 바로 저장할 수 있어요. 토큰은 현재 탭의 메모리에만 있어요.</p>
         <label for="token">GitHub 액세스 토큰</label>
         <input id="token" type="password" autocomplete="off" spellcheck="false">
         <button type="button" id="authorize" class="primary">연결</button>

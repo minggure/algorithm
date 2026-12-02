@@ -78,6 +78,11 @@ function drawHud() {
   const gate = Math.max(0, ...current.choices.map((choice) => choice.signal));
   byId("signal-goal").textContent = gate ? gate + "개로 문 열기" : "공동 풀이";
   byId("mode").textContent = rehearsal ? "연습 모드" : "공동 탐험";
+  document.body.classList.toggle("practice-mode", Boolean(rehearsal));
+  byId("practice").setAttribute("aria-pressed", String(Boolean(rehearsal)));
+  byId("solve-link").hidden = Boolean(rehearsal || current.ending || current.credits[current.active] > 0);
+  byId("keys").hidden = !current.choices.some((choice) => available(current, choice));
+  byId("choice-title").textContent = current.ending ? "탐험 종료" : "행동 선택";
   byId("turn").textContent = current.ending ? "탈출 완료" : player.name + " 차례";
   byId("step").textContent = current.ending ? "탐험 종료" : current.turn + "번째 행동";
   byId("room-label").textContent = current.title.split(" · ").at(-1);
@@ -106,10 +111,17 @@ function drawHud() {
     button.type = "button";
     button.className = "choice";
     button.disabled = hotspot.disabled;
+    button.setAttribute("aria-keyshortcuts", letter);
     const marker = document.createElement("b");
     marker.textContent = locked ? "×" : letter;
     const text = document.createElement("span");
-    text.textContent = choice.label + (locked ? " · 신호 " + choice.signal + "개 필요" : "");
+    text.className = "choice-text";
+    text.textContent = choice.label;
+    if (locked) {
+      const requirement = document.createElement("small");
+      requirement.textContent = "동기화 신호 " + choice.signal + "개 필요";
+      text.append(requirement);
+    }
     button.append(marker, text);
     button.addEventListener("click", () => void choose(choice, index));
     choices.append(button);
@@ -147,7 +159,7 @@ function idleMessage() {
   } else if (current.choices.every((choice) => choice.signal > current.signal)) {
     notify("같은 문제를 함께 풀어 동기화 신호를 모아야 문을 열 수 있어요.");
   } else {
-    notify("장면에 표시된 행동을 클릭하거나 아래 선택지를 누르세요.");
+    notify("");
   }
 }
 
@@ -172,6 +184,8 @@ function present(next, previous) {
 async function refresh() {
   if (refreshing) return;
   refreshing = true;
+  byId("sync").disabled = true;
+  byId("sync").setAttribute("aria-busy", "true");
   try {
     const response = await fetch(RAW + "game/state.json?t=" + Math.floor(Date.now() / 6000), { cache: "no-store" });
     if (!response.ok) throw new Error("진행 상황을 가져오지 못했어요.");
@@ -208,11 +222,14 @@ async function refresh() {
   } catch (error) {
     if (!rehearsal && !live) {
       byId("title").textContent = "진행 상황에 연결하지 못했어요";
+      byId("scene-status").textContent = "연결 실패";
       notify("새로고침하거나 장면 연습을 열어볼 수 있어요.");
     }
     console.warn(error.message);
   } finally {
     refreshing = false;
+    byId("sync").disabled = false;
+    byId("sync").removeAttribute("aria-busy");
   }
 }
 
@@ -391,6 +408,17 @@ byId("copy").addEventListener("click", async () => {
 byId("editor").addEventListener("click", () => {
   dialog.close();
   notify("GitHub에서 커밋하면 이 화면과 README가 갱신돼요.");
+});
+document.addEventListener("keydown", (event) => {
+  if (event.defaultPrevented || event.repeat || event.isComposing || dialog.open
+      || event.altKey || event.ctrlKey || event.metaKey
+      || !event.target.closest?.(".game")) return;
+  const index = ["KeyA", "KeyB"].indexOf(event.code);
+  const current = state();
+  const choice = current?.choices[index];
+  if (!choice || !available(current, choice)) return;
+  event.preventDefault();
+  void choose(choice, index);
 });
 window.addEventListener("focus", () => void refresh());
 window.setInterval(() => { if (!document.hidden) void refresh(); }, 12000);
