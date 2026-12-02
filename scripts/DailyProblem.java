@@ -215,11 +215,15 @@ class DailyProblem {
         rows.add("<img src=\"./assets/daily-mission-card.png\" alt=\"\">");
         rows.add("</picture></td></tr>");
         rows.add("<tr><td colspan=\"2\">");
-        rows.add(dateLine);
         rows.add(titleLine);
-        rows.add("<p>" + problem.site().label + " " + problem.id() + "번 · " + problem.level()
-            + " · 자정(KST)에 갱신</p>");
+        rows.add("<p><kbd>" + escapeHtml(problem.level()) + "</kbd> · "
+            + problem.site().label + " " + problem.id() + "번</p>");
+        rows.add(dateLine);
         rows.add("</td></tr>");
+        String buttonImage = "./docs/ui/solve-" + problem.site().name().toLowerCase(Locale.ROOT) + ".png";
+        rows.add("<tr><td colspan=\"2\" align=\"center\"><a href=\"" + problem.url() + "\">"
+            + "<img src=\"" + buttonImage + "\" width=\"216\" alt=\"" + problem.site().label
+            + "에서 풀기\"></a></td></tr>");
         rows.add("<tr>");
         for (int index = 0; index < MEMBERS.size(); index++) {
             Member member = MEMBERS.get(index);
@@ -231,7 +235,7 @@ class DailyProblem {
                 + "<br>" + status + "</td>");
         }
         rows.add("</tr>");
-        rows.add("<tr><td colspan=\"2\"><details><summary>막혔을 때 힌트</summary>");
+        rows.add("<tr><td colspan=\"2\"><details><summary>힌트 보기</summary>");
         rows.add("<p>" + escapeHtml(problem.hint()).replaceAll("`([^`]+)`", "<code>$1</code>") + "</p>");
         rows.add("</details></td></tr>");
         rows.add("</table>");
