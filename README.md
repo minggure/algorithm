@@ -1,6 +1,65 @@
 # 하루 한 문제
 
-전민규와 최동영의 알고리즘 풀이 기록입니다.
+**전민규 · Java**　×　**최동영 · Python**
+
+## 오늘의 문제
+
+<!-- daily-problem:start -->
+<img src="./assets/daily-beacon.gif" width="16" height="16" alt=""> **2026-12-02 · 1/90일차**
+
+### [A+B](https://www.acmicpc.net/problem/1000)
+
+백준 1000 · Bronze V
+
+| 전민규 | 최동영 |
+| :---: | :---: |
+| ▫️ 풀이 대기 | ▫️ 풀이 대기 |
+
+<details>
+<summary>오늘의 문제 힌트</summary>
+
+Java는 `Scanner.nextInt()`로 정수 두 개를 읽어보세요. Python은 `input().split()`으로 입력을 둘로 나누고 각각 정수로 바꿔보세요.
+
+</details>
+
+<details>
+<summary>지난 문제 보관함</summary>
+
+지난 문제는 다음 문제 공개 후 여기에 표시됩니다.
+
+</details>
+<!-- daily-problem:end -->
+
+매일 자정(KST)에 새 문제 공개 · 풀이를 올리면 각자 칸에 링크가 표시돼요.
+
+<details>
+<summary>90일 학습 순서</summary>
+
+| 기간 | 연습 주제 |
+| --- | --- |
+| 1–20일차 | 입출력, 사칙연산, 조건문, 반복문과 배열 맛보기 |
+| 21–36일차 | 반복문과 문자열 입문 |
+| 37–60일차 | 문자열과 배열 다루기 |
+| 61–80일차 | 정렬, 집합과 해시 |
+| 81–90일차 | 스택과 큐 |
+
+</details>
+
+## 이번 주 출석
+
+<!-- attendance:start -->
+**오늘 (12/02, KST) · 1/2명 완료**
+
+| 날짜 | 전민규 | 최동영 |
+| --- | --- | --- |
+| 11/30 (월) | — | — |
+| 12/01 (화) | — | — |
+| **12/02 (수)** | ✅ [풀이 1](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2557.%20Hello%E2%80%85World/Hello%E2%80%85World.java) | — |
+| 12/03 (목) | — | — |
+| 12/04 (금) | — | — |
+| 12/05 (토) | — | — |
+| 12/06 (일) | — | — |
+<!-- attendance:end -->
 
 ## 👾 00시 실험실 탈출
 
@@ -42,64 +101,10 @@
 
 </details>
 
-## 오늘의 문제
-
-<!-- daily-problem:start -->
-**2026-12-02 · 한국 시간 · 1/90일차**
-
-🎯 [A+B](https://www.acmicpc.net/problem/1000) · 백준 1000 · Bronze V
-
-**전민규** — · **최동영** —
-
-<details>
-<summary>오늘의 문제 힌트</summary>
-
-Java는 `Scanner.nextInt()`로 정수 두 개를 읽어보세요. Python은 `input().split()`으로 입력을 둘로 나누고 각각 정수로 바꿔보세요.
-
-</details>
-
-<details>
-<summary>지난 문제 보관함</summary>
-
-지난 문제는 다음 문제 공개 후 여기에 표시됩니다.
-
-</details>
-<!-- daily-problem:end -->
-
-매일 자정(한국 시간 00:00)에 백준과 프로그래머스에서 번갈아 한 문제씩 공개합니다. 각자 폴더의 플랫폼 하위에 문제 번호가 포함된 파일을 올리면 풀이 링크가 표시됩니다.
-
-<details>
-<summary>90일 학습 순서</summary>
-
-| 기간 | 연습 주제 |
-| --- | --- |
-| 1–20일차 | 입출력, 사칙연산, 조건문, 반복문과 배열 맛보기 |
-| 21–36일차 | 반복문과 문자열 입문 |
-| 37–60일차 | 문자열과 배열 다루기 |
-| 61–80일차 | 정렬, 집합과 해시 |
-| 81–90일차 | 스택과 큐 |
-
-</details>
-
-## 이번 주 출석
-
-<!-- attendance:start -->
-**오늘 (12/02, KST) · 1/2명 완료**
-
-| 날짜 | 전민규 | 최동영 |
-| --- | --- | --- |
-| 11/30 (월) | — | — |
-| 12/01 (화) | — | — |
-| 12/02 (수) | ✅ [풀이 1](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2557.%20Hello%E2%80%85World/Hello%E2%80%85World.java) | — |
-| 12/03 (목) | — | — |
-| 12/04 (금) | — | — |
-| 12/05 (토) | — | — |
-| 12/06 (일) | — | — |
-<!-- attendance:end -->
-
 ## GitHub 프로필 잔디
 
-이미지를 누르면 각자의 GitHub 프로필에서 기여 내역을 볼 수 있습니다.
+<details>
+<summary>두 사람의 기여 그래프 보기</summary>
 
 ### 전민규 · @minggure
 
@@ -108,6 +113,8 @@ Java는 `Scanner.nextInt()`로 정수 두 개를 읽어보세요. Python은 `inp
 ### 최동영 · @ehdduddl
 
 [![최동영의 GitHub 기여 그래프](./assets/contributions/ehdduddl-calendar.svg)](https://github.com/ehdduddl#contribution-graph)
+
+</details>
 
 ## 풀이 올리는 법
 

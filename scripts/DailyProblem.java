@@ -186,13 +186,16 @@ class DailyProblem {
             content = "**" + COURSE_DAYS + "일 과정 완료!** 이번 과정의 문제를 모두 공개했습니다.";
         } else {
             Problem problem = select(courseDay);
-            String dateLine = "**" + day + " · 한국 시간 · " + courseDay + "/" + COURSE_DAYS + "일차**";
+            String dateLine = "<img src=\"./assets/daily-beacon.gif\" width=\"16\" height=\"16\" alt=\"\"> "
+                + "**" + day + " · " + courseDay + "/" + COURSE_DAYS + "일차**";
             String current = original.substring(start + START.length(), end);
             List<String> lines = current.lines().filter(line -> !line.isBlank()).toList();
             String problemLine = lines.size() >= 2 && lines.get(0).equals(dateLine)
-                && lines.get(1).contains("](" + problem.url() + ")")
-                ? lines.get(1) : formatProblem(problem, liveTitle(problem));
-            content = dateLine + "\n\n" + problemLine + "\n\n" + progress(problem, solutions)
+                && lines.get(1).startsWith("### [") && lines.get(1).contains("](" + problem.url() + ")")
+                ? lines.get(1) : "### " + problemLink(problem, liveTitle(problem));
+            String metadata = problem.site().label + " " + problem.id() + " · " + problem.level();
+            content = dateLine + "\n\n" + problemLine + "\n\n" + metadata
+                + "\n\n" + progress(problem, solutions)
                 + "\n\n" + collapsed("오늘의 문제 힌트", hint(problem));
         }
         String updated = original.substring(0, start + START.length())
@@ -240,11 +243,6 @@ class DailyProblem {
         return problem.title();
     }
 
-    private static String formatProblem(Problem problem, String title) {
-        return "🎯 " + problemLink(problem, title) + " · "
-            + problem.site().label + " " + problem.id() + " · " + problem.level();
-    }
-
     private static String problemLink(Problem problem, String title) {
         String escaped = title.replace("&", "&amp;").replace("<", "&lt;")
             .replace(">", "&gt;").replace("[", "&#91;").replace("]", "&#93;");
@@ -252,11 +250,15 @@ class DailyProblem {
     }
 
     private static String progress(Problem problem, Map<Member, List<Path>> solutions) {
+        var labels = new ArrayList<String>();
         var statuses = new ArrayList<String>();
         for (Member member : MEMBERS) {
-            statuses.add("**" + member.name() + "** " + solutionStatus(member, problem, solutions));
+            labels.add(member.name());
+            String status = solutionStatus(member, problem, solutions);
+            statuses.add(status.equals("—") ? "▫️ 풀이 대기" : status);
         }
-        return String.join(" · ", statuses);
+        return "| " + String.join(" | ", labels) + " |\n| :---: | :---: |\n| "
+            + String.join(" | ", statuses) + " |";
     }
 
     private static String collapsed(String title, String body) {

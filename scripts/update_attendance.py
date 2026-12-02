@@ -62,7 +62,10 @@ def render(today, records):
                 for index, path in enumerate(paths, start=1)
             )
             cells.append(f"✅ {links}" if paths else "—")
-        rows.append(f"| {day:%m/%d} ({weekday}) | {' | '.join(cells)} |")
+        date_label = f"{day:%m/%d} ({weekday})"
+        if day == today:
+            date_label = f"**{date_label}**"
+        rows.append(f"| {date_label} | {' | '.join(cells)} |")
     return "\n".join(rows)
 
 
