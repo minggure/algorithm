@@ -45,38 +45,10 @@
 ## 이번 주 출석
 
 <!-- attendance:start -->
-<table>
-<tr><td colspan="7"><strong>11/30–12/06</strong><br>오늘 12/02 · 1/2명 완료</td></tr>
-<tr>
-<th scope="col" align="center" title="11/30 월요일">월<br>30<br>&nbsp;</th>
-<th scope="col" align="center" title="12/01 화요일">화<br>01<br>&nbsp;</th>
-<th scope="col" align="center" title="12/02 수요일 · 오늘">수<br><strong>02</strong><br>◆</th>
-<th scope="col" align="center" title="12/03 목요일">목<br>03<br>&nbsp;</th>
-<th scope="col" align="center" title="12/04 금요일">금<br>04<br>&nbsp;</th>
-<th scope="col" align="center" title="12/05 토요일">토<br>05<br>&nbsp;</th>
-<th scope="col" align="center" title="12/06 일요일">일<br>06<br>&nbsp;</th>
-</tr>
-<tr><td colspan="7"><strong>🟣 전민규</strong> · 1일 출석</td></tr>
-<tr>
-<td align="center"><span title="11/30 전민규 · 풀이 기록 없음">·</span></td>
-<td align="center"><span title="12/01 전민규 · 풀이 기록 없음">·</span></td>
-<td align="center"><a href="./minggure/%EB%B0%B1%EC%A4%80/Bronze/2557.%20Hello%E2%80%85World/Hello%E2%80%85World.java" title="12/02 전민규 · 1개 풀이" aria-label="12/02 전민규 · 1개 풀이">🟣</a></td>
-<td align="center"><span title="12/03 전민규 · 아직 오지 않은 날">—</span></td>
-<td align="center"><span title="12/04 전민규 · 아직 오지 않은 날">—</span></td>
-<td align="center"><span title="12/05 전민규 · 아직 오지 않은 날">—</span></td>
-<td align="center"><span title="12/06 전민규 · 아직 오지 않은 날">—</span></td>
-</tr>
-<tr><td colspan="7"><strong>🟢 최동영</strong> · 0일 출석</td></tr>
-<tr>
-<td align="center"><span title="11/30 최동영 · 풀이 기록 없음">·</span></td>
-<td align="center"><span title="12/01 최동영 · 풀이 기록 없음">·</span></td>
-<td align="center"><span title="12/02 최동영 · 풀이 기록 없음">·</span></td>
-<td align="center"><span title="12/03 최동영 · 아직 오지 않은 날">—</span></td>
-<td align="center"><span title="12/04 최동영 · 아직 오지 않은 날">—</span></td>
-<td align="center"><span title="12/05 최동영 · 아직 오지 않은 날">—</span></td>
-<td align="center"><span title="12/06 최동영 · 아직 오지 않은 날">—</span></td>
-</tr>
-</table>
+<picture>
+<source media="(max-width: 1120px)" srcset="https://raw.githubusercontent.com/minggure/algorithm/main/assets/attendance/week-mobile.svg?v=9272a1c791">
+<img src="./assets/attendance/week.svg?v=9272a1c791" alt="11/30부터 12/06까지의 주간 출석. 오늘 12/02 1/2명 완료. 전민규 1일, 최동영 0일 출석.">
+</picture>
 
 <details>
 <summary>이번 주 풀이 전체 보기</summary>

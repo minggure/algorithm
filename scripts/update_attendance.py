@@ -1,9 +1,12 @@
 from datetime import datetime, timedelta
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 import subprocess
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
+
+from attendance_art import narrow, wide
 
 KST = ZoneInfo("Asia/Seoul")
 MEMBERS = ("minggure", "ehdduddl")
@@ -52,37 +55,31 @@ def render(today, records):
     monday = today - timedelta(days=today.weekday())
     days = [monday + timedelta(days=offset) for offset in range(7)]
     completed = sum(bool(records.get((today, member))) for member in MEMBERS)
-    rows = [
-        "<table>",
-        f'<tr><td colspan="7"><strong>{days[0]:%m/%d}–{days[-1]:%m/%d}</strong>'
-        f'<br>오늘 {today:%m/%d} · {completed}/2명 완료</td></tr>',
-        "<tr>",
+    states = [
+        ["done" if records.get((day, member)) else "future" if day > today else "empty"
+         for member in MEMBERS]
+        for day in days
     ]
-    for day, weekday in zip(days, WEEKDAYS):
-        label = f"{day:%m/%d} {weekday}요일"
-        number = f"<strong>{day:%d}</strong><br>◆" if day == today else f"{day:%d}<br>&nbsp;"
-        title = f"{label} · 오늘" if day == today else label
-        rows.append(f'<th scope="col" align="center" title="{title}">{weekday}<br>{number}</th>')
-    rows.append("</tr>")
-
-    for member, name, color in zip(MEMBERS, NAMES, ("🟣", "🟢")):
-        week = [sorted(records.get((day, member), ())) for day in days]
-        total = sum(bool(paths) for paths in week)
-        rows.append(f'<tr><td colspan="7"><strong>{color} {name}</strong> · {total}일 출석</td></tr>')
-        rows.append("<tr>")
-        for day, paths in zip(days, week):
-            description = f"{day:%m/%d} {name}"
-            if paths:
-                link = escape(solution_url(paths[0]), quote=True)
-                title = f"{description} · {len(paths)}개 풀이"
-                cell = f'<a href="{link}" title="{title}" aria-label="{title}">{color}</a>'
-            elif day > today:
-                cell = f'<span title="{description} · 아직 오지 않은 날">—</span>'
-            else:
-                cell = f'<span title="{description} · 풀이 기록 없음">·</span>'
-            rows.append(f'<td align="center">{cell}</td>')
-        rows.append("</tr>")
-    rows.append("</table>")
+    totals = [sum(status[index] == "done" for status in states) for index in range(len(MEMBERS))]
+    arguments = (days, WEEKDAYS, today, states, totals, completed)
+    assets = Path("assets/attendance")
+    assets.mkdir(parents=True, exist_ok=True)
+    banners = [(name, draw(*arguments)) for name, draw in (("week", wide), ("week-mobile", narrow))]
+    for name, content in banners:
+        (assets / f"{name}.svg").write_text(content, encoding="utf-8")
+    version = sha256("".join(content for _, content in banners).encode()).hexdigest()[:10]
+    alt = (
+        f"{days[0]:%m/%d}부터 {days[-1]:%m/%d}까지의 주간 출석. "
+        f"오늘 {today:%m/%d} {completed}/2명 완료. "
+        f"전민규 {totals[0]}일, 최동영 {totals[1]}일 출석."
+    )
+    mobile = f"https://raw.githubusercontent.com/minggure/algorithm/main/assets/attendance/week-mobile.svg?v={version}"
+    rows = [
+        "<picture>",
+        f'<source media="(max-width: 1120px)" srcset="{mobile}">',
+        f'<img src="./assets/attendance/week.svg?v={version}" alt="{escape(alt, quote=True)}">',
+        "</picture>",
+    ]
 
     links = []
     for day in days:
