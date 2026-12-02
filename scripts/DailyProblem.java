@@ -250,7 +250,9 @@ class DailyProblem {
     }
 
     private static String arenaRow(String arena) {
-        return "<tr><td colspan=\"2\" align=\"center\">\n<h3>⚔ 주간 아레나</h3>\n"
+        // The spacer stretches GitHub’s content-sized README table to the available width.
+        return "<tr><td colspan=\"2\" align=\"center\">\n"
+            + "<img src=\"./docs/ui/card-width.svg\" width=\"1024\" height=\"1\" alt=\"\">\n<h3>⚔ 주간 아레나</h3>\n"
             + arena + "\n</td></tr>";
     }
 

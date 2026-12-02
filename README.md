@@ -17,6 +17,7 @@
 <!-- daily-problem:start -->
 <table>
 <tr><td colspan="2" align="center">
+<img src="./docs/ui/card-width.svg" width="1024" height="1" alt="">
 <h3>⚔ 주간 아레나</h3>
 <!-- arena:start -->
 <img src="./assets/attendance/arena.svg?v=3d770cd4d1" width="300" alt="전민규 1 대 0 최동영">
