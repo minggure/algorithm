@@ -390,6 +390,28 @@ class DailyProblem {
         };
     }
 
+    static int[] dungeonCredits() throws IOException {
+        int published = (int) Math.min(COURSE_DAYS,
+            Math.max(1, ChronoUnit.DAYS.between(FIRST_DAY, LocalDate.now(SEOUL)) + 1));
+        var solutions = solutionFiles();
+        int[] credits = new int[MEMBERS.size() + 1];
+        var warmup = new Problem(Site.BAEKJOON, 2557, "Hello World", "Bronze V");
+        for (int day = 0; day <= published; day++) {
+            Problem problem = day == 0 ? warmup : select(day);
+            int solved = 0;
+            for (int index = 0; index < MEMBERS.size(); index++) {
+                if (!solutionStatus(MEMBERS.get(index), problem, solutions).equals("—")) {
+                    credits[index]++;
+                    solved++;
+                }
+            }
+            if (solved == MEMBERS.size()) {
+                credits[MEMBERS.size()]++;
+            }
+        }
+        return credits;
+    }
+
     private static String relativeUrl(Path path) {
         URI base = Path.of("").toAbsolutePath().toUri();
         return base.relativize(path.toAbsolutePath().toUri()).toASCIIString()

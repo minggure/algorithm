@@ -1,0 +1,30 @@
+airlock|01 · 정전된 승강기|비상등 아래 코딩 알이 굴러다닌다. 누군가 알에 ‘절대 전자레인지에 넣지 마시오’라고 써뒀다.|lift
+airlock|bridge|난간을 건너 구출 신호를 쫓기|bridge|-|0|난간 너머에서 구조 요청이 들렸다.
+airlock|vents|알을 들고 환풍구로 기어들기|vents|-|0|알이 환풍구에서 메트로놈처럼 통통 튀었다.
+bridge|02 · 무너진 난간|보라색 구조 로봇이 난간 끝에 매달려 있고, 옆 상자엔 비상용 배터리가 있다.|bridge
+bridge|rescue|배터리를 두고 로봇부터 구하기|relay|robot|0|구조한 로봇이 자신을 ‘0번’이라 소개했다.
+bridge|battery|비상용 배터리를 챙겨 중계실로 가기|relay|battery|0|배터리의 초록 불이 켜졌다. 난간은 뒤에서 무너졌다.
+vents|02 · 환풍구 시장|통풍구에 작은 상점이 있다. 상인은 말 대신 문 열림 소리를 흉내 낸다.|vents
+vents|map|삑 소리 세 번을 내고 지름길 지도 받기|relay|map|0|상인이 웃으며 별 모양 지름길 지도를 건넸다.
+vents|egg|차가운 환풍구에서 알을 데워 주기|relay|warmth|0|알 안에서 보라색 불빛과 초록색 불빛이 한 번씩 반짝였다.
+relay|03 · 이중 신호 중계실|두 입력 단자가 번갈아 깜빡인다. 같은 문제를 두 언어로 풀면 들어오는 신호만 문을 연다.|relay
+relay|sync|두 언어의 신호를 동기화하기|nursery|-|1|Java와 Python의 신호가 겹치며 문이 열렸다.
+nursery|04 · 슬라임 사육실|알이 금이 가더니 아기 슬라임이 태어났다. 바닥을 갉아먹을 것 같은 표정이다.|nursery
+nursery|feed|비상식량을 나눠주기|archive|friend|0|슬라임이 얌전해져 둘의 발걸음을 따라왔다.
+nursery|race|슬라임과 문까지 경주하기|workshop|shortcut|0|슬라임이 미끄러지며 숨겨진 공방 입구를 열었다.
+archive|05 · 사라지는 기록관|대피로 안내와 연구 기록이 같은 디스크에 있어 하나씩 복사할 시간이 없다.|archive
+archive|save|연구 기록을 복구하기|generator|archive|0|잃어버린 실험 기록을 작은 메모리 카드에 담았다.
+archive|route|안전한 대피로 안내를 챙기기|generator|safety|0|노란 불빛이 비상 통로까지 이어졌다.
+workshop|05 · 고장 난 공방|부품이 딱 하나 남았다. 소형 구조 드론과 자료 복구 장치 중 하나를 고쳐 쓸 수 있다.|workshop
+workshop|drone|구조 드론을 고치기|generator|robot|0|드론이 혼자 연습하던 인사말을 드디어 건넸다.
+workshop|recover|자료 복구 장치를 고치기|generator|archive|0|복구 장치에서 잊힌 일지의 마지막 행이 살아났다.
+generator|06 · 고장 난 발전기|비상 전력으로 열 수 있는 길은 두 개다. 깊은 곳의 금고는 같은 문제를 세 번 함께 풀어야 열 수 있다.|generator
+generator|surface|바로 지상 대피로로 전력을 보내기|exit|-|0|지상으로 이어지는 표지판에 불이 들어왔다.
+generator|vault|세 번째 이중 신호로 비밀 금고 열기|vault|vault|3|금고에서 폐쇄된 기지의 좌표가 모습을 드러냈다.
+vault|07 · 잠든 금고|중앙 컴퓨터가 마지막 질문을 띄운다. “이 실험실을 떠날 때 무엇을 남기겠습니까?”|vault
+vault|broadcast|기지 좌표를 밖에 송신하기|exit|broadcast|0|구조팀이 좌표를 수신했다. 통신기 너머로 환호가 들렸다.
+vault|free|잠든 슬라임들을 깨워 풀어주기|exit|friend|0|잠들어 있던 슬라임들이 한 줄로 퇴근하기 시작했다.
+exit|08 · 옥상 탈출구|구조선이 뜨기 직전이다. 남은 전력은 마지막 한 번의 행동에 쓸 수 있다.|exit
+exit|depart|구조선에 올라 실험실을 떠나기|finish|-|0|새벽 하늘 아래 구조선이 이륙했다.
+exit|light|옥상에 두 사람의 불빛 남기기|finish|light|0|보라색과 초록색 불이 빈 연구실을 오래 비췄다.
+finish|09 · 새벽|두 사람은 지상에 도착했다. 같은 문제를 두 언어로 푼 흔적이 탈출 기록에 남았다.|finish

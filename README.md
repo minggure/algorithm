@@ -2,11 +2,35 @@
 
 전민규와 최동영의 알고리즘 풀이 기록입니다.
 
-<p align="center">
-  <img src="./assets/coding-egg.gif" width="96" height="96" alt="보라색과 초록색 반점이 있는 흔들리는 도트 알">
-  <br>
-  <strong>우리의 코딩 알</strong>
-</p>
+## 👾 00시 실험실 탈출
+
+<!-- dungeon:start -->
+![실험실 도트 장면](./assets/dungeon.png?v=1)
+
+### 01 · 정전된 승강기
+
+비상등 아래 코딩 알이 굴러다닌다. 누군가 알에 ‘절대 전자레인지에 넣지 마시오’라고 써뒀다.
+
+**행동권** 민규 1 · 동영 0  |  **동기화 신호** 0개
+
+**1번째 차례 · 민규 · Java**
+
+- [▶ 난간을 건너 구출 신호를 쫓기](https://github.com/minggure/algorithm/issues/new?title=Escape+move+1+bridge&body=%EB%82%9C%EA%B0%84%EC%9D%84+%EA%B1%B4%EB%84%88+%EA%B5%AC%EC%B6%9C+%EC%8B%A0%ED%98%B8%EB%A5%BC+%EC%AB%93%EA%B8%B0%0A%0A%EC%9D%B4%EB%8C%80%EB%A1%9C+%EC%9D%B4%EC%8A%88%EB%A5%BC+%EC%A0%9C%EC%B6%9C%ED%95%98%EB%A9%B4+%EC%84%A0%ED%83%9D%EC%9D%B4+%EC%B2%98%EB%A6%AC%EB%90%A9%EB%8B%88%EB%8B%A4.)
+- [▶ 알을 들고 환풍구로 기어들기](https://github.com/minggure/algorithm/issues/new?title=Escape+move+1+vents&body=%EC%95%8C%EC%9D%84+%EB%93%A4%EA%B3%A0+%ED%99%98%ED%92%8D%EA%B5%AC%EB%A1%9C+%EA%B8%B0%EC%96%B4%EB%93%A4%EA%B8%B0%0A%0A%EC%9D%B4%EB%8C%80%EB%A1%9C+%EC%9D%B4%EC%8A%88%EB%A5%BC+%EC%A0%9C%EC%B6%9C%ED%95%98%EB%A9%B4+%EC%84%A0%ED%83%9D%EC%9D%B4+%EC%B2%98%EB%A6%AC%EB%90%A9%EB%8B%88%EB%8B%A4.)
+<!-- dungeon:end -->
+
+<details>
+<summary>조작법과 스토리</summary>
+
+정전된 실험실에서 발견한 알을 들고 지상으로 탈출하세요. 민규(Java)와 동영(Python)이 한 캐릭터를 번갈아 조종합니다.
+
+1. 공개된 오늘의 문제나 보관함의 문제를 풀어 올리면 **사람당 문제 하나에 행동권 1개**가 생깁니다. 준비 운동인 백준 2557번도 포함됩니다.
+2. 내 차례에 **행동 링크**를 눌러 열리는 GitHub 이슈를 제출하세요. 자동화가 이슈를 읽고 장면과 선택 기록을 갱신합니다. 처리 결과는 아래 탐험 기록에 남습니다.
+3. 둘 다 같은 문제를 풀면 **동기화 신호**가 생깁니다. 1개로 중계실을 열고, 3개로 선택 구역인 비밀 금고를 열 수 있습니다.
+
+도중에 챙긴 물건과 선택이 엔딩을 바꿉니다. 지난 문제를 뒤늦게 풀어도 행동권과 동기화 신호를 얻을 수 있습니다.
+
+</details>
 
 ## 오늘의 문제
 
