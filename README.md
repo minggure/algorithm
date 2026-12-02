@@ -2,6 +2,12 @@
 
 전민규와 최동영의 알고리즘 풀이 기록입니다.
 
+<p align="center">
+  <img src="./assets/coding-egg.gif" width="96" height="96" alt="보라색과 초록색 반점이 있는 흔들리는 도트 알">
+  <br>
+  <strong>우리의 코딩 알</strong>
+</p>
+
 ## 오늘의 문제
 
 <!-- daily-problem:start -->
