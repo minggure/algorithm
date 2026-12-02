@@ -93,8 +93,7 @@ def attendance_state(day, today, member, records, used_passes):
     return "future" if day > today else "empty" if day == today else "missed"
 
 
-def render(today, records):
-    used_passes, balances, streaks = pass_status(today, records)
+def render(today, records, used_passes, balances, streaks):
     monday = today - timedelta(days=today.weekday())
     days = [monday + timedelta(days=offset) for offset in range(7)]
     completed = sum(bool(records.get((today, member))) for member in MEMBERS)
@@ -161,8 +160,7 @@ def render(today, records):
     return "\n".join(rows)
 
 
-def render_month(today, records):
-    used_passes, _, _ = pass_status(today, records)
+def render_month(today, records, used_passes):
     weeks = Calendar().monthdatescalendar(today.year, today.month)
     states = {day: [attendance_state(day, today, member, records, used_passes) for member in MEMBERS]
               for week in weeks for day in week if day.month == today.month}
@@ -184,9 +182,12 @@ def main():
     readme = Path("README.md")
     today = datetime.now(KST).date()
     records = collect()
-    updated = replace_section(readme.read_text(encoding="utf-8"), START, END, render(today, records))
-    updated = replace_section(updated, MONTH_START, MONTH_END, render_month(today, records))
-    updated = replace_section(updated, ARENA_START, ARENA_END, render_arena(today, records, MEMBERS, NAMES))
+    used_passes, balances, streaks = pass_status(today, records)
+    updated = replace_section(readme.read_text(encoding="utf-8"), START, END,
+                              render(today, records, used_passes, balances, streaks))
+    updated = replace_section(updated, MONTH_START, MONTH_END, render_month(today, records, used_passes))
+    updated = replace_section(updated, ARENA_START, ARENA_END,
+                              render_arena(today, records, MEMBERS, NAMES, used_passes))
     readme.write_text(updated, encoding="utf-8")
 
 

@@ -30,17 +30,20 @@ def matches_problem(path, platform, problem_id):
     return any(pattern.fullmatch(part) for part in (*directories, file.stem))
 
 
-def scores_by_week(today, records, members):
+def scores_by_week(today, records, members, used_passes):
     weeks = {}
     for index, (platform, problem_id) in enumerate(scheduled_problems()):
         day = COURSE_START + timedelta(days=index)
         if day > today:
             break
         monday = day - timedelta(days=day.weekday())
-        points = weeks.setdefault(monday, [set() for _ in members])
+        points = weeks.setdefault(monday, [{} for _ in members])
         for player, member in enumerate(members):
-            if any(matches_problem(path, platform, problem_id) for path in records.get((day, member), ())):
-                points[player].add(day.weekday())
+            key = (day, member)
+            if any(matches_problem(path, platform, problem_id) for path in records.get(key, ())):
+                points[player][day.weekday()] = 1
+            elif day < today and key not in used_passes:
+                points[player][day.weekday()] = -1
     return weeks
 
 
@@ -57,8 +60,7 @@ def avatar(x, css, color, shadow, flip=False):
     )
 
 
-def scoreboard(monday, points, names):
-    scores = [len(days) for days in points]
+def scoreboard(monday, points, scores, names):
     sunday = monday + timedelta(days=6)
     if scores[0] == scores[1]:
         lead = "동점"
@@ -89,7 +91,7 @@ def scoreboard(monday, points, names):
     for player, days in enumerate(points):
         x = 22 + player * 178
         for offset, weekday in enumerate("월화수목금토일"):
-            fill = PLAYER_COLORS[player] if offset in days else "#29344e"
+            fill = PLAYER_COLORS[player] if days.get(offset) == 1 else "#29344e"
             elements.extend([
                 box(x + 20 * offset, 230, 15, 9, 2, fill),
                 label(weekday, x + 20 * offset + 7, 253, 11, "#a7b6cf", 650, "middle"),
@@ -106,26 +108,27 @@ def scoreboard(monday, points, names):
     ])
 
 
-def render_arena(today, records, members, names):
-    weeks = scores_by_week(today, records, members)
+def render_arena(today, records, members, names, used_passes):
+    weeks = scores_by_week(today, records, members, used_passes)
     monday = today - timedelta(days=today.weekday())
-    current = weeks.get(monday, [set(), set()])
+    current = weeks.get(monday, [{} for _ in members])
+    scores = [sum(days.values()) for days in current]
     asset = Path("assets/attendance/arena.svg")
     asset.parent.mkdir(parents=True, exist_ok=True)
-    chart = scoreboard(monday, current, names)
+    chart = scoreboard(monday, current, scores, names)
     asset.write_text(chart, encoding="utf-8")
     version = sha256(chart.encode()).hexdigest()[:10]
-    score = f"{names[0]} {len(current[0])} 대 {len(current[1])} {names[1]}"
+    score = f"{names[0]} {scores[0]} 대 {scores[1]} {names[1]}"
     rows = [
         f'<img src="./{asset.as_posix()}?v={version}" width="300" alt="{escape(score, quote=True)}">',
-        "<p>그날의 문제를 자정 전에 풀면 1점. 패스권은 0점.</p>",
+        "<p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날은 0점.</p>",
         "<details><summary>지난 우승 기록</summary>",
     ]
     history = []
     for week, points in sorted(weeks.items(), reverse=True):
-        first, second = map(len, points)
-        if week >= monday or not (first or second):
+        if week >= monday:
             continue
+        first, second = (sum(days.values()) for days in points)
         winner = "공동 우승" if first == second else f"{names[0 if first > second else 1]} 우승"
         history.append(f"<li>{week:%m/%d} 주간 · 👑 {winner} ({first}:{second})</li>")
     if history:

@@ -21,7 +21,7 @@
 <h3>⚔ 주간 아레나</h3>
 <!-- arena:start -->
 <img src="./assets/attendance/arena.svg?v=3d770cd4d1" width="300" alt="전민규 1 대 0 최동영">
-<p>그날의 문제를 자정 전에 풀면 1점. 패스권은 0점.</p>
+<p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날은 0점.</p>
 <details><summary>지난 우승 기록</summary>
 <p>첫 주가 끝나면 우승 기록이 표시됩니다.</p>
 </details>
