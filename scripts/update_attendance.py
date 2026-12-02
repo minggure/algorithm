@@ -8,6 +8,7 @@ from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 from attendance_art import month_grid, narrow, wide
+from weekly_arena import render_arena
 
 KST = ZoneInfo("Asia/Seoul")
 MEMBERS = ("minggure", "ehdduddl")
@@ -17,6 +18,8 @@ START = "<!-- attendance:start -->"
 END = "<!-- attendance:end -->"
 MONTH_START = "<!-- monthly-attendance:start -->"
 MONTH_END = "<!-- monthly-attendance:end -->"
+ARENA_START = "<!-- arena:start -->"
+ARENA_END = "<!-- arena:end -->"
 PASS_DAYS = 3
 AUTO_PASS_START = date(2026, 12, 2)
 
@@ -183,6 +186,7 @@ def main():
     records = collect()
     updated = replace_section(readme.read_text(encoding="utf-8"), START, END, render(today, records))
     updated = replace_section(updated, MONTH_START, MONTH_END, render_month(today, records))
+    updated = replace_section(updated, ARENA_START, ARENA_END, render_arena(today, records, MEMBERS, NAMES))
     readme.write_text(updated, encoding="utf-8")
 
 

@@ -76,9 +76,13 @@
 
 ## 👾 00시 실험실 탈출
 
+<table>
+<tr><th width="50%">실험실 탈출</th><th width="50%">⚔ 주간 아레나</th></tr>
+<tr>
+<td width="50%" valign="top">
 <!-- dungeon:start -->
 <table>
-<tr><td colspan="3"><img src="./assets/dungeon.png?v=2" alt="실험실 도트 장면"></td></tr>
+<tr><td colspan="3"><img src="./assets/dungeon.png?v=2" width="360" alt="실험실 도트 장면"></td></tr>
 <tr><td colspan="3" align="center"><a href="https://minggure.github.io/algorithm/game/"><img src="./docs/ui/play-button.png" width="228" alt="▶ 플레이 화면 열기"></a></td></tr>
 <tr><td colspan="3">
 <h3>02 · 환풍구 시장</h3>
@@ -95,6 +99,18 @@
 </td></tr>
 </table>
 <!-- dungeon:end -->
+</td>
+<td width="50%" valign="top">
+<!-- arena:start -->
+<img src="./assets/attendance/arena.svg?v=3d770cd4d1" width="360" alt="전민규 1 대 0 최동영">
+<p>그날의 문제를 자정 전에 풀면 1점. 패스권은 0점.</p>
+<details><summary>지난 우승 기록</summary>
+<p>첫 주가 끝나면 우승 기록이 표시됩니다.</p>
+</details>
+<!-- arena:end -->
+</td>
+</tr>
+</table>
 
 ## 스터디 자료
 

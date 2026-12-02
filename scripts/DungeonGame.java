@@ -159,7 +159,7 @@ class DungeonGame {
         int second = Math.max(0, credits[1] - game.spent[1]);
         lines.add("<table>");
         lines.add("<tr><td colspan=\"3\"><img src=\"./assets/dungeon.png?v=" + game.turn
-            + "\" alt=\"실험실 도트 장면\"></td></tr>");
+            + "\" width=\"360\" alt=\"실험실 도트 장면\"></td></tr>");
         if (!game.room.equals("finish")) {
             lines.add("<tr><td colspan=\"3\" align=\"center\"><a href=\"https://minggure.github.io/algorithm/game/\">"
                 + "<img src=\"./docs/ui/play-button.png\" width=\"228\" alt=\"▶ 플레이 화면 열기\"></a></td></tr>");
