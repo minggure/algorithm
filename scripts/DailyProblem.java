@@ -91,16 +91,16 @@ class DailyProblem {
                 + COURSE_DAYS + "일 과정 완료!</strong> 이번 과정의 문제를 모두 공개했습니다.</td></tr>\n</table>";
         } else {
             Problem problem = select(courseDay);
-            String dateLine = "<p><strong>" + day + " · " + courseDay + "/" + COURSE_DAYS + "일차</strong></p>";
+            String dayLabel = courseDay + "/" + COURSE_DAYS + "일차";
             String current = original.substring(start + START.length(), end);
             String titlePrefix = "<h3><a href=\"" + problem.url() + "\">";
-            String titleLine = current.contains(dateLine)
+            String titleLine = current.contains(" · " + dayLabel + "<")
                 ? current.lines().filter(line -> line.startsWith(titlePrefix)).findFirst().orElse(null)
                 : null;
             if (titleLine == null) {
                 titleLine = titlePrefix + escapeHtml(liveTitle(problem)) + "</a></h3>";
             }
-            content = missionCard(problem, dateLine, titleLine, solutions, arena);
+            content = missionCard(problem, dayLabel, titleLine, solutions, arena);
         }
         String updated = original.substring(0, start + START.length())
             + "\n" + content + "\n\n" + collapsed("지난 문제 보관함", archive(courseDay, solutions))
@@ -214,21 +214,15 @@ class DailyProblem {
         return "[" + escaped + "](" + problem.url() + ")";
     }
 
-    private static String missionCard(Problem problem, String dateLine, String titleLine,
+    private static String missionCard(Problem problem, String dayLabel, String titleLine,
             Map<Member, List<Path>> solutions, String arena) {
         var rows = new ArrayList<String>();
         rows.add("<table>");
         rows.add(arenaRow(arena));
-        rows.add("<tr><td colspan=\"2\"><picture>");
-        rows.add("<source media=\"(max-width: 1120px)\" "
-            + "srcset=\"https://raw.githubusercontent.com/minggure/algorithm/main/assets/daily-mission-mobile.png\">");
-        rows.add("<img src=\"./assets/daily-mission-card.png\" alt=\"\">");
-        rows.add("</picture></td></tr>");
         rows.add("<tr><td colspan=\"2\">");
         rows.add(titleLine);
         rows.add("<p><strong>" + escapeHtml(problem.level()) + "</strong> · "
-            + problem.site().label + " " + problem.id() + "번</p>");
-        rows.add(dateLine);
+            + problem.site().label + " " + problem.id() + "번 · " + dayLabel + "</p>");
         rows.add("</td></tr>");
         String buttonImage = "./docs/ui/solve-" + problem.site().name().toLowerCase(Locale.ROOT) + ".png";
         rows.add("<tr><td colspan=\"2\" align=\"center\"><a href=\"" + problem.url()
@@ -243,7 +237,8 @@ class DailyProblem {
                     + "<a href=\"./" + escapeHtml(relativeUrl(path)) + "\">어떻게 풀었을까?</a>")
                 .orElse("○ 오늘 문제를 풀지 않았어요!");
             String language = index == 0 ? "Java" : "Python";
-            rows.add("<td width=\"50%\"><strong>" + member.name() + "</strong> · " + language
+            String playerColor = index == 0 ? "🔴" : "🔵";
+            rows.add("<td width=\"50%\"><strong>" + playerColor + " " + member.name() + "</strong> · " + language
                 + "<br>" + status + "</td>");
         }
         rows.add("</tr>");

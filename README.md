@@ -26,19 +26,14 @@
 </details>
 <!-- arena:end -->
 </td></tr>
-<tr><td colspan="2"><picture>
-<source media="(max-width: 1120px)" srcset="https://raw.githubusercontent.com/minggure/algorithm/main/assets/daily-mission-mobile.png">
-<img src="./assets/daily-mission-card.png" alt="">
-</picture></td></tr>
 <tr><td colspan="2">
 <h3><a href="https://www.acmicpc.net/problem/10872">팩토리얼</a></h3>
-<p><strong>Bronze V</strong> · 백준 10872번</p>
-<p><strong>2026-12-02 · 1/90일차</strong></p>
+<p><strong>Bronze V</strong> · 백준 10872번 · 1/90일차</p>
 </td></tr>
 <tr><td colspan="2" align="center"><a href="https://www.acmicpc.net/problem/10872" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-baekjoon.png" width="216" alt="백준에서 풀기"></a></td></tr>
 <tr>
-<td width="50%"><strong>전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%EB%B0%B1%EC%A4%80/Bronze/10872.%20%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%96%BC/%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%96%BC.java">어떻게 풀었을까?</a></td>
-<td width="50%"><strong>최동영</strong> · Python<br>○ 오늘 문제를 풀지 않았어요!</td>
+<td width="50%"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%EB%B0%B1%EC%A4%80/Bronze/10872.%20%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%96%BC/%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%96%BC.java">어떻게 풀었을까?</a></td>
+<td width="50%"><strong>🔵 최동영</strong> · Python<br>○ 오늘 문제를 풀지 않았어요!</td>
 </tr>
 <tr><td colspan="2"><details><summary>힌트 보기</summary>
 <p>누적값을 1로 두고 1부터 N까지 곱해보세요. N이 0이면 반복을 한 번도 하지 않아요.</p>
