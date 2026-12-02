@@ -24,11 +24,11 @@
 
 ### 전민규 · @minggure
 
-[![전민규의 GitHub 기여 그래프](./assets/contributions/minggure.svg)](https://github.com/minggure#contribution-graph)
+[![전민규의 GitHub 기여 그래프](./assets/contributions/minggure-calendar.svg)](https://github.com/minggure#contribution-graph)
 
 ### 최동영 · @ehdduddl
 
-[![최동영의 GitHub 기여 그래프](./assets/contributions/ehdduddl.svg)](https://github.com/ehdduddl#contribution-graph)
+[![최동영의 GitHub 기여 그래프](./assets/contributions/ehdduddl-calendar.svg)](https://github.com/ehdduddl#contribution-graph)
 
 ## 풀이 올리는 법
 

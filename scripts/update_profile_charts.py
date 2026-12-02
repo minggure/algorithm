@@ -69,7 +69,7 @@ def main():
             chart.feed(response.read().decode("utf-8"))
         if not 360 <= len(chart.days) <= 380:
             raise ValueError(f"Unexpected GitHub contribution calendar for {username}")
-        (directory / f"{username}.svg").write_text(render(username, chart.days), encoding="utf-8")
+        (directory / f"{username}-calendar.svg").write_text(render(username, chart.days), encoding="utf-8")
 
 
 if __name__ == "__main__":
