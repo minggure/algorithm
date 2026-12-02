@@ -5,18 +5,27 @@
 ## 👾 00시 실험실 탈출
 
 <!-- dungeon:start -->
-![실험실 도트 장면](./assets/dungeon.png?v=1)
+![실험실 도트 장면](./assets/dungeon.png?v=2)
 
-### 01 · 정전된 승강기
+### 02 · 환풍구 시장
 
-비상등 아래 코딩 알이 굴러다닌다. 누군가 알에 ‘절대 전자레인지에 넣지 마시오’라고 써뒀다.
+통풍구에 작은 상점이 있다. 상인은 말 대신 문 열림 소리를 흉내 낸다.
 
-**행동권** 민규 1 · 동영 0  |  **동기화 신호** 0개
+**행동권** 민규 0 · 동영 0  |  **동기화 신호** 0개
 
-**1번째 차례 · 민규 · Java**
+**2번째 차례 · 동영 · Python**
 
-- [▶ 난간을 건너 구출 신호를 쫓기](https://github.com/minggure/algorithm/issues/new?title=Escape+move+1+bridge&body=%EB%82%9C%EA%B0%84%EC%9D%84+%EA%B1%B4%EB%84%88+%EA%B5%AC%EC%B6%9C+%EC%8B%A0%ED%98%B8%EB%A5%BC+%EC%AB%93%EA%B8%B0%0A%0A%EC%9D%B4%EB%8C%80%EB%A1%9C+%EC%9D%B4%EC%8A%88%EB%A5%BC+%EC%A0%9C%EC%B6%9C%ED%95%98%EB%A9%B4+%EC%84%A0%ED%83%9D%EC%9D%B4+%EC%B2%98%EB%A6%AC%EB%90%A9%EB%8B%88%EB%8B%A4.)
-- [▶ 알을 들고 환풍구로 기어들기](https://github.com/minggure/algorithm/issues/new?title=Escape+move+1+vents&body=%EC%95%8C%EC%9D%84+%EB%93%A4%EA%B3%A0+%ED%99%98%ED%92%8D%EA%B5%AC%EB%A1%9C+%EA%B8%B0%EC%96%B4%EB%93%A4%EA%B8%B0%0A%0A%EC%9D%B4%EB%8C%80%EB%A1%9C+%EC%9D%B4%EC%8A%88%EB%A5%BC+%EC%A0%9C%EC%B6%9C%ED%95%98%EB%A9%B4+%EC%84%A0%ED%83%9D%EC%9D%B4+%EC%B2%98%EB%A6%AC%EB%90%A9%EB%8B%88%EB%8B%A4.)
+오늘의 문제나 지난 문제를 하나 풀어 행동권을 얻으세요.
+
+- 삑 소리 세 번을 내고 지름길 지도 받기
+- 차가운 환풍구에서 알을 데워 주기
+
+<details>
+<summary>탐험 기록</summary>
+
+- [#1](https://github.com/minggure/algorithm/issues/1) 민규 · Java · 알이 환풍구에서 메트로놈처럼 통통 튀었다.
+
+</details>
 <!-- dungeon:end -->
 
 <details>
