@@ -216,7 +216,7 @@ class DailyProblem {
         rows.add("</picture></td></tr>");
         rows.add("<tr><td colspan=\"2\">");
         rows.add(titleLine);
-        rows.add("<p><kbd>" + escapeHtml(problem.level()) + "</kbd> · "
+        rows.add("<p><strong>" + escapeHtml(problem.level()) + "</strong> · "
             + problem.site().label + " " + problem.id() + "번</p>");
         rows.add(dateLine);
         rows.add("</td></tr>");
@@ -228,8 +228,9 @@ class DailyProblem {
         for (int index = 0; index < MEMBERS.size(); index++) {
             Member member = MEMBERS.get(index);
             String status = findSolution(member, problem, solutions)
-                .map(path -> "<a href=\"./" + escapeHtml(relativeUrl(path)) + "\">✅ 풀이 보기</a>")
-                .orElse("○ 풀이 대기");
+                .map(path -> "<strong>✅ 오늘의 미션 완료!</strong><br>"
+                    + "<a href=\"./" + escapeHtml(relativeUrl(path)) + "\">풀이 보기</a>")
+                .orElse("○ 오늘 풀이 대기");
             String language = index == 0 ? "Java" : "Python";
             rows.add("<td width=\"50%\"><strong>" + member.name() + "</strong> · " + language
                 + "<br>" + status + "</td>");
