@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Pattern;
@@ -186,17 +187,16 @@ class DailyProblem {
             content = "**" + COURSE_DAYS + "일 과정 완료!** 이번 과정의 문제를 모두 공개했습니다.";
         } else {
             Problem problem = select(courseDay);
-            String dateLine = "<img src=\"./assets/daily-beacon.gif\" width=\"16\" height=\"16\" alt=\"\"> "
-                + "**" + day + " · " + courseDay + "/" + COURSE_DAYS + "일차**";
+            String dateLine = "<p><strong>" + day + " · " + courseDay + "/" + COURSE_DAYS + "일차</strong></p>";
             String current = original.substring(start + START.length(), end);
-            List<String> lines = current.lines().filter(line -> !line.isBlank()).toList();
-            String problemLine = lines.size() >= 2 && lines.get(0).equals(dateLine)
-                && lines.get(1).startsWith("### [") && lines.get(1).contains("](" + problem.url() + ")")
-                ? lines.get(1) : "### " + problemLink(problem, liveTitle(problem));
-            String metadata = problem.site().label + " " + problem.id() + " · " + problem.level();
-            content = dateLine + "\n\n" + problemLine + "\n\n" + metadata
-                + "\n\n" + progress(problem, solutions)
-                + "\n\n" + collapsed("오늘의 문제 힌트", hint(problem));
+            String titlePrefix = "<h3><a href=\"" + problem.url() + "\">";
+            String titleLine = current.contains(dateLine)
+                ? current.lines().filter(line -> line.startsWith(titlePrefix)).findFirst().orElse(null)
+                : null;
+            if (titleLine == null) {
+                titleLine = titlePrefix + escapeHtml(liveTitle(problem)) + "</a></h3>";
+            }
+            content = missionCard(problem, dateLine, titleLine, solutions);
         }
         String updated = original.substring(0, start + START.length())
             + "\n" + content + "\n\n" + collapsed("지난 문제 보관함", archive(courseDay, solutions))
@@ -243,22 +243,43 @@ class DailyProblem {
         return problem.title();
     }
 
+    private static String escapeHtml(String text) {
+        return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace("\"", "&quot;");
+    }
+
     private static String problemLink(Problem problem, String title) {
-        String escaped = title.replace("&", "&amp;").replace("<", "&lt;")
-            .replace(">", "&gt;").replace("[", "&#91;").replace("]", "&#93;");
+        String escaped = escapeHtml(title).replace("[", "&#91;").replace("]", "&#93;");
         return "[" + escaped + "](" + problem.url() + ")";
     }
 
-    private static String progress(Problem problem, Map<Member, List<Path>> solutions) {
-        var labels = new ArrayList<String>();
-        var statuses = new ArrayList<String>();
-        for (Member member : MEMBERS) {
-            labels.add(member.name());
-            String status = solutionStatus(member, problem, solutions);
-            statuses.add(status.equals("—") ? "▫️ 풀이 대기" : status);
+    private static String missionCard(Problem problem, String dateLine, String titleLine,
+            Map<Member, List<Path>> solutions) {
+        var rows = new ArrayList<String>();
+        rows.add("<table>");
+        rows.add("<tr><td colspan=\"2\"><img src=\"./assets/daily-mission.gif\" width=\"720\" alt=\"\"></td></tr>");
+        rows.add("<tr><td colspan=\"2\">");
+        rows.add(dateLine);
+        rows.add(titleLine);
+        rows.add("<p>" + problem.site().label + " " + problem.id() + "번 · " + problem.level()
+            + " · 자정(KST)에 갱신</p>");
+        rows.add("</td></tr>");
+        rows.add("<tr>");
+        for (int index = 0; index < MEMBERS.size(); index++) {
+            Member member = MEMBERS.get(index);
+            String status = findSolution(member, problem, solutions)
+                .map(path -> "<a href=\"./" + escapeHtml(relativeUrl(path)) + "\">✅ 풀이 보기</a>")
+                .orElse("○ 풀이 대기");
+            String language = index == 0 ? "Java" : "Python";
+            rows.add("<td width=\"50%\"><strong>" + member.name() + "</strong> · " + language
+                + "<br>" + status + "</td>");
         }
-        return "| " + String.join(" | ", labels) + " |\n| :---: | :---: |\n| "
-            + String.join(" | ", statuses) + " |";
+        rows.add("</tr>");
+        rows.add("<tr><td colspan=\"2\"><details><summary>막혔을 때 힌트</summary>");
+        rows.add("<p>" + escapeHtml(hint(problem)).replaceAll("`([^`]+)`", "<code>$1</code>") + "</p>");
+        rows.add("</details></td></tr>");
+        rows.add("</table>");
+        return String.join("\n", rows);
     }
 
     private static String collapsed(String title, String body) {
@@ -288,13 +309,18 @@ class DailyProblem {
     }
 
     private static String solutionStatus(Member member, Problem problem, Map<Member, List<Path>> solutions) {
+        return findSolution(member, problem, solutions)
+            .map(path -> "✅ [풀이 보기](./" + relativeUrl(path) + ")")
+            .orElse("—");
+    }
+
+    private static Optional<Path> findSolution(Member member, Problem problem,
+            Map<Member, List<Path>> solutions) {
         Path root = Path.of(member.account());
         Pattern problemFolder = Pattern.compile("^" + problem.id() + "(?:$|[. _-].*)");
         return solutions.get(member).stream()
             .filter(path -> matchesSolution(root.relativize(path), problem, problemFolder))
-            .findFirst()
-            .map(path -> "✅ [풀이 보기](./" + relativeUrl(path) + ")")
-            .orElse("—");
+            .findFirst();
     }
 
     private static Map<Member, List<Path>> solutionFiles() throws IOException {
@@ -402,7 +428,7 @@ class DailyProblem {
             Problem problem = day == 0 ? warmup : select(day);
             int solved = 0;
             for (int index = 0; index < MEMBERS.size(); index++) {
-                if (!solutionStatus(MEMBERS.get(index), problem, solutions).equals("—")) {
+                if (findSolution(MEMBERS.get(index), problem, solutions).isPresent()) {
                     credits[index]++;
                     solved++;
                 }

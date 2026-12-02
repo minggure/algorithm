@@ -1,26 +1,23 @@
 # 하루 한 문제
 
-**전민규 · Java**　×　**최동영 · Python**
-
 ## 오늘의 문제
 
 <!-- daily-problem:start -->
-<img src="./assets/daily-beacon.gif" width="16" height="16" alt=""> **2026-12-02 · 1/90일차**
-
-### [A+B](https://www.acmicpc.net/problem/1000)
-
-백준 1000 · Bronze V
-
-| 전민규 | 최동영 |
-| :---: | :---: |
-| ▫️ 풀이 대기 | ▫️ 풀이 대기 |
-
-<details>
-<summary>오늘의 문제 힌트</summary>
-
-Java는 `Scanner.nextInt()`로 정수 두 개를 읽어보세요. Python은 `input().split()`으로 입력을 둘로 나누고 각각 정수로 바꿔보세요.
-
-</details>
+<table>
+<tr><td colspan="2"><img src="./assets/daily-mission.gif" width="720" alt=""></td></tr>
+<tr><td colspan="2">
+<p><strong>2026-12-02 · 1/90일차</strong></p>
+<h3><a href="https://www.acmicpc.net/problem/1000">A+B</a></h3>
+<p>백준 1000번 · Bronze V · 자정(KST)에 갱신</p>
+</td></tr>
+<tr>
+<td width="50%"><strong>전민규</strong> · Java<br>○ 풀이 대기</td>
+<td width="50%"><strong>최동영</strong> · Python<br>○ 풀이 대기</td>
+</tr>
+<tr><td colspan="2"><details><summary>막혔을 때 힌트</summary>
+<p>Java는 <code>Scanner.nextInt()</code>로 정수 두 개를 읽어보세요. Python은 <code>input().split()</code>으로 입력을 둘로 나누고 각각 정수로 바꿔보세요.</p>
+</details></td></tr>
+</table>
 
 <details>
 <summary>지난 문제 보관함</summary>
@@ -29,8 +26,6 @@ Java는 `Scanner.nextInt()`로 정수 두 개를 읽어보세요. Python은 `inp
 
 </details>
 <!-- daily-problem:end -->
-
-매일 자정(KST)에 새 문제 공개 · 풀이를 올리면 각자 칸에 링크가 표시돼요.
 
 <details>
 <summary>90일 학습 순서</summary>
