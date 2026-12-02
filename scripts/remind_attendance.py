@@ -19,7 +19,8 @@ def reminder(day, records):
     marker = f"<!-- attendance-reminder:{day.isoformat()} -->"
     return marker, (
         f"{marker}\n{mentions} 오늘({day:%m/%d}, 한국 시간) 풀이 기록이 아직 없어요. "
-        "오늘 푼 문제가 있다면 각자 폴더에 올려주세요."
+        "오늘 푼 문제가 있다면 각자 폴더에 올려주세요.\n\n"
+        "[오늘의 문제](https://github.com/minggure/algorithm#오늘의-문제)"
     )
 
 

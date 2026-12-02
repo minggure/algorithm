@@ -5,6 +5,7 @@ on:
     branches: [main]
   schedule:
     - cron: '7 15 * * *'
+    - cron: '0 23 * * *'
   workflow_dispatch:
 
 permissions:
@@ -31,6 +32,7 @@ jobs:
             git fetch origin main
             git switch --detach origin/main
             python3 scripts/update_attendance.py
+            java scripts/DailyProblem.java
             if ! python3 -B scripts/update_profile_charts.py; then
               echo '::warning::GitHub 프로필 잔디를 갱신하지 못했습니다.'
             fi
