@@ -55,17 +55,20 @@ def pass_status(today, records):
     for member in MEMBERS:
         solved_dates = {day for (day, login), paths in records.items()
                         if login == member and paths and day <= today}
-        solved = sum(day < AUTO_PASS_START for day in solved_dates)
-        balance = solved // PASS_DAYS
-        for offset in range((today - AUTO_PASS_START).days + 1):
-            day = AUTO_PASS_START + timedelta(days=offset)
+        streak = 0
+        balance = 0
+        first_day = min(solved_dates, default=AUTO_PASS_START)
+        for offset in range((today - first_day).days + 1):
+            day = first_day + timedelta(days=offset)
             if day in solved_dates:
-                solved += 1
-                if solved % PASS_DAYS == 0:
+                streak += 1
+                if streak % PASS_DAYS == 0:
                     balance += 1
-            elif day < today and balance > 0:
-                balance -= 1
-                accepted.add((day, member))
+            else:
+                streak = 0
+                if AUTO_PASS_START <= day < today and balance > 0:
+                    balance -= 1
+                    accepted.add((day, member))
         balances[member] = balance
     return accepted, balances
 
@@ -109,7 +112,7 @@ def render(today, records):
     rows.extend(["", "| 출석 패스권 | 남은 장수 |", "| --- | ---: |"])
     for member, name in zip(MEMBERS, NAMES):
         rows.append(f"| **{name}** | {balances[member]}장 |")
-    rows.extend(["", "풀이한 날이 3일 쌓이면 1장 적립됩니다. 한국시간 자정까지 풀이 기록이 없으면 1장을 자동으로 사용합니다. 남은 패스권이 없으면 미출석(X)으로 표시됩니다."])
+    rows.extend(["", "실제로 문제를 3일 연속 풀 때마다 1장 적립됩니다. 패스 사용일과 미출석일에는 연속 풀이가 끊깁니다. 한국시간 자정까지 풀이 기록이 없으면 1장을 자동으로 사용합니다. 남은 패스권이 없으면 미출석(X)으로 표시됩니다."])
     links = []
     for day in days:
         for member, name in zip(MEMBERS, NAMES):
