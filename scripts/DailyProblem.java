@@ -219,7 +219,7 @@ class DailyProblem {
         var rows = new ArrayList<String>();
         rows.add("<table>");
         rows.add(arenaRow(arena));
-        rows.add("<tr><td colspan=\"2\">");
+        rows.add("<tr><td colspan=\"2\" align=\"center\">");
         rows.add(titleLine);
         rows.add("<p><strong>" + escapeHtml(problem.level()) + "</strong> · "
             + problem.site().label + " " + problem.id() + "번 · " + dayLabel + "</p>");

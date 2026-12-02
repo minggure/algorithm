@@ -27,7 +27,7 @@
 </details>
 <!-- arena:end -->
 </td></tr>
-<tr><td colspan="2">
+<tr><td colspan="2" align="center">
 <h3><a href="https://www.acmicpc.net/problem/10872">팩토리얼</a></h3>
 <p><strong>Bronze V</strong> · 백준 10872번 · 1/90일차</p>
 </td></tr>
