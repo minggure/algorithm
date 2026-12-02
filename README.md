@@ -1,5 +1,3 @@
-# 하루 한 문제
-
 ## 오늘의 문제
 
 <!-- daily-problem:start -->
