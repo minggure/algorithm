@@ -56,7 +56,7 @@
 <!-- dungeon:start -->
 <table>
 <tr><td colspan="3"><img src="./assets/dungeon.png?v=2" alt="실험실 도트 장면"></td></tr>
-<tr><td colspan="3" align="center"><h2><a href="https://minggure.github.io/algorithm/game/"><kbd>▶</kbd> 플레이 화면 열기</a></h2></td></tr>
+<tr><td colspan="3" align="center"><h3><a href="https://minggure.github.io/algorithm/game/"><kbd>▶</kbd> 플레이 화면 열기</a></h3></td></tr>
 <tr><td colspan="3">
 <h3>02 · 환풍구 시장</h3>
 <p>통풍구에 작은 상점이 있다. 상인은 말 대신 문 열림 소리를 흉내 낸다.</p>
