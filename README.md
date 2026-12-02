@@ -49,7 +49,7 @@
 <table>
 <tr><th colspan="2" align="left"><img src="./docs/ui/attendance-pass.png" width="36" height="36" alt="" align="middle"> 출석 패스권 · 남은 장수</th></tr>
 <tr>
-<td width="50%" align="center">전민규<br><strong>0장</strong><br><kbd>■□□</kbd> 1/3일</td>
+<td width="50%" align="center">전민규<br><strong>19장</strong><br><kbd>■□□</kbd> 1/3일</td>
 <td width="50%" align="center">최동영<br><strong>0장</strong><br><kbd>□□□</kbd> 0/3일</td>
 </tr>
 </table>
