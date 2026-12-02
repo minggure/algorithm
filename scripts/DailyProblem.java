@@ -238,7 +238,7 @@ class DailyProblem {
                 .orElse("○ 오늘 문제를 풀지 않았어요!");
             String language = index == 0 ? "Java" : "Python";
             String playerColor = index == 0 ? "🔴" : "🔵";
-            rows.add("<td width=\"50%\"><strong>" + playerColor + " " + member.name() + "</strong> · " + language
+            rows.add("<td width=\"50%\" align=\"center\" valign=\"top\"><strong>" + playerColor + " " + member.name() + "</strong> · " + language
                 + "<br>" + status + "</td>");
         }
         rows.add("</tr>");
