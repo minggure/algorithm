@@ -6,6 +6,9 @@ from zoneinfo import ZoneInfo
 
 KST = ZoneInfo("Asia/Seoul")
 MEMBERS = ("minggure", "ehdduddl")
+NAMES = ("전민규", "최동영")
+WEEKDAYS = "월화수목금토일"
+HEATMAP_WEEKS = 8
 START = "<!-- attendance:start -->"
 END = "<!-- attendance:end -->"
 
@@ -47,10 +50,10 @@ def render(today, records):
     rows = [
         f"**오늘 ({today:%m/%d}, KST) · {completed}/2명 완료**",
         "",
-        "| 날짜 | 전민규 | 최동영 |",
+        f"| 날짜 | {' | '.join(NAMES)} |",
         "| --- | --- | --- |",
     ]
-    for offset, weekday in enumerate("월화수목금토일"):
+    for offset, weekday in enumerate(WEEKDAYS):
         day = monday + timedelta(days=offset)
         cells = []
         for member in MEMBERS:
@@ -61,7 +64,46 @@ def render(today, records):
             )
             cells.append(f"✅ {links}" if paths else "—")
         rows.append(f"| {day:%m/%d} ({weekday}) | {' | '.join(cells)} |")
-    return "\n".join(rows)
+    return "\n".join(rows + [""] + render_heatmaps(today, monday, records))
+
+
+def render_heatmaps(today, monday, records):
+    weeks = [
+        monday - timedelta(weeks=offset)
+        for offset in reversed(range(HEATMAP_WEEKS))
+    ]
+    headings = " | ".join(f"{week:%m/%d}" for week in weeks)
+    alignment = " | ".join(":---:" for _ in weeks)
+    rows = [
+        "## 알고리즘 잔디 · 최근 8주",
+        "",
+        "🟩 풀이 기록 있음 · ⬜ 기록 없음 · — 아직 오지 않은 날짜",
+    ]
+
+    for member, name in zip(MEMBERS, NAMES):
+        active_days = 0
+        grid = []
+        for offset, weekday in enumerate(WEEKDAYS):
+            cells = []
+            for week in weeks:
+                day = week + timedelta(days=offset)
+                if day > today:
+                    cells.append("—")
+                elif records.get((day, member)):
+                    cells.append("🟩")
+                    active_days += 1
+                else:
+                    cells.append("⬜")
+            grid.append(f"| {weekday} | {' | '.join(cells)} |")
+        rows.extend([
+            "",
+            f"### {name} · {active_days}일 완료",
+            "",
+            f"| 주 시작 | {headings} |",
+            f"| --- | {alignment} |",
+            *grid,
+        ])
+    return rows
 
 
 def main():
