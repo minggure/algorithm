@@ -31,28 +31,28 @@ class DailyProblem {
     private static final Set<String> SUPPORT_FILES = Set.of("readme", "license", "sample", "example");
     private static final Pattern HTML_TITLE = Pattern.compile("<title[^>]*>(.*?)</title>", Pattern.DOTALL);
     private static final List<Problem> BAEKJOON = List.of(
-        new Problem(Site.BAEKJOON, 10818, "최소, 최대", "Bronze III"),
-        new Problem(Site.BAEKJOON, 2562, "최댓값", "Bronze III"),
-        new Problem(Site.BAEKJOON, 2577, "숫자의 개수", "Bronze II"),
-        new Problem(Site.BAEKJOON, 3052, "나머지", "Bronze II"),
-        new Problem(Site.BAEKJOON, 1546, "평균", "Bronze I"),
-        new Problem(Site.BAEKJOON, 8958, "OX퀴즈", "Bronze II"),
-        new Problem(Site.BAEKJOON, 1152, "단어의 개수", "Bronze II"),
-        new Problem(Site.BAEKJOON, 2675, "문자열 반복", "Bronze II"),
-        new Problem(Site.BAEKJOON, 2908, "상수", "Bronze II"),
-        new Problem(Site.BAEKJOON, 11654, "아스키 코드", "Bronze V")
+        new Problem(Site.BAEKJOON, 1000, "A+B", "Bronze V"),
+        new Problem(Site.BAEKJOON, 1001, "A-B", "Bronze V"),
+        new Problem(Site.BAEKJOON, 10998, "A×B", "Bronze V"),
+        new Problem(Site.BAEKJOON, 1008, "A/B", "Bronze V"),
+        new Problem(Site.BAEKJOON, 1330, "두 수 비교하기", "Bronze V"),
+        new Problem(Site.BAEKJOON, 9498, "시험 성적", "Bronze V"),
+        new Problem(Site.BAEKJOON, 2739, "구구단", "Bronze V"),
+        new Problem(Site.BAEKJOON, 8393, "합", "Bronze V"),
+        new Problem(Site.BAEKJOON, 10807, "개수 세기", "Bronze V"),
+        new Problem(Site.BAEKJOON, 10818, "최소, 최대", "Bronze III")
     );
     private static final List<Problem> PROGRAMMERS = List.of(
-        new Problem(Site.PROGRAMMERS, 12909, "올바른 괄호", "Lv.2"),
-        new Problem(Site.PROGRAMMERS, 12906, "같은 숫자는 싫어", "Lv.1"),
-        new Problem(Site.PROGRAMMERS, 42840, "모의고사", "Lv.1"),
-        new Problem(Site.PROGRAMMERS, 42576, "완주하지 못한 선수", "Lv.1"),
-        new Problem(Site.PROGRAMMERS, 12901, "2016년", "Lv.1"),
-        new Problem(Site.PROGRAMMERS, 12903, "가운데 글자 가져오기", "Lv.1"),
-        new Problem(Site.PROGRAMMERS, 12916, "문자열 내 p와 y의 개수", "Lv.1"),
-        new Problem(Site.PROGRAMMERS, 12918, "문자열 다루기 기본", "Lv.1"),
-        new Problem(Site.PROGRAMMERS, 12912, "두 정수 사이의 합", "Lv.1"),
-        new Problem(Site.PROGRAMMERS, 42586, "기능개발", "Lv.2")
+        new Problem(Site.PROGRAMMERS, 120802, "두 수의 합 구하기", "Lv.0"),
+        new Problem(Site.PROGRAMMERS, 120803, "두 수의 차 구하기", "Lv.0"),
+        new Problem(Site.PROGRAMMERS, 120804, "두 수의 곱 구하기", "Lv.0"),
+        new Problem(Site.PROGRAMMERS, 120805, "몫 구하기", "Lv.0"),
+        new Problem(Site.PROGRAMMERS, 120807, "숫자 비교하기", "Lv.0"),
+        new Problem(Site.PROGRAMMERS, 120830, "양꼬치", "Lv.0"),
+        new Problem(Site.PROGRAMMERS, 120831, "짝수의 합", "Lv.0"),
+        new Problem(Site.PROGRAMMERS, 120813, "짝수는 싫어요", "Lv.0"),
+        new Problem(Site.PROGRAMMERS, 120583, "중복된 숫자 개수", "Lv.0"),
+        new Problem(Site.PROGRAMMERS, 120817, "배열의 평균값", "Lv.0")
     );
 
     private enum Site {
