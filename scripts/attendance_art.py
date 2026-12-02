@@ -8,6 +8,7 @@ MUTED = "#aebcd4"
 QUIET = "#7d8da8"
 TODAY = "#74e3e1"
 PASS = "#ffcf86"
+MISSED = "#ff968f"
 MEMBER_COLORS = ("#c9acff", "#89edb5")
 FONT = "system-ui, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif"
 
@@ -31,6 +32,8 @@ def mark(x, y, state, color):
         )
     if state == "pass":
         return label("P", x, y + 5, 15, PASS, 750, "middle")
+    if state == "missed":
+        return label("X", x, y + 5, 15, MISSED, 750, "middle")
     if state == "future":
         return f'<path d="M{x - 5} {y}h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>'
     return f'<circle cx="{x}" cy="{y}" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>'
@@ -55,9 +58,10 @@ def date_range(days):
 def key(y):
     return [
         mark(28, y - 4, "done", TODAY), label("출석", 43, y, 12, MUTED),
-        mark(98, y - 4, "empty", TODAY), label("기록 없음", 111, y, 12, MUTED),
-        mark(179, y - 4, "future", TODAY), label("예정", 191, y, 12, MUTED),
-        mark(235, y - 4, "pass", PASS), label("패스", 246, y, 12, MUTED),
+        mark(98, y - 4, "empty", TODAY), label("대기", 111, y, 12, MUTED),
+        mark(155, y - 4, "future", TODAY), label("예정", 167, y, 12, MUTED),
+        mark(210, y - 4, "pass", PASS), label("패스", 221, y, 12, MUTED),
+        mark(267, y - 4, "missed", MISSED), label("미출석", 280, y, 12, MUTED),
     ]
 
 

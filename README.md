@@ -32,16 +32,16 @@
 
 <!-- attendance:start -->
 <picture>
-<source media="(max-width: 1120px)" srcset="https://raw.githubusercontent.com/minggure/algorithm/main/assets/attendance/week-mobile.svg?v=c8d344deb2">
-<img src="./assets/attendance/week.svg?v=c8d344deb2" alt="11/30부터 12/06까지의 주간 출석. 오늘 12/02 1/2명 완료. 전민규 1일, 최동영 0일 출석.">
+<source media="(max-width: 1120px)" srcset="https://raw.githubusercontent.com/minggure/algorithm/main/assets/attendance/week-mobile.svg?v=953dec502e">
+<img src="./assets/attendance/week.svg?v=953dec502e" alt="11/30부터 12/06까지의 주간 출석. 오늘 12/02 1/2명 완료. 전민규 1일, 최동영 0일 출석.">
 </picture>
 
-| 오늘의 패스권 | 남은 장수 |
+| 출석 패스권 | 남은 장수 |
 | --- | ---: |
-| **전민규** · 오늘 풀이 완료 | 0장 |
-| **최동영** · 모으는 중 | 0장 |
+| **전민규** | 0장 |
+| **최동영** | 0장 |
 
-풀이한 날이 3일 쌓일 때마다 1장을 받습니다. **오늘 패스 쓰기**를 누르고 파일을 커밋하면 출석표에 반영됩니다.
+풀이한 날이 3일 쌓이면 1장 적립됩니다. 한국시간 자정까지 풀이 기록이 없으면 1장을 자동으로 사용합니다. 남은 패스권이 없으면 미출석(X)으로 표시됩니다.
 
 <details>
 <summary>이번 주 풀이 전체 보기</summary>

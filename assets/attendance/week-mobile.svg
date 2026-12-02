@@ -9,12 +9,12 @@
 <text x="273" y="78" fill="#89edb5" font-size="13" font-weight="760" text-anchor="middle">동영 0일</text>
 <rect x="16" y="91" width="312" height="34" rx="8" fill="#141e32" stroke="#27344c"/>
 <text x="28" y="113" fill="#f3f6ff" font-size="16" font-weight="700" text-anchor="start">11.30 월</text>
-<circle cx="183" cy="108" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>
-<circle cx="273" cy="108" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>
+<text x="183" y="113" fill="#ff968f" font-size="15" font-weight="750" text-anchor="middle">X</text>
+<text x="273" y="113" fill="#ff968f" font-size="15" font-weight="750" text-anchor="middle">X</text>
 <rect x="16" y="130" width="312" height="34" rx="8" fill="#141e32" stroke="#27344c"/>
 <text x="28" y="152" fill="#f3f6ff" font-size="16" font-weight="700" text-anchor="start">12.01 화</text>
-<circle cx="183" cy="147" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>
-<circle cx="273" cy="147" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>
+<text x="183" y="152" fill="#ff968f" font-size="15" font-weight="750" text-anchor="middle">X</text>
+<text x="273" y="152" fill="#ff968f" font-size="15" font-weight="750" text-anchor="middle">X</text>
 <rect x="16" y="169" width="312" height="34" rx="8" fill="#172b40" stroke="#74e3e1"/>
 <text x="28" y="191" fill="#f3f6ff" font-size="16" font-weight="700" text-anchor="start">12.02 수</text>
 <circle cx="183" cy="186" r="9" fill="#c9acff"/><path d="M179 186l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -40,9 +40,11 @@
 <circle cx="28" cy="384" r="9" fill="#74e3e1"/><path d="M24 384l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <text x="43" y="388" fill="#aebcd4" font-size="12" font-weight="400" text-anchor="start">출석</text>
 <circle cx="98" cy="384" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>
-<text x="111" y="388" fill="#aebcd4" font-size="12" font-weight="400" text-anchor="start">기록 없음</text>
-<path d="M174 384h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
-<text x="191" y="388" fill="#aebcd4" font-size="12" font-weight="400" text-anchor="start">예정</text>
-<text x="235" y="389" fill="#ffcf86" font-size="15" font-weight="750" text-anchor="middle">P</text>
-<text x="246" y="388" fill="#aebcd4" font-size="12" font-weight="400" text-anchor="start">패스</text>
+<text x="111" y="388" fill="#aebcd4" font-size="12" font-weight="400" text-anchor="start">대기</text>
+<path d="M150 384h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
+<text x="167" y="388" fill="#aebcd4" font-size="12" font-weight="400" text-anchor="start">예정</text>
+<text x="210" y="389" fill="#ffcf86" font-size="15" font-weight="750" text-anchor="middle">P</text>
+<text x="221" y="388" fill="#aebcd4" font-size="12" font-weight="400" text-anchor="start">패스</text>
+<text x="267" y="389" fill="#ff968f" font-size="15" font-weight="750" text-anchor="middle">X</text>
+<text x="280" y="388" fill="#aebcd4" font-size="12" font-weight="400" text-anchor="start">미출석</text>
 </svg>

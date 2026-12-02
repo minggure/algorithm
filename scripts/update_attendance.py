@@ -1,9 +1,9 @@
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from hashlib import sha256
 from html import escape
 from pathlib import Path
 import subprocess
-from urllib.parse import quote, urlencode
+from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 from attendance_art import narrow, wide
@@ -15,6 +15,7 @@ WEEKDAYS = "월화수목금토일"
 START = "<!-- attendance:start -->"
 END = "<!-- attendance:end -->"
 PASS_DAYS = 3
+AUTO_PASS_START = date(2026, 12, 2)
 
 
 def git(*args):
@@ -23,10 +24,9 @@ def git(*args):
 
 def collect():
     records = {}
-    requests = set()
     history = git(
         "log", "--no-merges", "--format=%x00%H%x00%aI%x00",
-        "--name-only", "--diff-filter=AM", "--no-renames", "-z", "--", *MEMBERS, "passes"
+        "--name-only", "--diff-filter=AM", "--no-renames", "-z", "--", *MEMBERS
     ).split(b"\0")
     day = None
     fields = iter(history)
@@ -37,11 +37,6 @@ def collect():
             day = datetime.fromisoformat(next(fields).decode()).astimezone(KST).date()
             continue
         path = field.removeprefix(b"\n").decode("utf-8", errors="surrogateescape")
-        parts = Path(path).parts
-        if len(parts) == 3 and parts[0] == "passes" and parts[1] in MEMBERS:
-            if day and parts[2] == f"{day.isoformat()}.txt" and Path(path).is_file():
-                requests.add((day, parts[1]))
-            continue
         member, _, filename = path.partition("/")
         if day is None or member not in MEMBERS or not filename:
             continue
@@ -51,23 +46,27 @@ def collect():
             continue
         if Path(path).is_file():
             records.setdefault((day, member), set()).add(path)
-    return records, requests
+    return records
 
 
-def pass_status(today, records, requests):
-    solved = {member: 0 for member in MEMBERS}
-    balances = {member: 0 for member in MEMBERS}
+def pass_status(today, records):
     accepted = set()
-    for day, member in sorted(records.keys() | requests):
-        if day > today:
-            continue
-        if records.get((day, member)):
-            solved[member] += 1
-            if solved[member] % PASS_DAYS == 0:
-                balances[member] += 1
-        elif (day, member) in requests and balances[member]:
-            balances[member] -= 1
-            accepted.add((day, member))
+    balances = {}
+    for member in MEMBERS:
+        solved_dates = {day for (day, login), paths in records.items()
+                        if login == member and paths and day <= today}
+        solved = sum(day < AUTO_PASS_START for day in solved_dates)
+        balance = solved // PASS_DAYS
+        for offset in range((today - AUTO_PASS_START).days + 1):
+            day = AUTO_PASS_START + timedelta(days=offset)
+            if day in solved_dates:
+                solved += 1
+                if solved % PASS_DAYS == 0:
+                    balance += 1
+            elif day < today and balance > 0:
+                balance -= 1
+                accepted.add((day, member))
+        balances[member] = balance
     return accepted, balances
 
 
@@ -75,14 +74,14 @@ def solution_url(path):
     return "./" + quote(path, errors="surrogateescape")
 
 
-def render(today, records, requests):
-    used_passes, balances = pass_status(today, records, requests)
+def render(today, records):
+    used_passes, balances = pass_status(today, records)
     monday = today - timedelta(days=today.weekday())
     days = [monday + timedelta(days=offset) for offset in range(7)]
-    completed = sum(bool(records.get((today, member))) or (today, member) in used_passes for member in MEMBERS)
+    completed = sum(bool(records.get((today, member))) for member in MEMBERS)
     states = [
         ["done" if records.get((day, member)) else "pass" if (day, member) in used_passes
-         else "future" if day > today else "empty"
+         else "future" if day > today else "empty" if day == today else "missed"
          for member in MEMBERS]
         for day in days
     ]
@@ -107,24 +106,10 @@ def render(today, records, requests):
         "</picture>",
     ]
 
-    rows.extend(["", "| 오늘의 패스권 | 남은 장수 |", "| --- | ---: |"])
+    rows.extend(["", "| 출석 패스권 | 남은 장수 |", "| --- | ---: |"])
     for member, name in zip(MEMBERS, NAMES):
-        key = (today, member)
-        if key in used_passes:
-            action = "오늘 사용 완료"
-        elif key in records:
-            action = "오늘 풀이 완료"
-        elif key in requests:
-            action = "오늘 사용 불가"
-        elif balances[member]:
-            query = urlencode({"filename": f"{today.isoformat()}.txt", "value": "PASS\n",
-                               "message": f"Use attendance pass on {today.isoformat()}"})
-            url = f"https://github.com/minggure/algorithm/new/main/passes/{member}?{query}"
-            action = f"[오늘 패스 쓰기]({url})"
-        else:
-            action = "모으는 중"
-        rows.append(f"| **{name}** · {action} | {balances[member]}장 |")
-    rows.extend(["", "풀이한 날이 3일 쌓일 때마다 1장을 받습니다. **오늘 패스 쓰기**를 누르고 파일을 커밋하면 출석표에 반영됩니다."])
+        rows.append(f"| **{name}** | {balances[member]}장 |")
+    rows.extend(["", "풀이한 날이 3일 쌓이면 1장 적립됩니다. 한국시간 자정까지 풀이 기록이 없으면 1장을 자동으로 사용합니다. 남은 패스권이 없으면 미출석(X)으로 표시됩니다."])
     links = []
     for day in days:
         for member, name in zip(MEMBERS, NAMES):
@@ -145,7 +130,7 @@ def main():
     readme = Path("README.md")
     before, middle = readme.read_text(encoding="utf-8").split(START, 1)
     _, after = middle.split(END, 1)
-    attendance = render(datetime.now(KST).date(), *collect())
+    attendance = render(datetime.now(KST).date(), collect())
     readme.write_text(f"{before}{START}\n{attendance}\n{END}{after}", encoding="utf-8")
 
 
