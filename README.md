@@ -83,6 +83,14 @@
 
 ## 스터디 자료
 
+### 공동 스터디 티어
+
+<!-- study-tier:start -->
+**Bronze V** · 전민규와 최동영 공동
+
+최근 백준 문제 기준 · [팩토리얼](https://www.acmicpc.net/problem/10872)
+<!-- study-tier:end -->
+
 <details>
 <summary>90일 학습 순서</summary>
 
