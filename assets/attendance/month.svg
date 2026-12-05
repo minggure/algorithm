@@ -30,7 +30,7 @@
 <rect x="258" y="100" width="43" height="48" rx="6" fill="#172b40" stroke="#74e3e1"/>
 <text x="265" y="116" fill="#74e3e1" font-size="13" font-weight="760" text-anchor="start">5</text>
 <circle cx="270" cy="132" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>
-<circle cx="289" cy="132" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>
+<circle cx="289" cy="132" r="9" fill="#89edb5"/><path d="M285 132l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <rect x="306" y="100" width="43" height="48" rx="6" fill="#141e32" stroke="#27344c"/>
 <text x="313" y="116" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">6</text>
 <path d="M313 132h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
