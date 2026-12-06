@@ -31,14 +31,14 @@
 <text x="265" y="116" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">5</text>
 <text x="270" y="137" fill="#ffcf86" font-size="15" font-weight="750" text-anchor="middle">P</text>
 <circle cx="289" cy="132" r="9" fill="#89edb5"/><path d="M285 132l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<rect x="306" y="100" width="43" height="48" rx="6" fill="#172b40" stroke="#74e3e1"/>
-<text x="313" y="116" fill="#74e3e1" font-size="13" font-weight="760" text-anchor="start">6</text>
+<rect x="306" y="100" width="43" height="48" rx="6" fill="#141e32" stroke="#27344c"/>
+<text x="313" y="116" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">6</text>
 <circle cx="318" cy="132" r="9" fill="#c9acff"/><path d="M314 132l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <circle cx="337" cy="132" r="9" fill="#89edb5"/><path d="M333 132l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<rect x="18" y="153" width="43" height="48" rx="6" fill="#141e32" stroke="#27344c"/>
-<text x="25" y="169" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">7</text>
-<path d="M25 185h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
-<path d="M44 185h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
+<rect x="18" y="153" width="43" height="48" rx="6" fill="#172b40" stroke="#74e3e1"/>
+<text x="25" y="169" fill="#74e3e1" font-size="13" font-weight="760" text-anchor="start">7</text>
+<circle cx="30" cy="185" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>
+<circle cx="49" cy="185" r="9" fill="#89edb5"/><path d="M45 185l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <rect x="66" y="153" width="43" height="48" rx="6" fill="#141e32" stroke="#27344c"/>
 <text x="73" y="169" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">8</text>
 <path d="M73 185h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
