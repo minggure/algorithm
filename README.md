@@ -20,7 +20,7 @@
 <img src="./docs/ui/card-width.svg" width="1024" height="1" alt="">
 <h3>⚔ 주간 아레나</h3>
 <!-- arena:start -->
-<img src="./assets/attendance/arena.svg?v=f58f2b1354" width="300" alt="전민규 3 대 4 최동영">
+<img src="./assets/attendance/arena.svg?v=ad9bdd22b5" width="300" alt="전민규 4 대 4 최동영">
 <p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날은 0점.</p>
 <details><summary>지난 우승 기록</summary>
 <p>첫 주가 끝나면 우승 기록이 표시됩니다.</p>
@@ -33,7 +33,7 @@
 </td></tr>
 <tr><td colspan="2" align="center"><a href="https://www.acmicpc.net/problem/2742" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-baekjoon.png" width="216" alt="백준에서 풀기"></a></td></tr>
 <tr>
-<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br>○ 오늘 문제를 풀지 않았어요!</td>
+<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%EB%B0%B1%EC%A4%80/Bronze/2742.%20%EA%B8%B0%EC%B0%8D%E2%80%85N/%EA%B8%B0%EC%B0%8D%E2%80%85N.java">어떻게 풀었을까?</a></td>
 <td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br>○ 오늘 문제를 풀지 않았어요!</td>
 </tr>
 <tr><td colspan="2"><details><summary>힌트 보기</summary>
@@ -58,14 +58,14 @@
 
 <!-- attendance:start -->
 <picture>
-<source media="(max-width: 1120px)" srcset="https://raw.githubusercontent.com/minggure/algorithm/main/assets/attendance/week-mobile.svg?v=48eaba87e5">
-<img src="./assets/attendance/week.svg?v=48eaba87e5" alt="11/30부터 12/06까지의 주간 출석. 오늘 12/06 0/2명 완료. 전민규 4일, 최동영 4일 출석.">
+<source media="(max-width: 1120px)" srcset="https://raw.githubusercontent.com/minggure/algorithm/main/assets/attendance/week-mobile.svg?v=7c14421b7c">
+<img src="./assets/attendance/week.svg?v=7c14421b7c" alt="11/30부터 12/06까지의 주간 출석. 오늘 12/06 1/2명 완료. 전민규 5일, 최동영 4일 출석.">
 </picture>
 
 <table>
 <tr><th colspan="2" align="left"><img src="./docs/ui/attendance-pass.png" width="36" height="36" alt="" align="middle"> 출석 패스권 · 남은 장수</th></tr>
 <tr>
-<td width="50%" align="center">전민규<br><strong>0장</strong><br><kbd>□□□</kbd> 0/3일</td>
+<td width="50%" align="center">전민규<br><strong>0장</strong><br><kbd>■□□</kbd> 1/3일</td>
 <td width="50%" align="center">최동영<br><strong>1장</strong><br><kbd>■□□</kbd> 1/3일</td>
 </tr>
 </table>
@@ -87,6 +87,7 @@
 - **12/04 · 전민규** [풀이 1](./minggure/%EB%B0%B1%EC%A4%80/Bronze/5522.%20%EC%B9%B4%EB%93%9C%E2%80%85%EA%B2%8C%EC%9E%84/%EC%B9%B4%EB%93%9C%E2%80%85%EA%B2%8C%EC%9E%84.java)
 - **12/04 · 최동영** [풀이 1](./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/5522.%20%EC%B9%B4%EB%93%9C%E2%80%85%EA%B2%8C%EC%9E%84/%EC%B9%B4%EB%93%9C%E2%80%85%EA%B2%8C%EC%9E%84.py)
 - **12/05 · 최동영** [풀이 1](./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181929.%20%EC%9B%90%EC%86%8C%EB%93%A4%EC%9D%98%E2%80%85%EA%B3%B1%EA%B3%BC%E2%80%85%ED%95%A9/%EC%9B%90%EC%86%8C%EB%93%A4%EC%9D%98%E2%80%85%EA%B3%B1%EA%B3%BC%E2%80%85%ED%95%A9.py)
+- **12/06 · 전민규** [풀이 1](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2742.%20%EA%B8%B0%EC%B0%8D%E2%80%85N/%EA%B8%B0%EC%B0%8D%E2%80%85N.java)
 
 </details>
 <!-- attendance:end -->
@@ -127,7 +128,7 @@
 <summary>이번 달 스터디 달력</summary>
 
 <!-- monthly-attendance:start -->
-![2026년 12월 스터디 달력](./assets/attendance/month.svg?v=b632f7cc98)
+![2026년 12월 스터디 달력](./assets/attendance/month.svg?v=e4c8af6b33)
 <!-- monthly-attendance:end -->
 
 </details>
