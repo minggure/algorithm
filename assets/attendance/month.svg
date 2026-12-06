@@ -37,7 +37,7 @@
 <circle cx="337" cy="132" r="9" fill="#89edb5"/><path d="M333 132l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <rect x="18" y="153" width="43" height="48" rx="6" fill="#172b40" stroke="#74e3e1"/>
 <text x="25" y="169" fill="#74e3e1" font-size="13" font-weight="760" text-anchor="start">7</text>
-<circle cx="30" cy="185" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>
+<circle cx="30" cy="185" r="9" fill="#c9acff"/><path d="M26 185l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <circle cx="49" cy="185" r="9" fill="#89edb5"/><path d="M45 185l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <rect x="66" y="153" width="43" height="48" rx="6" fill="#141e32" stroke="#27344c"/>
 <text x="73" y="169" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">8</text>

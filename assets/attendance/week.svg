@@ -2,16 +2,16 @@
 <title>이번 주 알고리즘 출석</title>
 <rect x="0.5" y="0.5" width="719" height="270" rx="19" fill="#0d1425" stroke="#27344c"/>
 <text x="24" y="50" fill="#f3f6ff" font-size="34" font-weight="780" text-anchor="start">12.07 – 12.13</text>
-<text x="25" y="76" fill="#c9acff" font-size="14" font-weight="650" text-anchor="start">민규 0일</text>
+<text x="25" y="76" fill="#c9acff" font-size="14" font-weight="650" text-anchor="start">민규 1일</text>
 <text x="105" y="76" fill="#89edb5" font-size="14" font-weight="650" text-anchor="start">동영 1일</text>
 <rect x="581" y="24" width="114" height="40" rx="11" fill="#152c3e" stroke="#305669"/>
-<text x="638" y="50" fill="#74e3e1" font-size="17" font-weight="720" text-anchor="middle">오늘  1/2</text>
+<text x="638" y="50" fill="#74e3e1" font-size="17" font-weight="720" text-anchor="middle">오늘  2/2</text>
 <rect x="24" y="100" width="90" height="125" rx="11" fill="#172b40" stroke="#74e3e1"/>
 <text x="34" y="122" fill="#aebcd4" font-size="12" font-weight="650" text-anchor="start">월요일</text>
 <text x="34" y="152" fill="#f3f6ff" font-size="27" font-weight="750" text-anchor="start">7</text>
 <text x="34" y="182" fill="#c9acff" font-size="13" font-weight="650" text-anchor="start">민규</text>
 <text x="34" y="208" fill="#89edb5" font-size="13" font-weight="650" text-anchor="start">동영</text>
-<circle cx="93" cy="177" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>
+<circle cx="93" cy="177" r="9" fill="#c9acff"/><path d="M89 177l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <circle cx="93" cy="203" r="9" fill="#89edb5"/><path d="M89 203l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <rect x="78" y="133" width="27" height="17" rx="5" fill="#74e3e1" stroke="none"/>
 <text x="91.5" y="145" fill="#0d1425" font-size="10" font-weight="750" text-anchor="middle">오늘</text>
