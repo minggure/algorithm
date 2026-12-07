@@ -185,7 +185,7 @@
 <circle cx="346" cy="126" r="1.6" fill="#293341"><title>2026-05-23</title></circle>
 <circle cx="360" cy="42" r="1.6" fill="#293341"><title>2026-05-24</title></circle>
 <circle cx="360" cy="56" r="1.6" fill="#293341"><title>2026-05-25</title></circle>
-<rect x="356" y="66" width="8" height="8" rx="2.5" fill="#246140"><title>2026-05-26</title></rect>
+<circle cx="360" cy="70" r="1.6" fill="#293341"><title>2026-05-26</title></circle>
 <circle cx="360" cy="84" r="1.6" fill="#293341"><title>2026-05-27</title></circle>
 <circle cx="360" cy="98" r="1.6" fill="#293341"><title>2026-05-28</title></circle>
 <circle cx="360" cy="112" r="1.6" fill="#293341"><title>2026-05-29</title></circle>
@@ -380,4 +380,5 @@
 <rect x="734" y="108" width="8" height="8" rx="2.5" fill="#328756"><title>2026-12-04</title></rect>
 <circle cx="738" cy="126" r="1.6" fill="#293341"><title>2026-12-05</title></circle>
 <rect x="748" y="38" width="8" height="8" rx="2.5" fill="#246140"><title>2026-12-06</title></rect>
+<rect x="748" y="52" width="8" height="8" rx="2.5" fill="#246140"><title>2026-12-07</title></rect>
 </svg>
