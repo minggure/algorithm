@@ -15,3 +15,7 @@
 테스트는 `node --test`로 실행합니다.
 
 배포 내용을 알리려면 `worker/patch-notes.js`의 목록 맨 위에 새 패치 ID, 날짜, 제목, 변경 사항을 추가합니다. 같은 날에 배포하더라도 새 ID를 사용하면 방문자에게 알림이 다시 표시됩니다.
+
+## 자동 배포
+
+`main`에 `site/` 아래 파일을 푸시하면 Cloudflare Workers Builds가 `npx wrangler deploy`로 자동 배포합니다. 풀이나 README 커밋은 빌드 감시 경로(`site/*`)에 해당하지 않아 배포를 실행하지 않습니다. DB 구조를 바꿀 때는 배포 전에 `npx wrangler d1 migrations apply algorithm-study-live --remote`를 먼저 실행합니다.
