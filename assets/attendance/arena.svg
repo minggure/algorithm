@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="308" viewBox="0 0 360 308" role="img" font-family="system-ui, Malgun Gothic, sans-serif">
-<title>전민규 1 대 1 최동영 · 주간 아레나</title>
+<title>전민규 2 대 1 최동영 · 주간 아레나</title>
 <style>@keyframes duel{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-5px)}}@keyframes pulse{50%{opacity:.55}}.red,.blue{animation:duel 1.9s ease-in-out infinite}.blue{animation-delay:-.55s}.spark{animation:pulse 1.9s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.red,.blue,.spark{animation:none}}</style>
 <rect x="1" y="1" width="358" height="306" rx="15" fill="#141b2b" stroke="#495575"/>
 <rect x="12" y="12" width="336" height="181" rx="11" fill="#1d253a" stroke="#364466"/>
@@ -11,14 +11,14 @@
 </g>
 <path class="spark" d="m181 52-14 30h11l-7 22 23-31h-12l8-21Z" fill="#ffc978"/>
 <text x="180" y="132" fill="#ffd499" font-size="18" font-weight="820" text-anchor="middle">VS</text>
-<text x="92" y="182" fill="#ff6e78" font-size="46" font-weight="850" text-anchor="middle">1</text>
+<text x="92" y="182" fill="#ff6e78" font-size="46" font-weight="850" text-anchor="middle">2</text>
 <text x="180" y="178" fill="#8d9cba" font-size="30" font-weight="720" text-anchor="middle">:</text>
 <text x="270" y="182" fill="#63b8ff" font-size="46" font-weight="850" text-anchor="middle">1</text>
 <text x="92" y="219" fill="#ff6e78" font-size="16" font-weight="750" text-anchor="middle">전민규</text>
 <text x="270" y="219" fill="#63b8ff" font-size="16" font-weight="750" text-anchor="middle">최동영</text>
 <rect x="22" y="230" width="15" height="9" rx="2" fill="#ff6e78" stroke="none"/>
 <text x="29" y="253" fill="#a7b6cf" font-size="11" font-weight="650" text-anchor="middle">월</text>
-<rect x="42" y="230" width="15" height="9" rx="2" fill="#29344e" stroke="none"/>
+<rect x="42" y="230" width="15" height="9" rx="2" fill="#ff6e78" stroke="none"/>
 <text x="49" y="253" fill="#a7b6cf" font-size="11" font-weight="650" text-anchor="middle">화</text>
 <rect x="62" y="230" width="15" height="9" rx="2" fill="#29344e" stroke="none"/>
 <text x="69" y="253" fill="#a7b6cf" font-size="11" font-weight="650" text-anchor="middle">수</text>
@@ -44,6 +44,6 @@
 <text x="307" y="253" fill="#a7b6cf" font-size="11" font-weight="650" text-anchor="middle">토</text>
 <rect x="320" y="230" width="15" height="9" rx="2" fill="#29344e" stroke="none"/>
 <text x="327" y="253" fill="#a7b6cf" font-size="11" font-weight="650" text-anchor="middle">일</text>
-<text x="180" y="278" fill="#f3f7ff" font-size="17" font-weight="760" text-anchor="middle">동점</text>
+<text x="180" y="278" fill="#f3f7ff" font-size="17" font-weight="760" text-anchor="middle">전민규 +1점 리드</text>
 <text x="180" y="296" fill="#a7b6cf" font-size="11" font-weight="650" text-anchor="middle">일요일 자정 마감 · KST</text>
 </svg>

@@ -20,7 +20,7 @@
 <img src="./docs/ui/card-width.svg" width="1024" height="1" alt="">
 <h3>⚔ 주간 아레나</h3>
 <!-- arena:start -->
-<img src="./assets/attendance/arena.svg?v=589ce71253" width="300" alt="전민규 1 대 1 최동영">
+<img src="./assets/attendance/arena.svg?v=8492df4181" width="300" alt="전민규 2 대 1 최동영">
 <p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날은 0점.</p>
 <details><summary>지난 우승 기록</summary>
 <ul>
@@ -30,16 +30,16 @@
 <!-- arena:end -->
 </td></tr>
 <tr><td colspan="2" align="center">
-<p><strong><a href="https://school.programmers.co.kr/learn/courses/30/lessons/181884">n보다 커질 때까지 더하기 ↗</a></strong></p>
-<p><strong>Lv.0</strong> · 프로그래머스 181884번 · 6/90일차</p>
+<p><strong><a href="https://www.acmicpc.net/problem/2010">플러그 ↗</a></strong></p>
+<p><strong>Bronze III</strong> · 백준 2010번 · 7/90일차</p>
 </td></tr>
-<tr><td colspan="2" align="center"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/181884" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-programmers.png" width="216" alt="프로그래머스에서 풀기"></a></td></tr>
+<tr><td colspan="2" align="center"><a href="https://www.acmicpc.net/problem/2010" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-baekjoon.png" width="216" alt="백준에서 풀기"></a></td></tr>
 <tr>
-<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181884.%20n%EB%B3%B4%EB%8B%A4%E2%80%85%EC%BB%A4%EC%A7%88%E2%80%85%EB%95%8C%EA%B9%8C%EC%A7%80%E2%80%85%EB%8D%94%ED%95%98%EA%B8%B0/n%EB%B3%B4%EB%8B%A4%E2%80%85%EC%BB%A4%EC%A7%88%E2%80%85%EB%95%8C%EA%B9%8C%EC%A7%80%E2%80%85%EB%8D%94%ED%95%98%EA%B8%B0.java">어떻게 풀었을까?</a></td>
-<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181884.%20n%EB%B3%B4%EB%8B%A4%E2%80%85%EC%BB%A4%EC%A7%88%E2%80%85%EB%95%8C%EA%B9%8C%EC%A7%80%E2%80%85%EB%8D%94%ED%95%98%EA%B8%B0/n%EB%B3%B4%EB%8B%A4%E2%80%85%EC%BB%A4%EC%A7%88%E2%80%85%EB%95%8C%EA%B9%8C%EC%A7%80%E2%80%85%EB%8D%94%ED%95%98%EA%B8%B0.py">어떻게 풀었을까?</a></td>
+<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%EB%B0%B1%EC%A4%80/Bronze/2010.%20%ED%94%8C%EB%9F%AC%EA%B7%B8/%ED%94%8C%EB%9F%AC%EA%B7%B8.java">어떻게 풀었을까?</a></td>
+<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br>○ 오늘 문제를 풀지 않았어요!</td>
 </tr>
 <tr><td colspan="2"><details><summary>힌트 보기</summary>
-<p>앞에서부터 합계를 갱신하고, 기준과 같을 때도 반복해야 하는지 확인해보세요.</p>
+<p>멀티탭을 하나 더 연결할 때 새로 생기는 자리와 이미 차지하는 자리를 따로 세어보세요.</p>
 </details></td></tr>
 </table>
 
@@ -48,6 +48,7 @@
 
 | 일차 | 날짜 (KST) | 문제 | 전민규 | 최동영 |
 | --- | --- | --- | --- | --- |
+| 6 | 2026-12-07 | 프로그래머스 181884 · [n보다 커질 때까지 더하기](https://school.programmers.co.kr/learn/courses/30/lessons/181884) | ✅ [풀이 보기](./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181884.%20n%EB%B3%B4%EB%8B%A4%E2%80%85%EC%BB%A4%EC%A7%88%E2%80%85%EB%95%8C%EA%B9%8C%EC%A7%80%E2%80%85%EB%8D%94%ED%95%98%EA%B8%B0/n%EB%B3%B4%EB%8B%A4%E2%80%85%EC%BB%A4%EC%A7%88%E2%80%85%EB%95%8C%EA%B9%8C%EC%A7%80%E2%80%85%EB%8D%94%ED%95%98%EA%B8%B0.java) | ✅ [풀이 보기](./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181884.%20n%EB%B3%B4%EB%8B%A4%E2%80%85%EC%BB%A4%EC%A7%88%E2%80%85%EB%95%8C%EA%B9%8C%EC%A7%80%E2%80%85%EB%8D%94%ED%95%98%EA%B8%B0/n%EB%B3%B4%EB%8B%A4%E2%80%85%EC%BB%A4%EC%A7%88%E2%80%85%EB%95%8C%EA%B9%8C%EC%A7%80%E2%80%85%EB%8D%94%ED%95%98%EA%B8%B0.py) |
 | 5 | 2026-12-06 | 백준 2742 · [기찍 N](https://www.acmicpc.net/problem/2742) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2742.%20%EA%B8%B0%EC%B0%8D%E2%80%85N/%EA%B8%B0%EC%B0%8D%E2%80%85N.java) | ✅ [풀이 보기](./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/2742.%20%EA%B8%B0%EC%B0%8D%E2%80%85N/%EA%B8%B0%EC%B0%8D%E2%80%85N.py) |
 | 4 | 2026-12-05 | 프로그래머스 181929 · [원소들의 곱과 합](https://school.programmers.co.kr/learn/courses/30/lessons/181929) | — | ✅ [풀이 보기](./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181929.%20%EC%9B%90%EC%86%8C%EB%93%A4%EC%9D%98%E2%80%85%EA%B3%B1%EA%B3%BC%E2%80%85%ED%95%A9/%EC%9B%90%EC%86%8C%EB%93%A4%EC%9D%98%E2%80%85%EA%B3%B1%EA%B3%BC%E2%80%85%ED%95%A9.py) |
 | 3 | 2026-12-04 | 백준 5522 · [카드 게임](https://www.acmicpc.net/problem/5522) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/5522.%20%EC%B9%B4%EB%93%9C%E2%80%85%EA%B2%8C%EC%9E%84/%EC%B9%B4%EB%93%9C%E2%80%85%EA%B2%8C%EC%9E%84.java) | ✅ [풀이 보기](./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/5522.%20%EC%B9%B4%EB%93%9C%E2%80%85%EA%B2%8C%EC%9E%84/%EC%B9%B4%EB%93%9C%E2%80%85%EA%B2%8C%EC%9E%84.py) |
@@ -61,15 +62,15 @@
 
 <!-- attendance:start -->
 <picture>
-<source media="(max-width: 1120px)" srcset="https://raw.githubusercontent.com/minggure/algorithm/main/assets/attendance/week-mobile.svg?v=fa33fe8c66">
-<img src="./assets/attendance/week.svg?v=fa33fe8c66" alt="12/07부터 12/13까지의 주간 출석. 오늘 12/07 2/2명 완료. 전민규 1일, 최동영 1일 출석.">
+<source media="(max-width: 1120px)" srcset="https://raw.githubusercontent.com/minggure/algorithm/main/assets/attendance/week-mobile.svg?v=e4d061eb73">
+<img src="./assets/attendance/week.svg?v=e4d061eb73" alt="12/07부터 12/13까지의 주간 출석. 오늘 12/08 1/2명 완료. 전민규 2일, 최동영 1일 출석.">
 </picture>
 
 <table>
 <tr><th colspan="2" align="left"><img src="./docs/ui/attendance-pass.png" width="36" height="36" alt="" align="middle"> 출석 패스권 · 남은 장수</th></tr>
 <tr>
-<td width="50%" align="center">전민규<br><strong>0장</strong><br><kbd>■■□</kbd> 2/3일</td>
-<td width="50%" align="center">최동영<br><strong>2장</strong><br><kbd>□□□</kbd> 0/3일<br><strong>오늘 +1장 적립</strong></td>
+<td width="50%" align="center">전민규<br><strong>1장</strong><br><kbd>□□□</kbd> 0/3일<br><strong>오늘 +1장 적립</strong></td>
+<td width="50%" align="center">최동영<br><strong>2장</strong><br><kbd>□□□</kbd> 0/3일</td>
 </tr>
 </table>
 
@@ -85,6 +86,7 @@
 
 - **12/07 · 전민규** [풀이 1](./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181884.%20n%EB%B3%B4%EB%8B%A4%E2%80%85%EC%BB%A4%EC%A7%88%E2%80%85%EB%95%8C%EA%B9%8C%EC%A7%80%E2%80%85%EB%8D%94%ED%95%98%EA%B8%B0/n%EB%B3%B4%EB%8B%A4%E2%80%85%EC%BB%A4%EC%A7%88%E2%80%85%EB%95%8C%EA%B9%8C%EC%A7%80%E2%80%85%EB%8D%94%ED%95%98%EA%B8%B0.java)
 - **12/07 · 최동영** [풀이 1](./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181884.%20n%EB%B3%B4%EB%8B%A4%E2%80%85%EC%BB%A4%EC%A7%88%E2%80%85%EB%95%8C%EA%B9%8C%EC%A7%80%E2%80%85%EB%8D%94%ED%95%98%EA%B8%B0/n%EB%B3%B4%EB%8B%A4%E2%80%85%EC%BB%A4%EC%A7%88%E2%80%85%EB%95%8C%EA%B9%8C%EC%A7%80%E2%80%85%EB%8D%94%ED%95%98%EA%B8%B0.py)
+- **12/08 · 전민규** [풀이 1](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2010.%20%ED%94%8C%EB%9F%AC%EA%B7%B8/%ED%94%8C%EB%9F%AC%EA%B7%B8.java)
 
 </details>
 <!-- attendance:end -->
@@ -125,7 +127,7 @@
 <summary>이번 달 스터디 달력</summary>
 
 <!-- monthly-attendance:start -->
-![2026년 12월 스터디 달력](./assets/attendance/month.svg?v=5de0a1f257)
+![2026년 12월 스터디 달력](./assets/attendance/month.svg?v=e687edfdc6)
 <!-- monthly-attendance:end -->
 
 </details>
