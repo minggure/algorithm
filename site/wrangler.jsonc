@@ -1,0 +1,13 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "algorithm-study-live",
+	"main": "worker/index.js",
+	"compatibility_date": "2026-12-04",
+	"d1_databases": [
+		{
+			"binding": "STUDY_DB",
+			"database_name": "algorithm-study-live",
+			"database_id": "4e86b9b0-72ed-43d9-b762-2768bd5f0fe8"
+		}
+	]
+}

@@ -1,0 +1,99 @@
+import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
+
+// Add new releases at the top with a unique ID, even for multiple patches on the same date.
+const releases = [
+  {
+    id: '2026-12-07.3',
+    date: '2026-12-07',
+    title: '패스권 주간 초기화',
+    changes: [
+      '주간 아레나가 마감되는 한국시간 월요일 00:00에 남은 패스권이 초기화돼요.',
+      '직전 주에 사용한 패스권은 그 주 아레나 점수에 반영돼요.',
+    ],
+  },
+  {
+    id: '2026-12-07.2',
+    date: '2026-12-07',
+    title: '새 패치 안내',
+    changes: [
+      '홈에서 새 패치 내용을 처음 방문할 때 한 번 보여줘요.',
+      '상단 패치 노트 탭에서 지난 변경 내역도 볼 수 있어요.',
+    ],
+  },
+  {
+    id: '2026-12-06.1',
+    date: '2026-12-06',
+    title: '주간 아레나 점수 규칙 변경',
+    changes: [
+      '패스권을 쓴 날도 오늘의 문제를 푼 날과 똑같이 +1점을 받아요.',
+      '패스 점수를 포함한 최종 점수로 우승을 정해요. 동점이면 공동 우승이에요.',
+    ],
+  },
+  {
+    id: '2026-12-04.1',
+    date: '2026-12-04',
+    title: '스터디 대시보드 개편',
+    changes: [
+      '한국시간 자정에 오늘의 문제가 바뀌고, Worker가 GitHub에서 풀이 기록을 직접 가져와요.',
+      '주간·월간 출석, 패스권, 아레나를 사이트에서 확인할 수 있어요.',
+      '화면 가독성을 높이고 시스템 설정에 맞춰 다크 모드를 표시해요.',
+      '출석 아이콘을 원 가운데에 맞춰 출석, 패스 사용, 미출석, 오늘 대기를 구분하기 쉽게 했어요.',
+      '지난 문제에 백준·프로그래머스 구분을 추가했어요.',
+      '오늘의 문제를 풀러 가는 버튼이 새 탭에서 열려요.',
+    ],
+  },
+];
+
+const htmlEntities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+const escapeHtml = value => value.replace(/[&<>"]/g, character => htmlEntities[character]);
+const releaseDate = date => `<time datetime="${escapeHtml(date)}">${escapeHtml(date.replaceAll('-', '.'))}</time>`;
+const changeList = changes => `<ul>${changes.map(change => `<li>${escapeHtml(change)}</li>`).join('')}</ul>`;
+
+const latest = releases[0];
+export const PATCH_DIALOG = `<dialog id="patch-dialog" class="patch-dialog" aria-labelledby="patch-dialog-title" data-release="${escapeHtml(latest.id)}">
+  ${releaseDate(latest.date)}
+  <h2 id="patch-dialog-title">${escapeHtml(latest.title)}</h2>
+  ${changeList(latest.changes)}
+  <div class="patch-actions">
+    <a href="/patch-notes">전체 패치 노트</a>
+    <form method="dialog"><button type="submit" class="action" autofocus>확인</button></form>
+  </div>
+</dialog>`;
+
+export const PATCH_NOTES_PAGE = `<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="알고리즘 스터디 사이트의 업데이트 기록">
+<meta name="color-scheme" content="light dark">
+<title>패치 노트 · 알고리즘 스터디</title>
+<style nonce="{{nonce}}">
+${SITE_STYLES}
+.patch-title{font-size:clamp(2rem,5vw,2.75rem);line-height:1.2;margin-bottom:26px}
+.patch-list{max-width:850px;border-top:1px solid var(--line-strong)}
+.patch{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:10px 22px;padding:24px 0;border-bottom:1px solid var(--line)}
+.patch time{color:var(--muted);font-size:.9375rem;font-variant-numeric:tabular-nums}
+.patch h2{font-size:1.125rem;line-height:1.45}
+.patch ul{margin:10px 0 0;padding-inline-start:1.2em}
+.patch li+li{margin-top:6px}
+@media (max-width:560px){
+  .patch{grid-template-columns:1fr;gap:6px;padding:18px 0}
+  .patch-title{margin-bottom:20px}
+}
+</style>
+</head>
+<body>
+${siteHeader(true)}
+<main class="wrap main">
+<h1 class="patch-title" id="patch-title">패치 노트</h1>
+<section class="patch-list" aria-labelledby="patch-title">
+${releases.map(({ date, title, changes }) => `<article class="patch">
+  ${releaseDate(date)}
+  <div><h2>${escapeHtml(title)}</h2>${changeList(changes)}</div>
+</article>`).join('\n')}
+</section>
+${SITE_FOOTER}
+</main>
+</body>
+</html>`;
