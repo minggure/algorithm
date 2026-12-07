@@ -3,6 +3,16 @@ import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
 // Add new releases at the top with a unique ID, even for multiple patches on the same date.
 const releases = [
   {
+    id: '2026-12-07.4',
+    date: '2026-12-07',
+    title: '마감 시간과 난이도별 풀이',
+    changes: [
+      '오늘의 문제 위에 한국시간 자정 마감까지 남은 시간을 보여줘요. 3시간 이내로 남으면 빨간색으로 바뀌어요.',
+      '학습 기록에서 공개된 문제를 난이도별로 묶어 두 사람이 몇 문제씩 풀었는지 보여줘요.',
+      '오늘 풀이 현황에 연속 출석 일수와 오늘 제출 시각을 표시해요.',
+    ],
+  },
+  {
     id: '2026-12-07.3',
     date: '2026-12-07',
     title: '패스권 주간 초기화',

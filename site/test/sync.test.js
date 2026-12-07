@@ -20,6 +20,15 @@ test('the active problem changes at Korean midnight', () => {
   assert.equal(after.nextRolloverMs, 86_400_000);
 });
 
+test('released problems are grouped by difficulty with each member\'s solved count', () => {
+  const solutions = { 'minggure/BAEKJOON/10872': 'minggure/백준/Bronze/10872. 팩토리얼/Main.java' };
+  const { levels } = studyStatus({ ...snapshot(), solutions }, Date.parse(date));
+  assert.deepEqual(levels, [
+    { label: '브론즈', total: 2, solved: [1, 0] },
+    { label: 'Lv.0', total: 1, solved: [0, 0] },
+  ]);
+});
+
 test('midnight returns the new problem from the stored list while GitHub is unavailable', async t => {
   t.mock.timers.enable({ apis: ['Date'], now: Date.parse(date) });
   const saved = { ...snapshot(), checkedAt: Date.parse(date) - 90_000 };

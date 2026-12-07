@@ -17,6 +17,8 @@ const FIRST_PASS_RESET_DAY = Date.UTC(2026, 11, 7) / DAY_MS;
 const SILVER_TARGET = 5;
 const COMMIT_BATCH = 12;
 const PAGE_SIZE = 100;
+const LEVEL_ORDER = ['Bronze', 'Silver', 'Gold', 'Lv.0', 'Lv.1', 'Lv.2', 'Lv.3'];
+const LEVEL_LABELS = { Bronze: '브론즈', Silver: '실버', Gold: '골드' };
 
 export function studyDay(time) {
   return Math.floor((time + SEOUL_OFFSET_MS) / DAY_MS);
@@ -222,8 +224,18 @@ export function courseStatus(today, snapshot, fileUrl) {
   });
   const shared = problems.filter(problem => problem.site === 'BAEKJOON'
     && problem.level.startsWith('Silver ') && problem.links.every(Boolean)).length;
+  const groups = new Map();
+  for (const problem of problems) {
+    const key = problem.site === 'BAEKJOON' ? problem.level.split(' ')[0] : problem.level;
+    const group = groups.get(key) ?? { label: LEVEL_LABELS[key] ?? key, total: 0, solved: MEMBERS.map(() => 0) };
+    group.total++;
+    problem.links.forEach((link, index) => { if (link) group.solved[index]++; });
+    groups.set(key, group);
+  }
+  const rank = key => (LEVEL_ORDER.indexOf(key) + LEVEL_ORDER.length + 1) % (LEVEL_ORDER.length + 1);
   return {
     archive: problems.filter(problem => problem.date < dateLabel(today)).reverse(),
+    levels: [...groups].sort(([a], [b]) => rank(a) - rank(b)).map(([, group]) => group),
     tier: { name: shared >= SILVER_TARGET ? '실버' : '브론즈', shared, target: SILVER_TARGET },
   };
 }

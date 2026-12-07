@@ -33,6 +33,8 @@ body:has(.patch-dialog[open]){overflow:hidden}
 /* today */
 .today-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
 .problem{padding:8px 0 4px}
+.deadline{margin-bottom:6px;font-size:.875rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.deadline[data-urgent=true]{color:var(--miss)}
 .problem-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:.9375rem;color:var(--muted)}
 .problem-meta span+span::before{content:'·';margin-right:10px;color:var(--faint)}
 .problem-meta span:empty{display:none}
@@ -160,6 +162,19 @@ progress::-moz-progress-bar{background:var(--ink);border-radius:3px}
 .archive td a{overflow-wrap:anywhere}
 .archive-problem{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 7px}
 .archive-platform{padding:0 5px;border:1px solid var(--line-strong);border-radius:4px;color:var(--muted);font-size:.8125rem;white-space:nowrap}
+.levels{margin-bottom:28px}
+.levels-legend{display:flex;gap:12px;font-size:.8125rem;color:var(--muted)}
+.levels-legend span::before{content:'';display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%;background:var(--red)}
+.levels-legend span+span::before{background:var(--blue)}
+.level-rows{display:grid;gap:10px}
+.level-row{display:grid;grid-template-columns:52px 1fr 1fr;gap:14px;align-items:center;font-size:.875rem}
+.level-name{color:var(--ink);font-weight:600;white-space:nowrap}
+.level-cell{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.level-cell b{min-width:2.6em;text-align:right;color:var(--muted);font-size:.8125rem;font-weight:500;font-variant-numeric:tabular-nums}
+.level-cell progress::-webkit-progress-value{background:var(--red)}
+.level-cell progress::-moz-progress-bar{background:var(--red)}
+.level-cell+.level-cell progress::-webkit-progress-value{background:var(--blue)}
+.level-cell+.level-cell progress::-moz-progress-bar{background:var(--blue)}
 .course-list{display:grid;gap:0;padding:0;margin:8px 0;list-style:none}
 .course-list li{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
 .course-list li:last-child{border-bottom:0}
@@ -200,6 +215,7 @@ ${siteHeader()}
 <div class="section-head"><h2 id="today">오늘의 문제</h2><time id="date" class="secondary" hidden></time></div>
 <div class="today-grid">
 <div class="problem">
+<p id="deadline" class="deadline" role="timer" hidden></p>
 <p class="problem-meta"><span id="platform"></span><span id="level" class="level"></span></p>
 <h1 id="problem">불러오는 중</h1>
 <a id="problem-link" class="action" target="_blank" rel="noopener noreferrer" hidden></a>
@@ -221,7 +237,7 @@ ${siteHeader()}
 </section>
 <section class="section" aria-labelledby="archive"><div class="section-head"><h2 id="archive">학습 기록</h2></div><div class="study-bottom">
 <article class="panel"><div class="panel-title"><h3>지난 문제</h3><span class="secondary">두 사람의 풀이 링크</span></div><p id="archive-empty" class="secondary">공개된 문제를 확인하는 중이에요.</p><div class="table-wrap"><table id="archive-table" class="archive" hidden><thead id="archive-head"></thead><tbody id="archive-body"></tbody></table></div></article>
-<article class="panel"><h3>스터디 자료</h3><details class="details" open><summary>90일 학습 순서</summary><ol class="course-list"><li><strong>1–14일</strong><span>반복문과 누적 계산</span></li><li><strong>15–28일</strong><span>조건문과 반복문</span></li><li><strong>29–44일</strong><span>문자열 추출·변환</span></li><li><strong>45–60일</strong><span>배열과 리스트</span></li><li><strong>61–75일</strong><span>정렬·집합·해시</span></li><li><strong>76–90일</strong><span>스택과 큐</span></li></ol></details><details id="contributions" class="details"><summary>두 사람의 GitHub 기여 기록</summary><div id="profiles" class="profiles"></div></details></article>
+<article class="panel"><div id="levels" class="levels" hidden><div class="panel-title"><h3>난이도별 풀이</h3><span id="levels-legend" class="levels-legend"></span></div><div id="level-rows" class="level-rows"></div></div><h3>스터디 자료</h3><details class="details" open><summary>90일 학습 순서</summary><ol class="course-list"><li><strong>1–14일</strong><span>반복문과 누적 계산</span></li><li><strong>15–28일</strong><span>조건문과 반복문</span></li><li><strong>29–44일</strong><span>문자열 추출·변환</span></li><li><strong>45–60일</strong><span>배열과 리스트</span></li><li><strong>61–75일</strong><span>정렬·집합·해시</span></li><li><strong>76–90일</strong><span>스택과 큐</span></li></ol></details><details id="contributions" class="details"><summary>두 사람의 GitHub 기여 기록</summary><div id="profiles" class="profiles"></div></details></article>
 </div></section>
 ${SITE_FOOTER}
 <noscript><p>풀이와 출석 현황을 보려면 자바스크립트를 켜주세요.</p></noscript>
@@ -417,6 +433,36 @@ function showAttendance(status){
   });
   byId('month').replaceChildren(...blank,...cells);
 }
+let rolloverAt=0;
+function showDeadline(){
+  const deadline=byId('deadline');
+  const remaining=rolloverAt-Date.now();
+  if(!rolloverAt || remaining<=0){deadline.hidden=true;return;}
+  const minutes=Math.ceil(remaining/60000);
+  const hours=Math.floor(minutes/60);
+  deadline.textContent='마감까지 '+(hours?hours+'시간 ':'')+(minutes%60)+'분';
+  deadline.dataset.urgent=String(remaining<=3*3600000);
+  deadline.hidden=false;
+}
+function showLevels(levels,members){
+  if(!levels?.length || !changed('levels',levels)) return;
+  byId('levels').hidden=false;
+  byId('levels-legend').replaceChildren(...members.map(member=>node('span','',member.name)));
+  byId('level-rows').replaceChildren(...levels.map(level=>{
+    const row=node('div','level-row');
+    row.append(node('span','level-name',level.label));
+    level.solved.forEach((count,index)=>{
+      const cell=node('div','level-cell');
+      const bar=node('progress');
+      bar.max=level.total;
+      bar.value=count;
+      bar.setAttribute('aria-label',members[index].name+' '+level.label+' '+count+' / '+level.total+'문제');
+      cell.append(bar,node('b','',count+'/'+level.total));
+      row.append(cell);
+    });
+    return row;
+  }));
+}
 function showArchive(archive,members){
   if(!changed('archive',archive)) return;
   byId('archive-empty').hidden=archive.length>0;
@@ -454,6 +500,9 @@ async function refresh(){
     showProblem(status);
     showAttendance(status);
     showArchive(status.archive || [],status.members);
+    showLevels(status.levels,status.members);
+    rolloverAt=status.problem ? Date.now()+status.nextRolloverMs-(performance.now()-started) : 0;
+    showDeadline();
     byId('sync').dataset.error='false';
     const checked='최근 GitHub 확인 · '+clock.format(new Date(status.syncedAt));
     set('sync',status.stale ? '저장된 기록을 표시 중이에요. '+checked : checked);
@@ -496,6 +545,7 @@ byId('legend').replaceChildren(...['done','pass','missed','pending'].map(state=>
 byId('month-head').replaceChildren(...weekday.map(day=>node('span','',day)));
 byId('contributions').addEventListener('toggle',showContributions);
 document.addEventListener('visibilitychange',refresh);
+setInterval(showDeadline,30000);
 document.addEventListener('visibilitychange',showLatestPatch);
 showLatestPatch();
 refresh();
