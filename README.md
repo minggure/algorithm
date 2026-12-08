@@ -9,7 +9,8 @@
 </tr>
 </table>
 
-공개된 백준 실버 문제 5개를 두 사람 모두 풀면 실버로 승급합니다.
+사이트 바로가기
+https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <!-- study-tier:end -->
 
 ## 오늘의 문제
