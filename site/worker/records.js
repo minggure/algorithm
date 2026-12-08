@@ -14,6 +14,8 @@ const SUPPORT_EXTENSIONS = new Set(['md', 'txt', 'in', 'out']);
 const ATTENDANCE_CHANGES = new Set(['added', 'modified', 'renamed', 'copied', 'changed']);
 const PASS_DAYS = 3;
 const FIRST_PASS_RESET_DAY = Date.UTC(2026, 11, 7) / DAY_MS;
+// Extra passes granted by hand: account -> study days (KST) on which one pass is added.
+const PASS_GRANTS = { ehdduddl: [Date.UTC(2026, 11, 8) / DAY_MS] };
 const SILVER_TARGET = 5;
 const COMMIT_BATCH = 12;
 const PAGE_SIZE = 100;
@@ -134,9 +136,11 @@ function passStatus(today, days, member) {
   let streak = 0;
   for (let day = dates[0] ?? FIRST_DAY; day <= today; day++) {
     if (day >= FIRST_PASS_RESET_DAY && day === weekStart(day)) balance = 0;
+    balance += PASS_GRANTS[member]?.filter(grant => grant === day).length ?? 0;
     if (solved.has(day)) {
       if (++streak % PASS_DAYS === 0) balance++;
     } else if (day < today) {
+      // A pass keeps the day as attended, but the streak restarts from the next solved day.
       streak = 0;
       if (day >= FIRST_DAY && balance > 0) {
         balance--;

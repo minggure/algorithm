@@ -166,7 +166,8 @@ test('Monday expires unused passes after settling the previous week', () => {
   assert.equal(monday.month.find(day => day.date === '2026-12-05').states[1], 'pass');
   const tuesday = at('2026-12-07T15:00:00Z');
   assert.equal(tuesday.week.find(day => day.date === '2026-12-07').states[0], 'missed');
-  assert.deepEqual(tuesday.passes[1], { balance: 1, streak: 3, target: 3 });
+  // One pass earned on 12/08 plus the pass granted by hand on 12/08.
+  assert.deepEqual(tuesday.passes[1], { balance: 2, streak: 3, target: 3 });
 });
 
 test('signed push refreshes the record and only actual solutions are listed', async t => {
