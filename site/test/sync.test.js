@@ -102,6 +102,7 @@ test('reads dated solution changes from GitHub and ignores deleted files and REA
   assert.deepEqual(attendance.weekSolutions.map(entry => entry.links), [[file]]);
   assert.deepEqual(attendance.arena.scores, [1, 0]);
   assert.deepEqual(attendance.solvedAt, ['2026-12-01T15:10:00.000Z', null]);
+  assert.deepEqual(attendance.month.find(day => day.date === '2026-12-02').solutions, [[{ title: '백준 10872. 팩토리얼', url: file }], []]);
 });
 
 test('a pass is consumed after midnight and earns one arena point', () => {

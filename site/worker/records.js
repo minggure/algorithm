@@ -147,9 +147,17 @@ function passStatus(today, days, member) {
   return { balance, streak, used };
 }
 
-function attendanceDay(day, today, days, passes) {
+function solutionTitle(path) {
+  const segments = path.split('/');
+  const title = segments.length >= 4 ? `${segments[1]} ${segments.at(-2)}` : segments.at(-1);
+  return title.replace(/\s+/gu, ' ');
+}
+
+function attendanceDay(day, today, days, passes, fileUrl) {
   return {
     date: dateLabel(day),
+    solutions: MEMBERS.map(({ account }) => (day > today ? [] : days[`${day}:${account}`] ?? [])
+      .map(path => ({ title: solutionTitle(path), url: fileUrl(path) }))),
     states: MEMBERS.map(({ account }, index) => {
       if (day > today) return 'future';
       if (days[`${day}:${account}`]?.length) return 'done';
@@ -194,8 +202,8 @@ export function attendanceStatus(today, snapshot, fileUrl) {
   const passes = MEMBERS.map(({ account }) => passStatus(today, days, account));
   return {
     pending: history.revision !== snapshot.revision,
-    week: week.map(day => attendanceDay(day, today, days, passes)),
-    month: Array.from({ length: next - first }, (_, offset) => attendanceDay(first + offset, today, days, passes)),
+    week: week.map(day => attendanceDay(day, today, days, passes, fileUrl)),
+    month: Array.from({ length: next - first }, (_, offset) => attendanceDay(first + offset, today, days, passes, fileUrl)),
     passes: passes.map(({ balance, streak }) => ({ balance, streak, target: PASS_DAYS })),
     solvedAt: MEMBERS.map(({ account }) => {
       const time = history.firstAt?.[`${today}:${account}`];

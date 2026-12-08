@@ -3,6 +3,15 @@ import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
 // Add new releases at the top with a unique ID, even for multiple patches on the same date.
 const releases = [
   {
+    id: '2026-12-08.1',
+    date: '2026-12-08',
+    title: '달력에서 그날 푼 문제 보기',
+    changes: [
+      '이번 달 출석 달력에서 풀이가 있는 날짜를 누르면 그날 두 사람이 푼 문제와 풀이 링크가 아래에 펼쳐져요.',
+      '날짜에 마우스를 올리면 그날 푼 문제 이름을 바로 볼 수 있어요.',
+    ],
+  },
+  {
     id: '2026-12-07.4',
     date: '2026-12-07',
     title: '마감 시간과 난이도별 풀이',

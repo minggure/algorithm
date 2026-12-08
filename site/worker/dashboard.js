@@ -152,6 +152,16 @@ progress::-moz-progress-bar{background:var(--ink);border-radius:3px}
 .month-day .mark-cell{width:18px;height:18px;font-size:.6875rem}
 .month-day .mark-cell[data-state=future]{visibility:hidden}
 .month-day[data-current]{outline-width:1.5px}
+button.month-day{display:block;width:100%;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+button.month-day:hover{background:var(--line)}
+button.month-day:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.month-day[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
+.month-detail{margin-top:12px;padding:12px 14px;border-radius:6px;background:var(--bg)}
+.month-detail h4{margin:0 0 8px;font-size:.9375rem}
+.month-detail ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.month-detail li{font-size:.875rem}
+.month-detail li b{margin-right:6px}
+.month-detail a{margin-right:10px}
 
 /* archive */
 .study-bottom{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px}
@@ -233,7 +243,7 @@ ${siteHeader()}
 <section class="section" aria-labelledby="attendance"><div class="section-head"><h2 id="attendance">스터디 출석</h2><span class="secondary">한국시간 기준</span></div><p id="attendance-note" class="secondary" role="status">지난 풀이 커밋을 확인하는 중이에요.</p>
 <div id="attendance-data" hidden><div class="records-grid"><article class="panel"><div class="panel-title"><h3>이번 주 출석</h3><span id="week-label" class="secondary"></span></div><div class="table-wrap"><table class="week" aria-label="이번 주 멤버별 출석"><thead id="week-head"></thead><tbody id="week-body"></tbody></table></div><div id="legend" class="legend"></div><p class="passes-title">남은 패스권</p><div id="passes" class="passes"></div><details class="details"><summary>패스권 규칙</summary><p>3일 연속 출석할 때마다 1장이 쌓여요. 지난 날짜에 풀이가 없으면 1장을 자동으로 쓰고, 연속 출석은 끊겨요. 남은 패스권은 한국시간 매주 월요일 00:00에 초기화돼요.</p></details><details class="details"><summary>이번 주 풀이 전체 보기</summary><ul id="week-solutions" class="week-solutions"></ul></details></article>
 <article class="panel"><div class="panel-title"><h3>주간 아레나</h3><span class="secondary">월요일 00:00 마감</span></div><svg class="duel" viewBox="0 0 300 92" aria-hidden="true" focusable="false"><path class="ground" d="M20 84h260" stroke-width="2"/><g transform="translate(40 12) scale(1.35)"><g class="red"><path class="outline" d="M8 3h26v6h7v24h-6v11h-5v9H14v-9H8V33H3V10h5Z"/><path class="shade" d="M10 6h23v6h5v19H6V12h4Z"/><path class="tone" d="M13 7h20v7h4v12H7V15h6Z"/><path class="skin" d="M13 21h21v13H13Z"/><path class="eye" d="M28 24h3v5h-3Z"/><path class="tone" d="M12 34h21v10H12Z"/><path class="shade" d="M15 43h6v7h-6Zm11 0h6v7h-6Z"/></g></g><g transform="translate(260 12) scale(-1.35 1.35)"><g class="blue"><path class="outline" d="M8 3h26v6h7v24h-6v11h-5v9H14v-9H8V33H3V10h5Z"/><path class="shade" d="M10 6h23v6h5v19H6V12h4Z"/><path class="tone" d="M13 7h20v7h4v12H7V15h6Z"/><path class="skin" d="M13 21h21v13H13Z"/><path class="eye" d="M28 24h3v5h-3Z"/><path class="tone" d="M12 34h21v10H12Z"/><path class="shade" d="M15 43h6v7h-6Zm11 0h6v7h-6Z"/></g></g><path class="spark" d="m151 6-14 30h11l-7 22 23-31h-12l8-21Z"/><text class="vs" x="150" y="80" text-anchor="middle">VS</text></svg><div id="arena" class="score"></div><p id="arena-lead" class="arena-lead"></p><p class="secondary">오늘의 문제를 당일에 풀거나 패스를 쓰면 +1점이에요. 자정에 둘 다 없으면 −1점이에요. 주간 우승은 최종 점수로 결정하며 동점이면 공동 우승이에요.</p><details class="details"><summary>지난 우승 기록</summary><ul id="arena-history"></ul></details></article></div>
-<article class="panel month-panel"><div class="panel-title"><h3>이번 달 출석 달력</h3><span id="month-label" class="secondary"></span></div><div id="month-head" class="month-grid month-weekdays" aria-hidden="true"></div><div id="month" class="month-grid" aria-label="월간 출석 기록"></div></article></div>
+<article class="panel month-panel"><div class="panel-title"><h3>이번 달 출석 달력</h3><span id="month-label" class="secondary"></span></div><div id="month-head" class="month-grid month-weekdays" aria-hidden="true"></div><div id="month" class="month-grid" aria-label="월간 출석 기록"></div><div id="month-detail" class="month-detail" aria-live="polite" hidden></div></article></div>
 </section>
 <section class="section" aria-labelledby="archive"><div class="section-head"><h2 id="archive">학습 기록</h2></div><div class="study-bottom">
 <article class="panel"><div class="panel-title"><h3>지난 문제</h3><span class="secondary">두 사람의 풀이 링크</span></div><p id="archive-empty" class="secondary">공개된 문제를 확인하는 중이에요.</p><div class="table-wrap"><table id="archive-table" class="archive" hidden><thead id="archive-head"></thead><tbody id="archive-body"></tbody></table></div></article>
@@ -374,6 +384,7 @@ function showAttendance(status){
   byId('attendance-data').hidden=!attendance;
   if(!attendance || !changed('attendance',[attendance,date])) return;
   const {week,month,passes,weekSolutions,arena}=attendance;
+  lastMembers=members;
   set('week-label',shortDate(week[0].date)+'–'+shortDate(week.at(-1).date));
   const header=node('tr');
   const memberHeading=node('th','','멤버'); memberHeading.scope='col'; header.append(memberHeading);
@@ -424,7 +435,15 @@ function showAttendance(status){
   const firstWeekday=(utcDate(month[0].date).getUTCDay()+6)%7;
   const blank=Array.from({length:firstWeekday},()=>node('div'));
   const cells=month.map(entry=>{
-    const cell=node('div','month-day');
+    const solved=entry.solutions.some(list=>list.length);
+    const cell=node(solved?'button':'div','month-day');
+    if(solved){
+      cell.type='button';
+      cell.dataset.date=entry.date;
+      cell.setAttribute('aria-pressed',String(entry.date===selectedDay));
+      cell.title=entry.solutions.flatMap((list,index)=>list.map(item=>members[index].name+' · '+item.title)).join('\\n');
+      cell.addEventListener('click',()=>{selectedDay=selectedDay===entry.date?null:entry.date;showMonthDetail();});
+    }
     const day=node('time','',String(Number(entry.date.slice(-2))));day.dateTime=entry.date;
     if(entry.date===date) cell.dataset.current='true';
     const marks=node('div','marks');
@@ -432,6 +451,26 @@ function showAttendance(status){
     cell.append(day,marks);return cell;
   });
   byId('month').replaceChildren(...blank,...cells);
+  monthDays=month;
+  showMonthDetail();
+}
+let selectedDay=null,monthDays=[],lastMembers=[];
+function showMonthDetail(){
+  const detail=byId('month-detail');
+  const entry=monthDays.find(item=>item.date===selectedDay);
+  for(const cell of byId('month').querySelectorAll('button.month-day')) cell.setAttribute('aria-pressed',String(cell.dataset.date===selectedDay));
+  if(!entry){detail.hidden=true;return;}
+  const members=lastMembers;
+  const list=node('ul');
+  entry.solutions.forEach((items,index)=>{
+    const row=node('li');
+    row.append(node('b','',members[index].name));
+    if(items.length) items.forEach(item=>row.append(link(item.title,item.url,members[index].name+' '+item.title+' 풀이 보기')));
+    else row.append(node('span','secondary',entry.states[index]==='pass'?'패스권 사용':'풀이 없음'));
+    list.append(row);
+  });
+  detail.replaceChildren(node('h4','',Number(entry.date.slice(5,7))+'월 '+Number(entry.date.slice(8))+'일 풀이'),list);
+  detail.hidden=false;
 }
 let rolloverAt=0;
 function showDeadline(){
