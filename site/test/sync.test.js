@@ -57,9 +57,13 @@ test('the whole dashboard is served without fetching GitHub README', async t => 
   assert.match(html, /오늘의 문제를 당일에 풀거나 패스를 쓰면 \+1점/);
   assert.match(html, /주간 우승은 최종 점수로 결정하며 동점이면 공동 우승이에요/);
   assert.equal(outbound.mock.callCount(), 0);
-  const [, nonce, script] = html.match(/<script nonce="([^"]+)">([\s\S]*?)<\/script>/);
-  assert.ok(response.headers.get('Content-Security-Policy').includes(`'nonce-${nonce}'`));
-  assert.doesNotThrow(() => new Function(script));
+  assert.match(html, /포기비용 : <strong>100,000원<\/strong>/);
+  const scripts = [...html.matchAll(/<script nonce="([^"]+)">([\s\S]*?)<\/script>/g)];
+  assert.equal(scripts.length, 2);
+  for (const [, nonce, script] of scripts) {
+    assert.ok(response.headers.get('Content-Security-Policy').includes(`'nonce-${nonce}'`));
+    assert.doesNotThrow(() => new Function(script));
+  }
 });
 
 test('patch notes and the homepage announcement share the latest release without requesting GitHub', async t => {

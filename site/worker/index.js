@@ -1,4 +1,5 @@
 import { contributions } from './contributions.js';
+import { quit } from './quit.js';
 import { PAGE } from './dashboard.js';
 import { PATCH_NOTES_PAGE } from './patch-notes.js';
 import {
@@ -185,6 +186,9 @@ export default {
       }
     }
     if (pathname === '/api/contributions' && request.method === 'GET') return contributions(request, ctx);
+    if (pathname === '/api/quit' && (request.method === 'GET' || request.method === 'POST')) {
+      try { return await quit(request, env); } catch { return Response.json({ error: '포기 기록을 처리하지 못했어요.' }, { status: 502 }); }
+    }
     if ((pathname === '/' || pathname === '/patch-notes' || pathname === '/patch-notes/') && request.method === 'GET') {
       const page = pathname === '/' ? PAGE : PATCH_NOTES_PAGE;
       const nonce = crypto.randomUUID();

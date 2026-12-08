@@ -3,6 +3,14 @@ import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
 // Add new releases at the top with a unique ID, even for multiple patches on the same date.
 const releases = [
   {
+    id: '2026-12-08.2',
+    date: '2026-12-08',
+    title: '스터디 포기하기 버튼',
+    changes: [
+      '상단 메뉴 오른쪽 끝에 빨간 "스터디 포기하기" 버튼이 생겼어요. 누르기 전에 포기비용을 꼭 확인하세요.',
+    ],
+  },
+  {
     id: '2026-12-08.1',
     date: '2026-12-08',
     title: '달력에서 그날 푼 문제 보기',

@@ -35,6 +35,29 @@ h2{font-size:1.25rem}h3{font-size:1rem}
 .nav a:hover{color:var(--ink)}
 .nav a[aria-current=page]{color:var(--accent);font-weight:700;text-decoration:underline}
 .nav .repo{padding-left:22px;border-left:1px solid var(--line)}
+.nav .quit{padding:4px 12px;border:0;border-radius:6px;background:#d93636;color:#fff;font:inherit;font-size:.875rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.nav .quit:hover{background:#b82a2a}
+.nav .quit:focus-visible,.quit-actions button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.quit-dialog{width:min(400px,100% - 32px);padding:28px 24px 20px;border:1px solid var(--line-strong);border-radius:12px;background:var(--paper);color:var(--text);text-align:center;box-shadow:0 20px 65px #0005}
+.quit-dialog::backdrop{background:rgb(7 10 16 / 64%)}
+.quit-dialog h2{font-size:1.25rem}
+.quit-cost{margin-top:12px;font-size:1.0625rem}
+.quit-cost strong{color:#d93636;font-size:1.375rem;font-variant-numeric:tabular-nums}
+.quit-actions{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.quit-actions button{min-width:96px;padding:9px 16px;border:1px solid var(--line-strong);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.quit-actions .quit-yes{border-color:#d93636;background:#d93636;color:#fff}
+.quit-note{margin-top:18px;font-size:.75rem;color:var(--faint)}
+.quit-overlay{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:24px;border:0;background:#b3122a;color:#fff;text-align:center}
+.quit-overlay[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.quit-overlay::backdrop{background:#b3122a}
+.quit-overlay .quit-flag{font-size:clamp(4rem,14vw,9rem);line-height:1}
+.quit-overlay h2{color:#fff;font-size:clamp(2rem,6vw,4.5rem);line-height:1.25;letter-spacing:-.03em}
+.quit-overlay-note{font-size:1.0625rem;opacity:.85}
+.quit-overlay-note:empty{display:none}
+.quit-overlay button{padding:12px 28px;border:2px solid #fff;border-radius:10px;background:transparent;color:#fff;font:inherit;font-size:1.0625rem;font-weight:700;cursor:pointer}
+.quit-overlay button:hover{background:#fff;color:#b3122a}
+.quit-overlay button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+body:has(.quit-dialog[open]),body:has(.quit-overlay[open]){overflow:hidden}
 .main{padding:40px 0 56px}
 .foot{display:flex;justify-content:space-between;gap:12px;margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}
 
@@ -58,8 +81,70 @@ export function siteHeader(patchNotes = false) {
 <a href="${home}#archive">학습 기록</a>
 <a href="/patch-notes"${active}>패치 노트</a>
 <a class="repo" href="https://github.com/minggure/algorithm">GitHub</a>
+<button type="button" class="quit" id="quit-open">스터디 포기하기</button>
 </nav>
-</div></header>`;
+</div></header>
+<dialog id="quit-dialog" class="quit-dialog" aria-labelledby="quit-title">
+<h2 id="quit-title">정말로 중도 포기 하시겠습니까?</h2>
+<p class="quit-cost">포기비용 : <strong>100,000원</strong></p>
+<div class="quit-actions"><button type="button" class="quit-yes" id="quit-yes">예</button><button type="button" id="quit-no" autofocus>아니오</button></div>
+<p class="quit-note">* 취업 시 면제</p>
+</dialog>
+<dialog id="quit-overlay" class="quit-overlay" aria-labelledby="quit-overlay-title">
+<p class="quit-flag" aria-hidden="true">🏳️</p>
+<h2 id="quit-overlay-title"></h2>
+<p id="quit-overlay-note" class="quit-overlay-note"></p>
+<button type="button" id="quit-close">닫기</button>
+</dialog>
+<script nonce="{{nonce}}">
+(()=>{
+  const dialog=document.getElementById('quit-dialog');
+  const overlay=document.getElementById('quit-overlay');
+  const title=document.getElementById('quit-overlay-title');
+  const note=document.getElementById('quit-overlay-note');
+  const SEEN='algorithm-study:quit-seen',MINE='algorithm-study:quit-mine',RECENT_MS=86400000;
+  const read=key=>{try{return localStorage.getItem(key);}catch{return null;}};
+  const write=(key,value)=>{try{localStorage.setItem(key,String(value));}catch{}};
+  const mine=()=>(read(MINE)||'').split(',').filter(Boolean).map(Number);
+  function announce(lines,detail){
+    title.replaceChildren();
+    lines.forEach((line,index)=>{if(index)title.append(document.createElement('br'));title.append(line);});
+    note.textContent=detail;
+    if(!overlay.open){if(dialog.open)dialog.close();overlay.showModal();}
+  }
+  async function check(){
+    if(overlay.open) return;
+    try{
+      const response=await fetch('/api/quit',{cache:'no-store'});
+      if(!response.ok) return;
+      const {latest}=await response.json();
+      if(!latest || latest.id<=Number(read(SEEN)||0) || mine().includes(latest.id)) return;
+      write(SEEN,latest.id);
+      if(Date.now()-latest.at>RECENT_MS) return;
+      announce(['상대방이 스터디를','포기했습니다'],'');
+    }catch{}
+  }
+  document.getElementById('quit-open').addEventListener('click',()=>dialog.showModal());
+  document.getElementById('quit-no').addEventListener('click',()=>dialog.close());
+  document.getElementById('quit-yes').addEventListener('click',async()=>{
+    dialog.close();
+    announce(['스터디를','포기했습니다'],'상대방에게 알리는 중이에요…');
+    try{
+      const response=await fetch('/api/quit',{method:'POST'});
+      const {latest}=await response.json();
+      if(!response.ok || !latest) throw new Error();
+      write(MINE,[...mine(),latest.id].slice(-20).join(','));
+      write(SEEN,Math.max(latest.id,Number(read(SEEN)||0)));
+      note.textContent='상대방이 사이트에 들어오면 알림이 떠요.';
+    }catch{note.textContent='알림을 보내지 못했어요. 잠시 후 다시 시도해 주세요.';}
+  });
+  document.getElementById('quit-close').addEventListener('click',()=>overlay.close());
+  check();
+  setInterval(check,30000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+  dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+})();
+</script>`;
 }
 
 export const SITE_FOOTER = `<footer class="foot"><span>알고리즘 스터디 · minggure/algorithm</span><a href="https://github.com/minggure/algorithm">GitHub 저장소 보기</a></footer>`;
