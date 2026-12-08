@@ -13,6 +13,7 @@ const SUPPORT_NAMES = new Set(['readme', 'license', 'sample', 'example']);
 const SUPPORT_EXTENSIONS = new Set(['md', 'txt', 'in', 'out']);
 const ATTENDANCE_CHANGES = new Set(['added', 'modified', 'renamed', 'copied', 'changed']);
 const PASS_DAYS = 3;
+const MAX_PASSES = 2;
 const FIRST_PASS_RESET_DAY = Date.UTC(2026, 11, 7) / DAY_MS;
 // Extra passes granted by hand: account -> study days (KST) on which one pass is added.
 const PASS_GRANTS = { ehdduddl: [Date.UTC(2026, 11, 8) / DAY_MS] };
@@ -136,9 +137,10 @@ function passStatus(today, days, member) {
   let streak = 0;
   for (let day = dates[0] ?? FIRST_DAY; day <= today; day++) {
     if (day >= FIRST_PASS_RESET_DAY && day === weekStart(day)) balance = 0;
-    balance += PASS_GRANTS[member]?.filter(grant => grant === day).length ?? 0;
+    balance = Math.min(MAX_PASSES, balance + (PASS_GRANTS[member]?.filter(grant => grant === day).length ?? 0));
     if (solved.has(day)) {
-      if (++streak % PASS_DAYS === 0) balance++;
+      // Holding the maximum, a solved day counts as attendance but not toward the streak.
+      if (balance < MAX_PASSES && ++streak % PASS_DAYS === 0) balance++;
     } else if (day < today) {
       // A pass keeps the day as attended, but the streak restarts from the next solved day.
       streak = 0;
@@ -208,7 +210,7 @@ export function attendanceStatus(today, snapshot, fileUrl) {
     pending: history.revision !== snapshot.revision,
     week: week.map(day => attendanceDay(day, today, days, passes, fileUrl)),
     month: Array.from({ length: next - first }, (_, offset) => attendanceDay(first + offset, today, days, passes, fileUrl)),
-    passes: passes.map(({ balance, streak }) => ({ balance, streak, target: PASS_DAYS })),
+    passes: passes.map(({ balance, streak }) => ({ balance, streak, target: PASS_DAYS, max: MAX_PASSES })),
     solvedAt: MEMBERS.map(({ account }) => {
       const time = history.firstAt?.[`${today}:${account}`];
       return time ? new Date(time).toISOString() : null;

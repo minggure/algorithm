@@ -3,6 +3,15 @@ import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
 // Add new releases at the top with a unique ID, even for multiple patches on the same date.
 const releases = [
   {
+    id: '2026-12-09.1',
+    date: '2026-12-09',
+    title: '패스권 최대 2장',
+    changes: [
+      '패스권은 최대 2장까지 가질 수 있어요.',
+      '2장을 가진 동안 문제를 풀면 출석으로는 인정하지만 연속 출석은 늘어나지 않아요. 패스권을 써서 2장 미만이 되면 다시 쌓여요.',
+    ],
+  },
+  {
     id: '2026-12-08.3',
     date: '2026-12-08',
     title: '패스권 규칙 안내',
