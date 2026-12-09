@@ -156,6 +156,10 @@ button.month-day{display:block;width:100%;border:0;font:inherit;color:inherit;te
 button.month-day:hover{background:var(--line)}
 button.month-day:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button.month-day[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
+.week-solutions{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.week-solutions strong{display:block;margin-bottom:4px;color:var(--ink);font-size:.875rem;font-variant-numeric:tabular-nums}
+.week-solution{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:.875rem}
+.week-solver{min-width:44px;color:var(--muted)}
 .month-detail{margin-top:12px;padding:12px 14px;border-radius:6px;background:var(--bg)}
 .month-detail h4{margin:0 0 8px;font-size:.9375rem}
 .month-detail ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
@@ -383,7 +387,7 @@ function showAttendance(status){
   if(!note.hidden) note.textContent=attendance ? '새 풀이 기록을 확인 중이에요.' : '지난 풀이 커밋을 확인 중이에요. 잠시 후 자동으로 다시 확인해요.';
   byId('attendance-data').hidden=!attendance;
   if(!attendance || !changed('attendance',[attendance,date])) return;
-  const {week,month,passes,weekSolutions,arena}=attendance;
+  const {week,month,passes,arena}=attendance;
   lastMembers=members;
   set('week-label',shortDate(week[0].date)+'–'+shortDate(week.at(-1).date));
   const header=node('tr');
@@ -417,9 +421,17 @@ function showAttendance(status){
     item.append(node('span','pass-name',members[index].name),count,progress);
     return item;
   }));
-  byId('week-solutions').replaceChildren(...(weekSolutions.length?weekSolutions.map(entry=>{
-    const row=node('li','',shortDate(entry.date)+' · '+members[entry.player].name+' ');
-    entry.links.forEach((url,index)=>{if(index) row.append(' · ');row.append(link('풀이 '+(index+1),url));});
+  const solvedDays=week.map((entry,index)=>({entry,index})).filter(({entry})=>entry.solutions.some(list=>list.length));
+  byId('week-solutions').replaceChildren(...(solvedDays.length?solvedDays.map(({entry,index})=>{
+    const row=node('li');
+    row.append(node('strong','',shortDate(entry.date)+' ('+weekday[index]+')'));
+    entry.solutions.forEach((items,player)=>{
+      if(!items.length) return;
+      const line=node('div','week-solution');
+      line.append(node('span','week-solver',members[player].name));
+      items.forEach(item=>line.append(link(item.title,item.url,members[player].name+' '+item.title+' 풀이 보기')));
+      row.append(line);
+    });
     return row;
   }):[node('li','','이번 주 풀이 기록이 아직 없어요.')]));
   const scores=arena.scores.map((score,index)=>{
