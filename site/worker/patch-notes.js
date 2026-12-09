@@ -3,6 +3,15 @@ import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
 // Add new releases at the top with a unique ID, even for multiple patches on the same date.
 const releases = [
   {
+    id: '2026-12-09.2',
+    date: '2026-12-09',
+    title: '패스권 유통기한 없음',
+    changes: [
+      '월요일 00:00에 남은 패스권을 초기화하던 규칙을 없앴어요. 이제 패스권은 쓰기 전까지 계속 보관돼요.',
+      '최대 2장 규칙은 그대로예요.',
+    ],
+  },
+  {
     id: '2026-12-09.1',
     date: '2026-12-09',
     title: '패스권 최대 2장',
@@ -17,7 +26,7 @@ const releases = [
     title: '패스권 규칙 안내',
     changes: [
       '패스권을 쓴 날은 출석으로 인정하지만 연속 출석은 인정하지 않아요. 다음 날 풀면 연속 출석을 1일부터 다시 세요.',
-      '최동영님에게 패스권 1장을 추가로 지급했어요. 다른 패스권처럼 한국시간 월요일 00:00에 초기화돼요.',
+      '최동영님에게 패스권 1장을 추가로 지급했어요.',
     ],
   },
   {

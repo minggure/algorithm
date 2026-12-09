@@ -144,7 +144,7 @@ test('pass points are included in a tied final score', () => {
   assert.deepEqual(nextWeekArena.previous, [{ week: '2026-11-30', scores: [5, 5] }]);
 });
 
-test('Monday expires unused passes after settling the previous week', () => {
+test('unused passes carry over Monday after settling the previous week', () => {
   const days = {};
   for (const date of [2, 3, 4, 5, 6]) {
     days[studyDay(Date.UTC(2026, 11, date)) + ':minggure'] = ['minggure/백준/10872. 팩토리얼/Main.java'];
@@ -161,11 +161,12 @@ test('Monday expires unused passes after settling the previous week', () => {
   const sunday = at('2026-12-06T14:59:59Z');
   assert.equal(sunday.passes[0].balance, 1);
   const monday = at('2026-12-06T15:00:00Z');
-  assert.deepEqual(monday.passes.map(({ balance }) => balance), [0, 0]);
+  assert.deepEqual(monday.passes.map(({ balance }) => balance), [1, 0]);
   assert.deepEqual(monday.arena.previous, [{ week: '2026-11-30', scores: [5, 5] }]);
   assert.equal(monday.month.find(day => day.date === '2026-12-05').states[1], 'pass');
   const tuesday = at('2026-12-07T15:00:00Z');
-  assert.equal(tuesday.week.find(day => day.date === '2026-12-07').states[0], 'missed');
+  // The pass kept from last week covers the missed Monday.
+  assert.equal(tuesday.week.find(day => day.date === '2026-12-07').states[0], 'pass');
   // One pass earned on 12/08 plus the pass granted by hand on 12/08.
   assert.deepEqual(tuesday.passes[1], { balance: 2, streak: 3, target: 3, max: 2 });
 });
