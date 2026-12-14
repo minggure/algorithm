@@ -40,9 +40,9 @@ def scores_by_week(today, records, members, used_passes):
         points = weeks.setdefault(monday, [{} for _ in members])
         for player, member in enumerate(members):
             key = (day, member)
-            if any(matches_problem(path, platform, problem_id) for path in records.get(key, ())):
+            if key in used_passes or any(matches_problem(path, platform, problem_id) for path in records.get(key, ())):
                 points[player][day.weekday()] = 1
-            elif day < today and key not in used_passes:
+            elif day < today:
                 points[player][day.weekday()] = -1
     return weeks
 
@@ -121,7 +121,7 @@ def render_arena(today, records, members, names, used_passes):
     score = f"{names[0]} {scores[0]} 대 {scores[1]} {names[1]}"
     rows = [
         f'<img src="./{asset.as_posix()}?v={version}" width="300" alt="{escape(score, quote=True)}">',
-        "<p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날은 0점.</p>",
+        "<p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날도 +1점.</p>",
         "<details><summary>지난 우승 기록</summary>",
     ]
     history = []

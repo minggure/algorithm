@@ -9,9 +9,10 @@
 </tr>
 </table>
 
+<!-- study-tier:end -->
+
 사이트 바로가기
 https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
-<!-- study-tier:end -->
 
 ## 오늘의 문제
 
@@ -21,11 +22,12 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <img src="./docs/ui/card-width.svg" width="1024" height="1" alt="">
 <h3>⚔ 주간 아레나</h3>
 <!-- arena:start -->
-<img src="./assets/attendance/arena.svg?v=8492df4181" width="300" alt="전민규 2 대 1 최동영">
-<p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날은 0점.</p>
+<img src="./assets/attendance/arena.svg?v=985f44b7f5" width="300" alt="전민규 1 대 1 최동영">
+<p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날도 +1점.</p>
 <details><summary>지난 우승 기록</summary>
 <ul>
-<li>11/30 주간 · 👑 최동영 우승 (4:5)</li>
+<li>12/07 주간 · 👑 전민규 우승 (7:1)</li>
+<li>11/30 주간 · 👑 공동 우승 (5:5)</li>
 </ul>
 </details>
 <!-- arena:end -->

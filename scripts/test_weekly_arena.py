@@ -21,7 +21,7 @@ class WeeklyArenaTest(TestCase):
             used_passes, _, _ = pass_status(sunday, records)
             self.assertIn((sunday - timedelta(days=1), first), used_passes)
             points = next(iter(scores_by_week(sunday, records, MEMBERS, used_passes).values()))
-            self.assertEqual(points, [{2: 1, 3: 1, 4: 1}, {2: -1, 3: -1, 4: -1, 5: -1}])
+            self.assertEqual(points, [{2: 1, 3: 1, 4: 1, 5: 1}, {2: -1, 3: -1, 4: -1, 5: -1}])
 
             used_passes, _, _ = pass_status(monday, records)
             previous, current = scores_by_week(monday, records, MEMBERS, used_passes).values()

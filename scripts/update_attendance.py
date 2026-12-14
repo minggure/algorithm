@@ -22,6 +22,8 @@ ARENA_START = "<!-- arena:start -->"
 ARENA_END = "<!-- arena:end -->"
 PASS_DAYS = 3
 AUTO_PASS_START = date(2026, 12, 2)
+MAX_PASSES = 2
+PASS_GRANTS = {"ehdduddl": [date(2026, 12, 8)]}
 
 
 def git(*args):
@@ -67,10 +69,12 @@ def pass_status(today, records):
         first_day = min(solved_dates, default=AUTO_PASS_START)
         for offset in range((today - first_day).days + 1):
             day = first_day + timedelta(days=offset)
+            balance = min(MAX_PASSES, balance + PASS_GRANTS.get(member, []).count(day))
             if day in solved_dates:
-                streak += 1
-                if streak % PASS_DAYS == 0:
-                    balance += 1
+                if balance < MAX_PASSES:
+                    streak += 1
+                    if streak % PASS_DAYS == 0:
+                        balance += 1
             elif day < today:
                 streak = 0
                 if day >= AUTO_PASS_START and balance > 0:
@@ -173,6 +177,8 @@ def render_month(today, records, used_passes):
 
 
 def replace_section(readme, start, end, content):
+    if start not in readme or end not in readme:
+        return readme
     before, middle = readme.split(start, 1)
     _, after = middle.split(end, 1)
     return f"{before}{start}\n{content}\n{end}{after}"

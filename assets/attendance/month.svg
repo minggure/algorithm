@@ -39,34 +39,34 @@
 <text x="25" y="169" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">7</text>
 <circle cx="30" cy="185" r="9" fill="#c9acff"/><path d="M26 185l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <circle cx="49" cy="185" r="9" fill="#89edb5"/><path d="M45 185l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<rect x="66" y="153" width="43" height="48" rx="6" fill="#172b40" stroke="#74e3e1"/>
-<text x="73" y="169" fill="#74e3e1" font-size="13" font-weight="760" text-anchor="start">8</text>
+<rect x="66" y="153" width="43" height="48" rx="6" fill="#141e32" stroke="#27344c"/>
+<text x="73" y="169" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">8</text>
 <circle cx="78" cy="185" r="9" fill="#c9acff"/><path d="M74 185l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<circle cx="97" cy="185" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>
+<circle cx="97" cy="185" r="9" fill="#89edb5"/><path d="M93 185l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <rect x="114" y="153" width="43" height="48" rx="6" fill="#141e32" stroke="#27344c"/>
 <text x="121" y="169" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">9</text>
-<path d="M121 185h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
-<path d="M140 185h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="126" cy="185" r="9" fill="#c9acff"/><path d="M122 185l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="145" y="190" fill="#ffcf86" font-size="15" font-weight="750" text-anchor="middle">P</text>
 <rect x="162" y="153" width="43" height="48" rx="6" fill="#141e32" stroke="#27344c"/>
 <text x="169" y="169" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">10</text>
-<path d="M169 185h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
-<path d="M188 185h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="174" cy="185" r="9" fill="#c9acff"/><path d="M170 185l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="193" y="190" fill="#ffcf86" font-size="15" font-weight="750" text-anchor="middle">P</text>
 <rect x="210" y="153" width="43" height="48" rx="6" fill="#141e32" stroke="#27344c"/>
 <text x="217" y="169" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">11</text>
-<path d="M217 185h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
-<path d="M236 185h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="222" cy="185" r="9" fill="#c9acff"/><path d="M218 185l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="241" y="190" fill="#ff968f" font-size="15" font-weight="750" text-anchor="middle">X</text>
 <rect x="258" y="153" width="43" height="48" rx="6" fill="#141e32" stroke="#27344c"/>
 <text x="265" y="169" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">12</text>
-<path d="M265 185h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
-<path d="M284 185h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="270" cy="185" r="9" fill="#c9acff"/><path d="M266 185l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="289" y="190" fill="#ff968f" font-size="15" font-weight="750" text-anchor="middle">X</text>
 <rect x="306" y="153" width="43" height="48" rx="6" fill="#141e32" stroke="#27344c"/>
 <text x="313" y="169" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">13</text>
-<path d="M313 185h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
-<path d="M332 185h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
-<rect x="18" y="206" width="43" height="48" rx="6" fill="#141e32" stroke="#27344c"/>
-<text x="25" y="222" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">14</text>
-<path d="M25 238h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
-<path d="M44 238h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
+<text x="318" y="190" fill="#ffcf86" font-size="15" font-weight="750" text-anchor="middle">P</text>
+<text x="337" y="190" fill="#ff968f" font-size="15" font-weight="750" text-anchor="middle">X</text>
+<rect x="18" y="206" width="43" height="48" rx="6" fill="#172b40" stroke="#74e3e1"/>
+<text x="25" y="222" fill="#74e3e1" font-size="13" font-weight="760" text-anchor="start">14</text>
+<circle cx="30" cy="238" r="9" fill="#c9acff"/><path d="M26 238l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="49" cy="238" r="9" fill="#89edb5"/><path d="M45 238l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <rect x="66" y="206" width="43" height="48" rx="6" fill="#141e32" stroke="#27344c"/>
 <text x="73" y="222" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">15</text>
 <path d="M73 238h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
