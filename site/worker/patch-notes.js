@@ -3,6 +3,15 @@ import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
 // Add new releases at the top with a unique ID, even for multiple patches on the same date.
 const releases = [
   {
+    id: '2026-12-14.1',
+    date: '2026-12-14',
+    title: '주간 아레나 결과 알림',
+    changes: [
+      '주간 아레나가 마감되는 한국시간 월요일 00:00(일요일 자정)이 지나면, 사이트에 들어올 때 지난주 패자와 입금 계좌를 알려주는 창이 한 번 떠요.',
+      '동점이면 패자가 없어서 창이 뜨지 않아요.',
+    ],
+  },
+  {
     id: '2026-12-09.2',
     date: '2026-12-09',
     title: '패스권 유통기한 없음',

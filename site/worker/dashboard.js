@@ -29,6 +29,15 @@ ${SITE_STYLES}
 .patch-actions button{border:0;font:inherit;font-weight:600;cursor:pointer}
 .patch-actions button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 body:has(.patch-dialog[open]){overflow:hidden}
+.settle-dialog{text-align:center}
+.settle-dialog h2{margin-top:6px;font-size:1.5rem}
+.settle-dialog h2 b{color:var(--miss)}
+.settle-score{margin-top:8px;color:var(--muted);font-variant-numeric:tabular-nums}
+.settle-account{display:grid;gap:4px;margin:20px 0 22px;padding:14px;border-radius:10px;background:var(--bg)}
+.settle-account span{font-size:.8125rem;color:var(--muted)}
+.settle-account strong{color:var(--ink);font-size:1.125rem;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.settle-copy{justify-self:center;margin-top:4px;padding:4px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--paper);color:var(--ink);font:inherit;font-size:.8125rem;cursor:pointer}
+.settle-dialog .patch-actions{justify-content:center}
 
 /* today */
 .today-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
@@ -257,6 +266,13 @@ ${SITE_FOOTER}
 <noscript><p>풀이와 출석 현황을 보려면 자바스크립트를 켜주세요.</p></noscript>
 </main>
 ${PATCH_DIALOG}
+<dialog id="settle-dialog" class="patch-dialog settle-dialog" aria-labelledby="settle-title">
+  <time id="settle-week"></time>
+  <h2 id="settle-title"></h2>
+  <p id="settle-score" class="settle-score"></p>
+  <div class="settle-account"><span>입금 계좌</span><strong id="settle-number">카카오뱅크 7942-39-90630</strong><button type="button" id="settle-copy" class="settle-copy">계좌번호 복사</button></div>
+  <div class="patch-actions"><form method="dialog"><button type="submit" class="action" autofocus>확인</button></form></div>
+</dialog>
 <script nonce="{{nonce}}">
 const byId = id => document.getElementById(id);
 const weekday = ['월','화','수','목','금','토','일'];
@@ -270,6 +286,35 @@ let loading = false;
 let refreshTimer;
 let patchChecked = false;
 const fingerprints = {};
+let settleChecked=false;
+function showSettlement(arena,members,monday){
+  if(settleChecked || document.hidden) return;
+  const result=arena.previous[0];
+  const lastWeek=new Date(utcDate(monday).getTime()-7*86400000).toISOString().slice(0,10);
+  if(!result || result.week!==lastWeek) return;
+  settleChecked=true;
+  const [first,second]=result.scores;
+  if(first===second) return;
+  const key='algorithm-study:settle-seen:'+result.week;
+  try{if(localStorage.getItem(key)==='1') return;}catch{}
+  const dialog=byId('settle-dialog');
+  if(typeof dialog.showModal!=='function') return;
+  const loser=members[first<second?0:1].name;
+  set('settle-week',shortDate(result.week)+'–'+shortDate(new Date(utcDate(result.week).getTime()+6*86400000).toISOString().slice(0,10))+' 주간 아레나 결과');
+  const title=byId('settle-title');
+  title.replaceChildren('지난주 패자는 ',node('b','',loser),'님입니다');
+  set('settle-score',members[0].name+' '+first+' : '+second+' '+members[1].name);
+  const open=()=>{
+    dialog.showModal();
+    try{localStorage.setItem(key,'1');}catch{}
+  };
+  const patch=byId('patch-dialog');
+  if(patch?.open) patch.addEventListener('close',open,{once:true}); else open();
+}
+byId('settle-copy')?.addEventListener('click',async event=>{
+  try{await navigator.clipboard.writeText('7942-39-90630');event.target.textContent='복사했어요';}
+  catch{event.target.textContent='복사하지 못했어요';}
+});
 function showLatestPatch(){
   if(document.hidden || patchChecked) return;
   patchChecked=true;
@@ -388,6 +433,7 @@ function showAttendance(status){
   byId('attendance-data').hidden=!attendance;
   if(!attendance || !changed('attendance',[attendance,date])) return;
   const {week,month,passes,arena}=attendance;
+  showSettlement(arena,members,week[0].date);
   lastMembers=members;
   set('week-label',shortDate(week[0].date)+'–'+shortDate(week.at(-1).date));
   const header=node('tr');
