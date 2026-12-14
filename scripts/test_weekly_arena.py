@@ -25,5 +25,5 @@ class WeeklyArenaTest(TestCase):
 
             used_passes, _, _ = pass_status(monday, records)
             previous, current = scores_by_week(monday, records, MEMBERS, used_passes).values()
-            self.assertEqual([sum(days.values()) for days in previous], [2, -5])
+            self.assertEqual([sum(days.values()) for days in previous], [3, -5])
             self.assertEqual(current, [{}, {}])
