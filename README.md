@@ -9,6 +9,7 @@
 </tr>
 </table>
 
+공개된 백준 실버 문제 5개를 두 사람 모두 풀면 실버로 승급합니다.
 <!-- study-tier:end -->
 
 사이트 바로가기
@@ -33,16 +34,16 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <!-- arena:end -->
 </td></tr>
 <tr><td colspan="2" align="center">
-<p><strong><a href="https://www.acmicpc.net/problem/2010">플러그 ↗</a></strong></p>
-<p><strong>Bronze III</strong> · 백준 2010번 · 7/90일차</p>
+<p><strong><a href="https://www.acmicpc.net/problem/2747">피보나치 수 ↗</a></strong></p>
+<p><strong>Bronze II</strong> · 백준 2747번 · 13/90일차</p>
 </td></tr>
-<tr><td colspan="2" align="center"><a href="https://www.acmicpc.net/problem/2010" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-baekjoon.png" width="216" alt="백준에서 풀기"></a></td></tr>
+<tr><td colspan="2" align="center"><a href="https://www.acmicpc.net/problem/2747" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-baekjoon.png" width="216" alt="백준에서 풀기"></a></td></tr>
 <tr>
-<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%EB%B0%B1%EC%A4%80/Bronze/2010.%20%ED%94%8C%EB%9F%AC%EA%B7%B8/%ED%94%8C%EB%9F%AC%EA%B7%B8.java">어떻게 풀었을까?</a></td>
-<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br>○ 오늘 문제를 풀지 않았어요!</td>
+<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%EB%B0%B1%EC%A4%80/Bronze/2747.%20%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98/%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98.java">어떻게 풀었을까?</a></td>
+<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/2747.%20%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98/%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98.py">어떻게 풀었을까?</a></td>
 </tr>
 <tr><td colspan="2"><details><summary>힌트 보기</summary>
-<p>멀티탭을 하나 더 연결할 때 새로 생기는 자리와 이미 차지하는 자리를 따로 세어보세요.</p>
+<p>마지막 두 값만 기억하면서 다음 값을 만들 수 있어요. 시작값 0과 1을 먼저 적어보세요.</p>
 </details></td></tr>
 </table>
 
@@ -51,6 +52,12 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 
 | 일차 | 날짜 (KST) | 문제 | 전민규 | 최동영 |
 | --- | --- | --- | --- | --- |
+| 12 | 2026-12-13 | 프로그래머스 12931 · [자릿수 더하기](https://school.programmers.co.kr/learn/courses/30/lessons/12931) | — | — |
+| 11 | 2026-12-12 | 백준 10833 · [사과](https://www.acmicpc.net/problem/10833) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/10833.%20%EC%82%AC%EA%B3%BC/%EC%82%AC%EA%B3%BC.java) | — |
+| 10 | 2026-12-11 | 프로그래머스 181887 · [홀수 vs 짝수](https://school.programmers.co.kr/learn/courses/30/lessons/181887) | ✅ [풀이 보기](./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181887.%20%ED%99%80%EC%88%98%E2%80%85vs%E2%80%85%EC%A7%9D%EC%88%98/%ED%99%80%EC%88%98%E2%80%85vs%E2%80%85%EC%A7%9D%EC%88%98.java) | — |
+| 9 | 2026-12-10 | 백준 5596 · [시험 점수](https://www.acmicpc.net/problem/5596) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/5596.%20%EC%8B%9C%ED%97%98%E2%80%85%EC%A0%90%EC%88%98/%EC%8B%9C%ED%97%98%E2%80%85%EC%A0%90%EC%88%98.java) | — |
+| 8 | 2026-12-09 | 프로그래머스 12944 · [평균 구하기](https://school.programmers.co.kr/learn/courses/30/lessons/12944) | ✅ [풀이 보기](./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/1/12944.%20%ED%8F%89%EA%B7%A0%E2%80%85%EA%B5%AC%ED%95%98%EA%B8%B0/%ED%8F%89%EA%B7%A0%E2%80%85%EA%B5%AC%ED%95%98%EA%B8%B0.java) | — |
+| 7 | 2026-12-08 | 백준 2010 · [플러그](https://www.acmicpc.net/problem/2010) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2010.%20%ED%94%8C%EB%9F%AC%EA%B7%B8/%ED%94%8C%EB%9F%AC%EA%B7%B8.java) | ✅ [풀이 보기](./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/2010.%20%ED%94%8C%EB%9F%AC%EA%B7%B8/%ED%94%8C%EB%9F%AC%EA%B7%B8.py) |
 | 6 | 2026-12-07 | 프로그래머스 181884 · [n보다 커질 때까지 더하기](https://school.programmers.co.kr/learn/courses/30/lessons/181884) | ✅ [풀이 보기](./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181884.%20n%EB%B3%B4%EB%8B%A4%E2%80%85%EC%BB%A4%EC%A7%88%E2%80%85%EB%95%8C%EA%B9%8C%EC%A7%80%E2%80%85%EB%8D%94%ED%95%98%EA%B8%B0/n%EB%B3%B4%EB%8B%A4%E2%80%85%EC%BB%A4%EC%A7%88%E2%80%85%EB%95%8C%EA%B9%8C%EC%A7%80%E2%80%85%EB%8D%94%ED%95%98%EA%B8%B0.java) | ✅ [풀이 보기](./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181884.%20n%EB%B3%B4%EB%8B%A4%E2%80%85%EC%BB%A4%EC%A7%88%E2%80%85%EB%95%8C%EA%B9%8C%EC%A7%80%E2%80%85%EB%8D%94%ED%95%98%EA%B8%B0/n%EB%B3%B4%EB%8B%A4%E2%80%85%EC%BB%A4%EC%A7%88%E2%80%85%EB%95%8C%EA%B9%8C%EC%A7%80%E2%80%85%EB%8D%94%ED%95%98%EA%B8%B0.py) |
 | 5 | 2026-12-06 | 백준 2742 · [기찍 N](https://www.acmicpc.net/problem/2742) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2742.%20%EA%B8%B0%EC%B0%8D%E2%80%85N/%EA%B8%B0%EC%B0%8D%E2%80%85N.java) | ✅ [풀이 보기](./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/2742.%20%EA%B8%B0%EC%B0%8D%E2%80%85N/%EA%B8%B0%EC%B0%8D%E2%80%85N.py) |
 | 4 | 2026-12-05 | 프로그래머스 181929 · [원소들의 곱과 합](https://school.programmers.co.kr/learn/courses/30/lessons/181929) | — | ✅ [풀이 보기](./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181929.%20%EC%9B%90%EC%86%8C%EB%93%A4%EC%9D%98%E2%80%85%EA%B3%B1%EA%B3%BC%E2%80%85%ED%95%A9/%EC%9B%90%EC%86%8C%EB%93%A4%EC%9D%98%E2%80%85%EA%B3%B1%EA%B3%BC%E2%80%85%ED%95%A9.py) |
