@@ -23,7 +23,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <img src="./docs/ui/card-width.svg" width="1024" height="1" alt="">
 <h3>⚔ 주간 아레나</h3>
 <!-- arena:start -->
-<img src="./assets/attendance/arena.svg?v=985f44b7f5" width="300" alt="전민규 1 대 1 최동영">
+<img src="./assets/attendance/arena.svg?v=ab77fcc1d4" width="300" alt="전민규 2 대 1 최동영">
 <p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날도 +1점.</p>
 <details><summary>지난 우승 기록</summary>
 <ul>
@@ -34,16 +34,16 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <!-- arena:end -->
 </td></tr>
 <tr><td colspan="2" align="center">
-<p><strong><a href="https://www.acmicpc.net/problem/2747">피보나치 수 ↗</a></strong></p>
-<p><strong>Bronze II</strong> · 백준 2747번 · 13/90일차</p>
+<p><strong><a href="https://school.programmers.co.kr/learn/courses/30/lessons/120815">피자 나눠 먹기 (2) ↗</a></strong></p>
+<p><strong>Lv.0</strong> · 프로그래머스 120815번 · 14/90일차</p>
 </td></tr>
-<tr><td colspan="2" align="center"><a href="https://www.acmicpc.net/problem/2747" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-baekjoon.png" width="216" alt="백준에서 풀기"></a></td></tr>
+<tr><td colspan="2" align="center"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/120815" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-programmers.png" width="216" alt="프로그래머스에서 풀기"></a></td></tr>
 <tr>
-<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%EB%B0%B1%EC%A4%80/Bronze/2747.%20%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98/%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98.java">어떻게 풀었을까?</a></td>
-<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/2747.%20%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98/%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98.py">어떻게 풀었을까?</a></td>
+<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/120815.%20%ED%94%BC%EC%9E%90%E2%80%85%EB%82%98%EB%88%A0%E2%80%85%EB%A8%B9%EA%B8%B0%E2%80%85%EF%BC%882%EF%BC%89/%ED%94%BC%EC%9E%90%E2%80%85%EB%82%98%EB%88%A0%E2%80%85%EB%A8%B9%EA%B8%B0%E2%80%85%EF%BC%882%EF%BC%89.java">어떻게 풀었을까?</a></td>
+<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br>○ 오늘 문제를 풀지 않았어요!</td>
 </tr>
 <tr><td colspan="2"><details><summary>힌트 보기</summary>
-<p>마지막 두 값만 기억하면서 다음 값을 만들 수 있어요. 시작값 0과 1을 먼저 적어보세요.</p>
+<p>피자 한 판에 6조각이에요. 6조각씩 늘려가면서 사람 수로 나누어떨어지는지 확인해보세요.</p>
 </details></td></tr>
 </table>
 
@@ -52,6 +52,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 
 | 일차 | 날짜 (KST) | 문제 | 전민규 | 최동영 |
 | --- | --- | --- | --- | --- |
+| 13 | 2026-12-14 | 백준 2747 · [피보나치 수](https://www.acmicpc.net/problem/2747) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2747.%20%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98/%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98.java) | ✅ [풀이 보기](./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/2747.%20%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98/%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98.py) |
 | 12 | 2026-12-13 | 프로그래머스 12931 · [자릿수 더하기](https://school.programmers.co.kr/learn/courses/30/lessons/12931) | — | — |
 | 11 | 2026-12-12 | 백준 10833 · [사과](https://www.acmicpc.net/problem/10833) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/10833.%20%EC%82%AC%EA%B3%BC/%EC%82%AC%EA%B3%BC.java) | — |
 | 10 | 2026-12-11 | 프로그래머스 181887 · [홀수 vs 짝수](https://school.programmers.co.kr/learn/courses/30/lessons/181887) | ✅ [풀이 보기](./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181887.%20%ED%99%80%EC%88%98%E2%80%85vs%E2%80%85%EC%A7%9D%EC%88%98/%ED%99%80%EC%88%98%E2%80%85vs%E2%80%85%EC%A7%9D%EC%88%98.java) | — |
