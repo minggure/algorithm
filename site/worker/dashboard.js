@@ -296,7 +296,9 @@ function showSettlement(arena,members,monday){
   const [first,second]=result.scores;
   if(first===second) return;
   const key='algorithm-study:settle-seen:'+result.week;
-  try{if(localStorage.getItem(key)==='1') return;}catch{}
+  const stores=['localStorage','sessionStorage'];
+  for(const name of stores){ try{if(window[name].getItem(key)==='1') return;}catch{} }
+  if(document.cookie.split('; ').includes('settle-seen='+result.week)) return;
   const dialog=byId('settle-dialog');
   if(typeof dialog.showModal!=='function') return;
   const loser=members[first<second?0:1].name;
@@ -305,8 +307,10 @@ function showSettlement(arena,members,monday){
   title.replaceChildren('지난주 패자는 ',node('b','',loser),'님입니다');
   set('settle-score',members[0].name+' '+first+' : '+second+' '+members[1].name);
   const open=()=>{
+    if(document.hidden || dialog.open) return;
+    for(const name of stores){ try{window[name].setItem(key,'1');}catch{} }
+    document.cookie='settle-seen='+result.week+'; max-age=31536000; path=/; SameSite=Lax';
     dialog.showModal();
-    try{localStorage.setItem(key,'1');}catch{}
   };
   const patch=byId('patch-dialog');
   if(patch?.open) patch.addEventListener('close',open,{once:true}); else open();
