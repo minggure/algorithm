@@ -326,14 +326,15 @@ function showLatestPatch(){
   if(typeof dialog?.showModal!=='function') return;
   const key='algorithm-study:patch-seen:'+dialog.dataset.release;
   const stores=['localStorage','sessionStorage'];
+  const cookie='patch-seen='+encodeURIComponent(dialog.dataset.release);
   for(const name of stores){
     try{if(window[name].getItem(key)==='1') return;}catch{}
   }
+  if(document.cookie.split('; ').includes(cookie)) return;
+  for(const name of stores){ try{window[name].setItem(key,'1');}catch{} }
+  document.cookie=cookie+'; max-age=31536000; path=/; SameSite=Lax';
   dialog.showModal();
   window.addEventListener('pagehide',()=>dialog.close(),{once:true});
-  for(const name of stores){
-    try{window[name].setItem(key,'1');break;}catch{}
-  }
 }
 function node(tag,className,text){
   const item=document.createElement(tag);
