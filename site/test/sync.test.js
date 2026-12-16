@@ -120,7 +120,7 @@ test('a pass is consumed after midnight and earns one arena point', () => {
   const result = attendanceStatus(today, { ...snapshot(), catalog: problems, history }, path => path);
   assert.equal(result.week.find(day => day.date === '2026-12-05').states[0], 'pass');
   assert.equal(result.week.find(day => day.date === '2026-12-06').states[0], 'pending');
-  assert.deepEqual(result.passes[0], { balance: 0, streak: 0, target: 3, max: 2 });
+  assert.deepEqual(result.passes[0], { balance: 0, streak: 0, run: 4, target: 3, max: 2 });
   assert.deepEqual(result.arena.scores, [4, -4]);
 });
 
@@ -168,7 +168,7 @@ test('unused passes carry over Monday after settling the previous week', () => {
   // The pass kept from last week covers the missed Monday.
   assert.equal(tuesday.week.find(day => day.date === '2026-12-07').states[0], 'pass');
   // One pass earned on 12/08 plus the pass granted by hand on 12/08.
-  assert.deepEqual(tuesday.passes[1], { balance: 2, streak: 3, target: 3, max: 2 });
+  assert.deepEqual(tuesday.passes[1], { balance: 2, streak: 3, run: 7, target: 3, max: 2 });
 });
 
 test('holding two passes, solved days count as attendance but not toward the streak', () => {
@@ -178,7 +178,7 @@ test('holding two passes, solved days count as attendance but not toward the str
   }
   const saved = { ...snapshot(), history: { complete: true, days }, catalog: Array(12).fill({ site: 'BAEKJOON', id: '10872' }) };
   const sunday = attendanceStatus(studyDay(Date.parse('2026-12-13T03:00:00Z')), saved, path => path);
-  assert.deepEqual(sunday.passes[0], { balance: 2, streak: 6, target: 3, max: 2 });
+  assert.deepEqual(sunday.passes[0], { balance: 2, streak: 6, run: 7, target: 3, max: 2 });
   assert.equal(sunday.week.find(day => day.date === '2026-12-13').states[0], 'done');
 });
 

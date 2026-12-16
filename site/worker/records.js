@@ -134,9 +134,12 @@ function passStatus(today, days, member) {
   const used = new Set();
   let balance = 0;
   let streak = 0;
+  // Display-only streak: solved and pass days both keep it alive; only a real miss resets it.
+  let run = 0;
   for (let day = dates[0] ?? FIRST_DAY; day <= today; day++) {
     balance = Math.min(MAX_PASSES, balance + (PASS_GRANTS[member]?.filter(grant => grant === day).length ?? 0));
     if (solved.has(day)) {
+      run++;
       // Holding the maximum, a solved day counts as attendance but not toward the streak.
       if (balance < MAX_PASSES && ++streak % PASS_DAYS === 0) balance++;
     } else if (day < today) {
@@ -145,10 +148,13 @@ function passStatus(today, days, member) {
       if (day >= FIRST_DAY && balance > 0) {
         balance--;
         used.add(day);
+        run++;
+      } else {
+        run = 0;
       }
     }
   }
-  return { balance, streak, used };
+  return { balance, streak, run, used };
 }
 
 function solutionTitle(path) {
@@ -208,7 +214,7 @@ export function attendanceStatus(today, snapshot, fileUrl) {
     pending: history.revision !== snapshot.revision,
     week: week.map(day => attendanceDay(day, today, days, passes, fileUrl)),
     month: Array.from({ length: next - first }, (_, offset) => attendanceDay(first + offset, today, days, passes, fileUrl)),
-    passes: passes.map(({ balance, streak }) => ({ balance, streak, target: PASS_DAYS, max: MAX_PASSES })),
+    passes: passes.map(({ balance, streak, run }) => ({ balance, streak, run, target: PASS_DAYS, max: MAX_PASSES })),
     solvedAt: MEMBERS.map(({ account }) => {
       const time = history.firstAt?.[`${today}:${account}`];
       return time ? new Date(time).toISOString() : null;

@@ -397,7 +397,7 @@ function showProblem(status){
     action.setAttribute('aria-label',action.textContent+' (새 탭)');
     hint.querySelector('p').textContent=problem.hint;
   }
-  const streaks=attendance?.passes.map(pass=>pass.streak) ?? [];
+  const streaks=attendance?.passes.map(pass=>pass.run ?? pass.streak) ?? [];
   const solvedAt=attendance?.solvedAt ?? [];
   if(changed('people',[members,Boolean(problem),streaks,solvedAt])){
     set('count',problem ? members.filter(member=>member.url).length+' / '+members.length+'명 완료' : '');

@@ -3,6 +3,16 @@ import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
 // Add new releases at the top with a unique ID, even for multiple patches on the same date.
 const releases = [
   {
+    id: '2026-12-16.1',
+    date: '2026-12-16',
+    title: '🔥 연속 출석 표시 유지',
+    changes: [
+      '이름 옆 🔥 연속 출석은 주마다 초기화되지 않고 계속 이어져요.',
+      '패스권을 쓴 날도 🔥 연속 출석은 끊기지 않아요. 패스권 없이 못 푼 날에만 0일로 돌아가요.',
+      '패스권 적립(3일 연속)은 기존 규칙 그대로예요. 🔥 표시는 보여주기용이에요.',
+    ],
+  },
+  {
     id: '2026-12-14.1',
     date: '2026-12-14',
     title: '주간 아레나 결과 알림',
