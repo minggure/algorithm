@@ -119,6 +119,7 @@ export const PATCH_DIALOG = `<dialog id="patch-dialog" class="patch-dialog" aria
   ${changeList(latest.changes)}
   <div class="patch-actions">
     <a href="/patch-notes">전체 패치 노트</a>
+    <button type="button" id="patch-optout" class="patch-optout">다시 보지 않기</button>
     <form method="dialog"><button type="submit" class="action" autofocus>확인</button></form>
   </div>
 </dialog>`;

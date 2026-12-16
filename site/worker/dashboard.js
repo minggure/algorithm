@@ -28,6 +28,7 @@ ${SITE_STYLES}
 .patch-actions{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:10px 18px}
 .patch-actions button{border:0;font:inherit;font-weight:600;cursor:pointer}
 .patch-actions button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.patch-actions .patch-optout{margin-right:auto;padding:0;background:none;color:var(--muted);font-size:.75rem;font-weight:400;text-decoration:underline}
 body:has(.patch-dialog[open]){overflow:hidden}
 .settle-dialog{text-align:center}
 .settle-dialog h2{margin-top:6px;font-size:1.5rem}
@@ -324,17 +325,21 @@ function showLatestPatch(){
   patchChecked=true;
   const dialog=byId('patch-dialog');
   if(typeof dialog?.showModal!=='function') return;
+  try{if(localStorage.getItem('algorithm-study:patch-optout')==='1') return;}catch{}
+  byId('patch-optout')?.addEventListener('click',()=>{
+    try{localStorage.setItem('algorithm-study:patch-optout','1');}catch{}
+    dialog.close();
+  });
   const key='algorithm-study:patch-seen:'+dialog.dataset.release;
   const stores=['localStorage','sessionStorage'];
-  const cookie='patch-seen='+encodeURIComponent(dialog.dataset.release);
   for(const name of stores){
     try{if(window[name].getItem(key)==='1') return;}catch{}
   }
-  if(document.cookie.split('; ').includes(cookie)) return;
-  for(const name of stores){ try{window[name].setItem(key,'1');}catch{} }
-  document.cookie=cookie+'; max-age=31536000; path=/; SameSite=Lax';
   dialog.showModal();
   window.addEventListener('pagehide',()=>dialog.close(),{once:true});
+  for(const name of stores){
+    try{window[name].setItem(key,'1');break;}catch{}
+  }
 }
 function node(tag,className,text){
   const item=document.createElement(tag);
