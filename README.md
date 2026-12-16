@@ -23,7 +23,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <img src="./docs/ui/card-width.svg" width="1024" height="1" alt="">
 <h3>⚔ 주간 아레나</h3>
 <!-- arena:start -->
-<img src="./assets/attendance/arena.svg?v=f288b18560" width="300" alt="전민규 3 대 3 최동영">
+<img src="./assets/attendance/arena.svg?v=393b7c9a79" width="300" alt="전민규 3 대 4 최동영">
 <p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날도 +1점.</p>
 <details><summary>지난 우승 기록</summary>
 <ul>
@@ -34,16 +34,16 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <!-- arena:end -->
 </td></tr>
 <tr><td colspan="2" align="center">
-<p><strong><a href="https://www.acmicpc.net/problem/2490">윷놀이 ↗</a></strong></p>
-<p><strong>Bronze III</strong> · 백준 2490번 · 15/90일차</p>
+<p><strong><a href="https://school.programmers.co.kr/learn/courses/30/lessons/120824">짝수 홀수 개수 ↗</a></strong></p>
+<p><strong>Lv.0</strong> · 프로그래머스 120824번 · 16/90일차</p>
 </td></tr>
-<tr><td colspan="2" align="center"><a href="https://www.acmicpc.net/problem/2490" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-baekjoon.png" width="216" alt="백준에서 풀기"></a></td></tr>
+<tr><td colspan="2" align="center"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/120824" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-programmers.png" width="216" alt="프로그래머스에서 풀기"></a></td></tr>
 <tr>
-<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%EB%B0%B1%EC%A4%80/Bronze/2490.%20%EC%9C%B7%EB%86%80%EC%9D%B4/%EC%9C%B7%EB%86%80%EC%9D%B4.java">어떻게 풀었을까?</a></td>
-<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/2490.%20%EC%9C%B7%EB%86%80%EC%9D%B4/%EC%9C%B7%EB%86%80%EC%9D%B4.py">어떻게 풀었을까?</a></td>
+<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br>○ 오늘 문제를 풀지 않았어요!</td>
+<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/120824.%20%EC%A7%9D%EC%88%98%E2%80%85%ED%99%80%EC%88%98%E2%80%85%EA%B0%9C%EC%88%98/%EC%A7%9D%EC%88%98%E2%80%85%ED%99%80%EC%88%98%E2%80%85%EA%B0%9C%EC%88%98.py">어떻게 풀었을까?</a></td>
 </tr>
 <tr><td colspan="2"><details><summary>힌트 보기</summary>
-<p>한 줄에서 0의 개수만 세면 결과를 정할 수 있어요. 걸과 모의 경우를 따로 확인하세요.</p>
+<p>수를 2로 나눈 나머지에 따라 서로 다른 카운터를 1씩 늘려보세요.</p>
 </details></td></tr>
 </table>
 
@@ -52,6 +52,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 
 | 일차 | 날짜 (KST) | 문제 | 전민규 | 최동영 |
 | --- | --- | --- | --- | --- |
+| 15 | 2026-12-16 | 백준 2490 · [윷놀이](https://www.acmicpc.net/problem/2490) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2490.%20%EC%9C%B7%EB%86%80%EC%9D%B4/%EC%9C%B7%EB%86%80%EC%9D%B4.java) | ✅ [풀이 보기](./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/2490.%20%EC%9C%B7%EB%86%80%EC%9D%B4/%EC%9C%B7%EB%86%80%EC%9D%B4.py) |
 | 14 | 2026-12-15 | 프로그래머스 120815 · [피자 나눠 먹기 (2)](https://school.programmers.co.kr/learn/courses/30/lessons/120815) | ✅ [풀이 보기](./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/120815.%20%ED%94%BC%EC%9E%90%E2%80%85%EB%82%98%EB%88%A0%E2%80%85%EB%A8%B9%EA%B8%B0%E2%80%85%EF%BC%882%EF%BC%89/%ED%94%BC%EC%9E%90%E2%80%85%EB%82%98%EB%88%A0%E2%80%85%EB%A8%B9%EA%B8%B0%E2%80%85%EF%BC%882%EF%BC%89.java) | ✅ [풀이 보기](./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/120815.%20%ED%94%BC%EC%9E%90%E2%80%85%EB%82%98%EB%88%A0%E2%80%85%EB%A8%B9%EA%B8%B0%E2%80%85%EF%BC%882%EF%BC%89/%ED%94%BC%EC%9E%90%E2%80%85%EB%82%98%EB%88%A0%E2%80%85%EB%A8%B9%EA%B8%B0%E2%80%85%EF%BC%882%EF%BC%89.py) |
 | 13 | 2026-12-14 | 백준 2747 · [피보나치 수](https://www.acmicpc.net/problem/2747) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2747.%20%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98/%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98.java) | ✅ [풀이 보기](./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/2747.%20%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98/%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98.py) |
 | 12 | 2026-12-13 | 프로그래머스 12931 · [자릿수 더하기](https://school.programmers.co.kr/learn/courses/30/lessons/12931) | — | — |
