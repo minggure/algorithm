@@ -34,16 +34,16 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <!-- arena:end -->
 </td></tr>
 <tr><td colspan="2" align="center">
-<p><strong><a href="https://school.programmers.co.kr/learn/courses/30/lessons/120824">짝수 홀수 개수 ↗</a></strong></p>
-<p><strong>Lv.0</strong> · 프로그래머스 120824번 · 16/90일차</p>
+<p><strong><a href="https://www.acmicpc.net/problem/2480">주사위 세개 ↗</a></strong></p>
+<p><strong>Bronze IV</strong> · 백준 2480번 · 17/90일차</p>
 </td></tr>
-<tr><td colspan="2" align="center"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/120824" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-programmers.png" width="216" alt="프로그래머스에서 풀기"></a></td></tr>
+<tr><td colspan="2" align="center"><a href="https://www.acmicpc.net/problem/2480" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-baekjoon.png" width="216" alt="백준에서 풀기"></a></td></tr>
 <tr>
-<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/120824.%20%EC%A7%9D%EC%88%98%E2%80%85%ED%99%80%EC%88%98%E2%80%85%EA%B0%9C%EC%88%98/%EC%A7%9D%EC%88%98%E2%80%85%ED%99%80%EC%88%98%E2%80%85%EA%B0%9C%EC%88%98.java">어떻게 풀었을까?</a></td>
-<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/120824.%20%EC%A7%9D%EC%88%98%E2%80%85%ED%99%80%EC%88%98%E2%80%85%EA%B0%9C%EC%88%98/%EC%A7%9D%EC%88%98%E2%80%85%ED%99%80%EC%88%98%E2%80%85%EA%B0%9C%EC%88%98.py">어떻게 풀었을까?</a></td>
+<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br>○ 오늘 문제를 풀지 않았어요!</td>
+<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br>○ 오늘 문제를 풀지 않았어요!</td>
 </tr>
 <tr><td colspan="2"><details><summary>힌트 보기</summary>
-<p>수를 2로 나눈 나머지에 따라 서로 다른 카운터를 1씩 늘려보세요.</p>
+<p>세 수가 같은 경우를 먼저 분리하면 두 수가 같은 경우를 처리하기 쉬워요.</p>
 </details></td></tr>
 </table>
 
@@ -52,6 +52,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 
 | 일차 | 날짜 (KST) | 문제 | 전민규 | 최동영 |
 | --- | --- | --- | --- | --- |
+| 16 | 2026-12-17 | 프로그래머스 120824 · [짝수 홀수 개수](https://school.programmers.co.kr/learn/courses/30/lessons/120824) | ✅ [풀이 보기](./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/120824.%20%EC%A7%9D%EC%88%98%E2%80%85%ED%99%80%EC%88%98%E2%80%85%EA%B0%9C%EC%88%98/%EC%A7%9D%EC%88%98%E2%80%85%ED%99%80%EC%88%98%E2%80%85%EA%B0%9C%EC%88%98.java) | ✅ [풀이 보기](./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/120824.%20%EC%A7%9D%EC%88%98%E2%80%85%ED%99%80%EC%88%98%E2%80%85%EA%B0%9C%EC%88%98/%EC%A7%9D%EC%88%98%E2%80%85%ED%99%80%EC%88%98%E2%80%85%EA%B0%9C%EC%88%98.py) |
 | 15 | 2026-12-16 | 백준 2490 · [윷놀이](https://www.acmicpc.net/problem/2490) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2490.%20%EC%9C%B7%EB%86%80%EC%9D%B4/%EC%9C%B7%EB%86%80%EC%9D%B4.java) | ✅ [풀이 보기](./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/2490.%20%EC%9C%B7%EB%86%80%EC%9D%B4/%EC%9C%B7%EB%86%80%EC%9D%B4.py) |
 | 14 | 2026-12-15 | 프로그래머스 120815 · [피자 나눠 먹기 (2)](https://school.programmers.co.kr/learn/courses/30/lessons/120815) | ✅ [풀이 보기](./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/120815.%20%ED%94%BC%EC%9E%90%E2%80%85%EB%82%98%EB%88%A0%E2%80%85%EB%A8%B9%EA%B8%B0%E2%80%85%EF%BC%882%EF%BC%89/%ED%94%BC%EC%9E%90%E2%80%85%EB%82%98%EB%88%A0%E2%80%85%EB%A8%B9%EA%B8%B0%E2%80%85%EF%BC%882%EF%BC%89.java) | ✅ [풀이 보기](./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/120815.%20%ED%94%BC%EC%9E%90%E2%80%85%EB%82%98%EB%88%A0%E2%80%85%EB%A8%B9%EA%B8%B0%E2%80%85%EF%BC%882%EF%BC%89/%ED%94%BC%EC%9E%90%E2%80%85%EB%82%98%EB%88%A0%E2%80%85%EB%A8%B9%EA%B8%B0%E2%80%85%EF%BC%882%EF%BC%89.py) |
 | 13 | 2026-12-14 | 백준 2747 · [피보나치 수](https://www.acmicpc.net/problem/2747) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2747.%20%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98/%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98.java) | ✅ [풀이 보기](./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/2747.%20%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98/%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98%E2%80%85%EC%88%98.py) |
