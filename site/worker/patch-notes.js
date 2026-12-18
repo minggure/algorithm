@@ -3,6 +3,16 @@ import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
 // Add new releases at the top with a unique ID, even for multiple patches on the same date.
 const releases = [
   {
+    id: '2026-12-18.3',
+    date: '2026-12-18',
+    title: 'CS 면접 하루 한 문제',
+    changes: [
+      '메뉴에 CS 면접 탭이 생겼어요. Java·Spring·네트워크·웹·OS·DB·자료구조 면접 질문이 하루에 한 문제씩 나와요.',
+      '정답을 맞히거나 정답 보기를 누르면 해설과 함께 면접에서 그대로 말할 수 있는 모범 답변이 나와요.',
+      'CS 출석과 🔥 연속 기록은 코딩테스트·정처기 기록과 완전히 따로 계산돼요.',
+    ],
+  },
+  {
     id: '2026-12-18.2',
     date: '2026-12-18',
     title: '정처기 하루 두 문제 · 문제 293개',

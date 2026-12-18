@@ -80,6 +80,7 @@ export function siteHeader(current = '') {
 <a href="${home}#attendance">출석</a>
 <a href="${home}#archive">학습 기록</a>
 <a href="/cert"${active('cert')}>정처기</a>
+<a href="/cs"${active('cs')}>CS 면접</a>
 <a href="/patch-notes"${active('patch-notes')}>패치 노트</a>
 <a class="repo" href="https://github.com/minggure/algorithm">GitHub</a>
 <button type="button" class="quit" id="quit-open">스터디 포기하기</button>

@@ -2,6 +2,7 @@ import { contributions } from './contributions.js';
 import { quit } from './quit.js';
 import { cert } from './cert.js';
 import { CERT_PAGE } from './cert-page.js';
+import { cs, CS_PAGE } from './cs.js';
 import { PAGE } from './dashboard.js';
 import { PATCH_NOTES_PAGE } from './patch-notes.js';
 import {
@@ -194,7 +195,10 @@ export default {
     if (pathname === '/api/cert' && (request.method === 'GET' || request.method === 'POST')) {
       try { return await cert(request, env); } catch { return Response.json({ error: '정처기 기록을 처리하지 못했어요.' }, { status: 502 }); }
     }
-    const pages = { '/': PAGE, '/patch-notes': PATCH_NOTES_PAGE, '/patch-notes/': PATCH_NOTES_PAGE, '/cert': CERT_PAGE, '/cert/': CERT_PAGE };
+    if (pathname === '/api/cs' && (request.method === 'GET' || request.method === 'POST')) {
+      try { return await cs(request, env); } catch { return Response.json({ error: 'CS 기록을 처리하지 못했어요.' }, { status: 502 }); }
+    }
+    const pages = { '/': PAGE, '/patch-notes': PATCH_NOTES_PAGE, '/patch-notes/': PATCH_NOTES_PAGE, '/cert': CERT_PAGE, '/cert/': CERT_PAGE, '/cs': CS_PAGE, '/cs/': CS_PAGE };
     if (Object.hasOwn(pages, pathname) && request.method === 'GET') {
       const page = pages[pathname];
       const nonce = crypto.randomUUID();

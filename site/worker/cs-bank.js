@@ -1,0 +1,25 @@
+// CS 면접 문제 은행. 실제 면접에서 자주 나오는 주제로 새로 작성한 문제예요.
+import { CS_JAVA } from './cs-bank-java.js';
+import { CS_SYSTEM } from './cs-bank-system.js';
+import { CS_WEB } from './cs-bank-web.js';
+
+// 코드·출력 문제는 고정폭 글꼴로, 나머지는 설명 글로 보여줘요.
+const typeOf = question => (/코드|출력|실행|SQL/.test(question.prompt) ? 'code' : 'theory');
+
+// 같은 분야가 몰리지 않게, 분야(Java, Spring, Network …)마다 문제를 전체 주기에 고르게 퍼뜨려요.
+function spreadByArea(questions) {
+  const groups = new Map();
+  for (const question of questions) {
+    const area = question.topic.split(' · ')[0];
+    if (!groups.has(area)) groups.set(area, []);
+    groups.get(area).push(question);
+  }
+  const slots = [];
+  [...groups.values()].forEach((group, order) => group.forEach((question, index) => {
+    slots.push({ question, at: (index + 0.5) / group.length, order });
+  }));
+  return slots.sort((a, b) => a.at - b.at || a.order - b.order).map(slot => slot.question);
+}
+
+export const CS_QUESTIONS = spreadByArea([...CS_JAVA, ...CS_WEB, ...CS_SYSTEM])
+  .map(question => ({ ...question, type: typeOf(question) }));
