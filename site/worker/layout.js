@@ -70,16 +70,17 @@ body:has(.quit-dialog[open]),body:has(.quit-overlay[open]){overflow:hidden}
 }
 `;
 
-export function siteHeader(patchNotes = false) {
-  const home = patchNotes ? '/' : '';
-  const active = patchNotes ? ' aria-current="page"' : '';
+export function siteHeader(current = '') {
+  const home = current ? '/' : '';
+  const active = page => (current === page ? ' aria-current="page"' : '');
   return `<header class="top"><div class="wrap top-inner">
 <a class="brand" href="/">알고리즘 스터디</a>
 <nav class="nav" aria-label="스터디 메뉴">
 <a href="${home}#today">오늘의 문제</a>
 <a href="${home}#attendance">출석</a>
 <a href="${home}#archive">학습 기록</a>
-<a href="/patch-notes"${active}>패치 노트</a>
+<a href="/cert"${active('cert')}>정처기</a>
+<a href="/patch-notes"${active('patch-notes')}>패치 노트</a>
 <a class="repo" href="https://github.com/minggure/algorithm">GitHub</a>
 <button type="button" class="quit" id="quit-open">스터디 포기하기</button>
 </nav>

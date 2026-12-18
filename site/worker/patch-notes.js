@@ -3,6 +3,17 @@ import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
 // Add new releases at the top with a unique ID, even for multiple patches on the same date.
 const releases = [
   {
+    id: '2026-12-18.1',
+    date: '2026-12-18',
+    title: '정처기 실기 하루 한 문제',
+    changes: [
+      '상단 메뉴에 「정처기」 탭이 생겼어요. 정보처리기사 실기 대비 문제가 하루에 한 문제씩 나와요.',
+      'C·Java·Python 코드 결과, SQL, 이론 단답형을 섞어서 내요. 답을 입력하면 바로 채점하고, 공백·대소문자 차이는 정답으로 인정해요.',
+      '정답이면 그날 출석이 찍히고 🔥 연속 기록이 올라가요. 정답 보기를 누르면 그날은 실패로 기록돼요.',
+      '틀렸거나 못 푼 문제는 정답과 해설과 함께 오답 노트에 모여요.',
+    ],
+  },
+  {
     id: '2026-12-16.1',
     date: '2026-12-16',
     title: '🔥 연속 출석 표시 유지',
@@ -158,7 +169,7 @@ ${SITE_STYLES}
 </style>
 </head>
 <body>
-${siteHeader(true)}
+${siteHeader('patch-notes')}
 <main class="wrap main">
 <h1 class="patch-title" id="patch-title">패치 노트</h1>
 <section class="patch-list" aria-labelledby="patch-title">
