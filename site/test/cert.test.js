@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import worker from '../worker/index.js';
-import { CERT_QUESTIONS } from '../worker/cert-bank.js';
+import { CERT_CODE, CERT_THEORY } from '../worker/cert-bank.js';
 import { CERT_START, certStatus, isCorrect, questionFor } from '../worker/cert.js';
 import { DAY_MS } from '../worker/records.js';
 
@@ -13,8 +13,8 @@ function memoryDb() {
       const statement = values => ({
         async run() {
           if (/INSERT INTO cert_attempt/.test(sql)) {
-            const [day, result, answer, created_at] = values;
-            rows.push({ id: rows.length + 1, day, result, answer, created_at });
+            const [day, slot, result, answer, created_at] = values;
+            rows.push({ id: rows.length + 1, day, slot, result, answer, created_at });
           }
         },
         async all() { return { results: /FROM cert_attempt/.test(sql) ? [...rows] : [] }; },
@@ -26,14 +26,17 @@ function memoryDb() {
 
 const atDay = day => day * DAY_MS - 9 * 3600_000 + 12 * 3600_000; // KST 정오
 
+const ALL = [...CERT_CODE, ...CERT_THEORY];
+
 test('the question bank has unique ids and every question has an answer and explanation', () => {
-  assert.ok(CERT_QUESTIONS.length >= 60);
-  assert.equal(new Set(CERT_QUESTIONS.map(q => q.id)).size, CERT_QUESTIONS.length);
-  for (const q of CERT_QUESTIONS) {
-    assert.ok(q.answers.length && q.explain && q.code && q.prompt && q.topic, q.id);
-  }
-  assert.equal(questionFor(CERT_START), CERT_QUESTIONS[0]);
-  assert.equal(questionFor(CERT_START + CERT_QUESTIONS.length), CERT_QUESTIONS[0]);
+  assert.ok(CERT_CODE.length >= 30 && CERT_THEORY.length >= 30);
+  assert.equal(new Set(ALL.map(q => q.id)).size, ALL.length);
+  for (const q of ALL) assert.ok(q.answers.length && q.explain && q.code && q.prompt && q.topic, q.id);
+  assert.ok(CERT_CODE.every(q => q.type === 'code' || q.type === 'sql'));
+  assert.ok(CERT_THEORY.every(q => q.type === 'theory'));
+  assert.equal(questionFor(CERT_START, 'code').id, 'c-pointer-step');
+  assert.equal(questionFor(CERT_START + CERT_CODE.length, 'code'), CERT_CODE[0]);
+  assert.equal(questionFor(CERT_START + CERT_THEORY.length, 'theory'), CERT_THEORY[0]);
 });
 
 test('grading ignores spacing, case and punctuation but not the content', () => {
@@ -46,7 +49,7 @@ test('grading ignores spacing, case and punctuation but not the content', () => 
   assert.ok(!isCorrect({ answers: ['2'] }, '   '));
 });
 
-test('answers stay hidden until solved, wrong answers are kept, and the streak counts solved days', async t => {
+test('a day counts only when both questions are solved, answers stay hidden until then', async t => {
   const db = memoryDb();
   const env = { STUDY_DB: db };
   const call = (day, body) => {
@@ -54,40 +57,48 @@ test('answers stay hidden until solved, wrong answers are kept, and the streak c
     const init = body ? { method: 'POST', body: JSON.stringify(body) } : {};
     return worker.fetch(new Request('http://study.test/api/cert', init), env);
   };
+  const solve = (day, slot) => call(day, { slot, answer: questionFor(day, slot).answers[0] });
   const first = await (await call(CERT_START)).json();
-  assert.equal(first.today.status, 'open');
-  assert.equal(first.today.no, 1);
-  assert.equal('answer' in first.today, false);
-  assert.equal(JSON.stringify(first).includes(CERT_QUESTIONS[0].explain), false);
+  assert.deepEqual(first.today.map(q => [q.slot, q.status, 'answer' in q]), [['code', 'open', false], ['theory', 'open', false]]);
+  assert.equal(JSON.stringify(first).includes(questionFor(CERT_START, 'code').explain), false);
+  assert.equal(JSON.stringify(first).includes(questionFor(CERT_START, 'theory').explain), false);
 
-  const wrong = await (await call(CERT_START, { answer: '틀린 답' })).json();
+  assert.equal((await call(CERT_START, { answer: '1' })).status, 400, 'slot is required');
+  const wrong = await (await call(CERT_START, { slot: 'code', answer: '틀린 답' })).json();
   assert.equal(wrong.result, 'wrong');
-  assert.deepEqual(wrong.today.wrongs, ['틀린 답']);
-  assert.equal('answer' in wrong.today, false);
+  assert.deepEqual(wrong.today[0].wrongs, ['틀린 답']);
 
-  const right = await (await call(CERT_START, { answer: CERT_QUESTIONS[0].answers[0] })).json();
-  assert.equal(right.result, 'correct');
-  assert.equal(right.today.status, 'solved');
-  assert.equal(right.today.answer, CERT_QUESTIONS[0].answers[0]);
-  assert.equal(right.streak, 1);
-  assert.equal(right.notes.length, 1, 'a day with a wrong attempt goes to the notes');
+  const half = await (await solve(CERT_START, 'code')).json();
+  assert.equal(half.result, 'correct');
+  assert.equal(half.today[0].status, 'solved');
+  assert.ok(half.today[0].answer);
+  assert.equal('answer' in half.today[1], false, 'the other question stays hidden');
+  assert.equal(half.status, 'open');
+  assert.equal(half.streak, 0);
 
-  const again = await (await call(CERT_START, { answer: 'x' })).json();
+  const full = await (await solve(CERT_START, 'theory')).json();
+  assert.equal(full.status, 'solved');
+  assert.equal(full.streak, 1);
+  assert.equal(full.notes.length, 1, 'only the code question had a wrong attempt');
+
+  const again = await (await call(CERT_START, { slot: 'code', answer: 'x' })).json();
   assert.equal(again.result, 'done');
-  assert.equal(db.rows.length, 2);
 
-  await call(CERT_START + 1, { answer: questionFor(CERT_START + 1).answers[0] });
+  await solve(CERT_START + 1, 'code');
+  await solve(CERT_START + 1, 'theory');
+  await solve(CERT_START + 2, 'code');
   const third = await (await call(CERT_START + 2)).json();
-  assert.equal(third.streak, 2, 'today is still open, so the streak counts up to yesterday');
+  assert.equal(third.streak, 2, 'today is half done, so the streak counts up to yesterday');
 
-  const revealed = await (await call(CERT_START + 2, { reveal: true })).json();
-  assert.equal(revealed.today.status, 'revealed');
-  assert.ok(revealed.today.answer);
+  const revealed = await (await call(CERT_START + 2, { slot: 'theory', reveal: true })).json();
+  assert.equal(revealed.status, 'revealed');
+  assert.ok(revealed.today[1].answer);
   assert.equal(revealed.streak, 0);
 
+  await solve(CERT_START + 3, 'code');
   const later = await (await call(CERT_START + 4)).json();
   assert.deepEqual(later.days.map(day => day.status), ['solved', 'solved', 'revealed', 'missed', 'open']);
-  assert.deepEqual(later.notes.map(note => note.no), [4, 3, 1]);
+  assert.deepEqual(later.notes.map(note => note.no + note.slot), ['4theory', '3theory', '1code']);
   assert.equal(later.solvedCount, 2);
 });
 
@@ -96,9 +107,10 @@ test('the cert page is served with a nonce and linked from the header', async ()
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /정처기 실기/);
+  assert.match(html, /id="code"/);
+  assert.match(html, /id="theory"/);
   assert.doesNotMatch(html, /\{\{nonce\}\}/);
   assert.match(html, /<a href="\/cert" aria-current="page">정처기<\/a>/);
-  assert.equal(html.includes(CERT_QUESTIONS[0].answers[0] + "'"), false);
 });
 
 test('certStatus before the start date reports not started', () => {

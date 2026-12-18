@@ -2,6 +2,10 @@
 // code·SQL 문제의 answers[0]은 실제로 실행해서 확인한 결과예요.
 // answers는 채점용 인정 답안 목록이에요. 공백·대소문자·문장부호는 무시하고 비교해요.
 
+import { CODE_C_PYTHON } from './cert-bank-c-python.js';
+import { CODE_JAVA_SQL } from './cert-bank-java-sql.js';
+import { THEORY_MORE } from './cert-bank-theory.js';
+
 const OUTPUT = '다음 프로그램의 실행 결과를 쓰시오.';
 const SQL_OUTPUT = '다음 SQL을 실행했을 때의 결과를 쓰시오.';
 
@@ -618,19 +622,22 @@ const theory = [
   { id: 't-scm', topic: '소프트웨어 공학 · 형상 관리', prompt: BLANK, code: '소프트웨어 개발 과정에서 만들어지는 산출물의 변경 사항을 식별·통제·기록하고 관리하는 활동. 대표 도구로 Git, SVN이 있다.', answers: ['형상 관리', '형상관리', 'SCM', 'Software Configuration Management', '소프트웨어 형상 관리'], explain: '형상 관리 절차: 형상 식별 → 형상 통제 → 형상 감사 → 형상 기록(상태 보고)이에요.' },
 ];
 
-// 코드 2 · 이론 1 · SQL 1 · 이론 1 비율로 섞어서 하루 한 문제씩 내요.
-const PATTERN = ['code', 'theory', 'code', 'sql', 'theory', 'code', 'theory'];
-
-function interleave() {
-  const queues = { code: [...code], sql: [...sql], theory: [...theory] };
+// 하루에 코드 문제(코드 결과·SQL) 1개와 이론 문제 1개가 나와요.
+// 언어·분야별로 한 문제씩 번갈아 꺼내서 같은 종류가 며칠 연속으로 나오지 않게 해요.
+function roundRobin(groups) {
+  const queues = groups.map(group => [...group]);
   const order = [];
-  while (Object.values(queues).some(queue => queue.length)) {
-    for (const type of PATTERN) {
-      const item = queues[type].shift();
-      if (item) order.push({ ...item, type });
-    }
+  while (queues.some(queue => queue.length)) {
+    for (const queue of queues) if (queue.length) order.push(queue.shift());
   }
   return order;
 }
 
-export const CERT_QUESTIONS = interleave();
+const allCode = [...code, ...CODE_C_PYTHON, ...CODE_JAVA_SQL.filter(item => item.lang)];
+const allSql = [...sql, ...CODE_JAVA_SQL.filter(item => !item.lang)];
+const byLang = lang => allCode.filter(item => item.lang === lang).map(item => ({ ...item, type: 'code' }));
+export const CERT_CODE = roundRobin([byLang('C'), byLang('Java'), allSql.map(item => ({ ...item, type: 'sql' })), byLang('Python')]);
+
+const allTheory = [...theory, ...THEORY_MORE].map(item => ({ ...item, type: 'theory' }));
+const areas = [...new Set(allTheory.map(item => item.topic.split(' · ')[0]))];
+export const CERT_THEORY = roundRobin(areas.map(area => allTheory.filter(item => item.topic.split(' · ')[0] === area)));

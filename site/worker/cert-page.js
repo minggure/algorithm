@@ -5,7 +5,7 @@ export const CERT_PAGE = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="정보처리기사 실기 하루 한 문제">
+<meta name="description" content="정보처리기사 실기 하루 두 문제">
 <meta name="color-scheme" content="light dark">
 <title>정처기 실기 · 알고리즘 스터디</title>
 <style nonce="{{nonce}}">
@@ -16,6 +16,12 @@ ${SITE_STYLES}
 .cert-stats strong{color:var(--ink)}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px 24px;min-width:0}
 .panel + .panel{margin-top:20px}
+.questions .panel{margin-top:0}
+.questions{margin-bottom:20px}
+.day-done{margin-bottom:20px}
+.questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+@media (max-width:900px){.questions{grid-template-columns:1fr}}
+.day-done{padding:12px 16px;border-radius:8px;background:var(--done-bg);color:var(--done);font-weight:700;text-align:center}
 .panel-title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 10px;margin-bottom:14px}
 .tag{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--idle-bg);color:var(--ink);font-size:.8125rem;font-weight:600}
 .prompt{font-weight:600;color:var(--ink);margin-bottom:10px}
@@ -58,29 +64,31 @@ ${SITE_STYLES}
 ${siteHeader('cert')}
 <main class="wrap main">
 <div class="cert-head">
-  <h1>정처기 실기 · 하루 한 문제</h1>
+  <h1>정처기 실기 · 하루 두 문제</h1>
   <div class="cert-stats" id="stats" aria-live="polite"></div>
 </div>
 <p id="load-note" class="empty" role="status">문제를 불러오는 중이에요.</p>
 <div id="cert" hidden>
-<article class="panel" aria-labelledby="q-title">
-  <div class="panel-title"><h2 id="q-title">오늘의 문제</h2><span id="q-tag" class="tag"></span></div>
-  <p id="q-prompt" class="prompt"></p>
-  <pre id="q-code" class="code"></pre>
-  <form id="answer-form" class="answer-form" autocomplete="off">
-    <label for="answer" class="secondary" hidden>답</label>
-    <input id="answer" name="answer" maxlength="300" placeholder="답을 입력하세요" aria-label="답">
-    <button type="submit" class="cert-btn" id="submit">제출</button>
+<div class="questions">
+${['code', 'theory'].map(slot => `<article class="panel question" id="${slot}" aria-labelledby="${slot}-title">
+  <div class="panel-title"><h2 id="${slot}-title">${slot === 'code' ? '💻 코드 문제' : '📘 이론 문제'}</h2><span class="tag" data-part="tag"></span></div>
+  <p class="prompt" data-part="prompt"></p>
+  <pre class="code" data-part="code"></pre>
+  <form class="answer-form" data-part="form" autocomplete="off">
+    <input name="answer" maxlength="300" placeholder="답을 입력하세요" aria-label="${slot === 'code' ? '코드 문제' : '이론 문제'} 답">
+    <button type="submit" class="cert-btn">제출</button>
   </form>
-  <button type="button" class="reveal" id="reveal">정답 보기 (오늘은 실패로 기록돼요)</button>
-  <p id="feedback" class="feedback" role="status"></p>
-  <p id="wrongs" class="wrongs"></p>
-  <div id="result" class="result" hidden></div>
-</article>
+  <button type="button" class="reveal" data-part="reveal">정답 보기 (오늘은 실패로 기록돼요)</button>
+  <p class="feedback" data-part="feedback" role="status"></p>
+  <p class="wrongs" data-part="wrongs"></p>
+  <div class="result" data-part="result" hidden></div>
+</article>`).join('\n')}
+</div>
+<p id="day-done" class="day-done" hidden>🔥 오늘 두 문제 모두 정답! 출석 완료</p>
 <article class="panel" aria-labelledby="grass-title">
   <div class="panel-title"><h2 id="grass-title">출석 잔디</h2><span class="secondary">한국시간 자정 마감</span></div>
   <div id="grass" class="grass"></div>
-  <div class="legend"><span>🟩 정답</span><span>🟨 정답 보기</span><span>🟥 안 풂</span><span>🔲 오늘</span></div>
+  <div class="legend"><span>🟩 두 문제 정답</span><span>🟨 정답 보기</span><span>🟥 안 풂</span><span>🔲 오늘</span></div>
 </article>
 <article class="panel" aria-labelledby="notes-title">
   <div class="panel-title"><h2 id="notes-title">오답 노트</h2><span class="secondary">틀렸거나 못 푼 문제</span></div>
@@ -96,17 +104,23 @@ ${SITE_FOOTER}
   const node=(tag,className,text)=>{const item=document.createElement(tag);if(className)item.className=className;if(text!==undefined)item.textContent=text;return item;};
   const STATUS={solved:'정답',revealed:'정답 보기',missed:'안 풂',open:'오늘'};
   const short=date=>Number(date.slice(5,7))+'/'+Number(date.slice(8,10));
-  let busy=false;
 
-  function tagText(q){return q.no+'일차 · '+q.topic;}
   function fillCode(element,q){
     element.textContent=q.code;
     element.classList.toggle('theory',q.type==='theory');
   }
-  function resultBox(q){
-    const box=byId('result');
-    box.hidden=q.status==='open';
-    if(box.hidden) return;
+  const part=(slot,name)=>byId(slot).querySelector('[data-part='+name+']');
+  function renderQuestion(q){
+    part(q.slot,'tag').textContent=q.no+'일차 · '+q.topic;
+    part(q.slot,'prompt').textContent=q.prompt;
+    fillCode(part(q.slot,'code'),q);
+    const open=q.status==='open';
+    part(q.slot,'form').hidden=!open;
+    part(q.slot,'reveal').hidden=!open;
+    part(q.slot,'wrongs').textContent=q.wrongs.length?'오늘 틀린 답: '+q.wrongs.join(' / '):'';
+    const box=part(q.slot,'result');
+    box.hidden=open;
+    if(open) return;
     box.dataset.status=q.status;
     const head=node('p');
     head.append(q.status==='solved'?'✅ 정답! ':'정답: ',node('b','',q.answer));
@@ -119,24 +133,16 @@ ${SITE_FOOTER}
     stats.replaceChildren();
     const stat=(label,value)=>{const item=node('span','',label+' ');item.append(node('strong','',value));stats.append(item);};
     stat('🔥 연속',data.streak+'일');
-    stat('누적 정답',data.solvedCount+'문제');
-    stat('문제 은행',data.total+'문제');
+    stat('출석',data.solvedCount+'일');
+    stat('문제 은행','코드 '+data.total.code+' · 이론 '+data.total.theory);
     if(!data.started){
       byId('load-note').hidden=false;
       byId('load-note').textContent='12월 18일부터 시작해요.';
       byId('cert').hidden=true;
       return;
     }
-    const q=data.today;
-    byId('q-tag').textContent=tagText(q);
-    byId('q-prompt').textContent=q.prompt;
-    fillCode(byId('q-code'),q);
-    const open=q.status==='open';
-    byId('answer-form').hidden=!open;
-    byId('reveal').hidden=!open;
-    byId('wrongs').textContent=q.wrongs.length?'오늘 틀린 답: '+q.wrongs.join(' / '):'';
-    resultBox(q);
-
+    data.today.forEach(renderQuestion);
+    byId('day-done').hidden=data.status!=='solved';
     const grass=byId('grass');
     grass.replaceChildren(...data.days.map(day=>{
       const cell=node('span');
@@ -150,7 +156,7 @@ ${SITE_FOOTER}
     const list=byId('notes');
     list.replaceChildren(...data.notes.map(note=>{
       const details=node('details');
-      const summary=node('summary','',note.topic+' ');
+      const summary=node('summary','',(note.slot==='code'?'💻 ':'📘 ')+note.topic+' ');
       summary.append(node('span','',short(note.date)+' · '+STATUS[note.status]+(note.wrongs.length?' · 오답 '+note.wrongs.length+'번':'')));
       const code=node('pre','code');
       fillCode(code,note);
@@ -173,30 +179,34 @@ ${SITE_FOOTER}
       render(data);
     }catch(error){byId('load-note').textContent=error.message||'문제를 불러오지 못했어요.';}
   }
-  async function send(body){
-    if(busy) return;
-    busy=true;
-    byId('submit').disabled=true;
-    const feedback=byId('feedback');
+  const busy={};
+  async function send(slot,body){
+    if(busy[slot]) return;
+    busy[slot]=true;
+    const button=byId(slot).querySelector('.cert-btn');
+    button.disabled=true;
+    const feedback=part(slot,'feedback');
     try{
-      const response=await fetch('/api/cert',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      const response=await fetch('/api/cert',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slot,...body})});
       const data=await response.json();
       if(!response.ok) throw new Error(data.error);
       render(data);
       feedback.dataset.kind=data.result;
-      feedback.textContent=data.result==='correct'?'정답이에요! 오늘 출석 완료 🔥':data.result==='wrong'?'틀렸어요. 다시 생각해 보세요.':data.result==='reveal'?'정답을 확인했어요. 오답 노트에 저장했어요.':'';
-      if(data.result==='wrong'){byId('answer').select();}
+      feedback.textContent=data.result==='correct'?(data.status==='solved'?'정답이에요! 오늘 출석 완료 🔥':'정답이에요! 나머지 한 문제도 풀어야 출석이에요.'):data.result==='wrong'?'틀렸어요. 다시 생각해 보세요.':data.result==='reveal'?'정답을 확인했어요. 오답 노트에 저장했어요.':'';
+      if(data.result==='wrong') byId(slot).querySelector('input').select();
     }catch(error){feedback.dataset.kind='wrong';feedback.textContent=error.message||'제출하지 못했어요.';}
-    finally{busy=false;byId('submit').disabled=false;}
+    finally{busy[slot]=false;button.disabled=false;}
   }
-  byId('answer-form').addEventListener('submit',event=>{
-    event.preventDefault();
-    const answer=byId('answer').value.trim();
-    if(answer) send({answer});
-  });
-  byId('reveal').addEventListener('click',()=>{
-    if(confirm('정답을 보면 오늘은 실패로 기록돼요. 볼까요?')) send({reveal:true});
-  });
+  for(const slot of ['code','theory']){
+    part(slot,'form').addEventListener('submit',event=>{
+      event.preventDefault();
+      const answer=byId(slot).querySelector('input').value.trim();
+      if(answer) send(slot,{answer});
+    });
+    part(slot,'reveal').addEventListener('click',()=>{
+      if(confirm('정답을 보면 오늘은 실패로 기록돼요. 볼까요?')) send(slot,{reveal:true});
+    });
+  }
   load();
 })();
 </script>

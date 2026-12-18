@@ -3,5 +3,6 @@ CREATE TABLE IF NOT EXISTS cert_attempt (
     day INTEGER NOT NULL,
     result TEXT NOT NULL,
     answer TEXT,
-    created_at INTEGER NOT NULL
+    created_at INTEGER NOT NULL,
+    slot TEXT NOT NULL DEFAULT 'code'
 );

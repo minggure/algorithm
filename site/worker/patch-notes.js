@@ -3,6 +3,16 @@ import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
 // Add new releases at the top with a unique ID, even for multiple patches on the same date.
 const releases = [
   {
+    id: '2026-12-18.2',
+    date: '2026-12-18',
+    title: '정처기 하루 두 문제 · 문제 293개',
+    changes: [
+      '정처기 탭에서 이제 하루에 코드 문제 1개와 이론 문제 1개가 나와요. 두 문제를 모두 맞혀야 그날 출석이 찍혀요.',
+      '문제 은행을 코드 171문제(C·Java·Python·SQL), 이론 122문제로 늘렸어요. 3월 시험까지 매일 새 문제가 나와요.',
+      '코드·SQL 문제의 정답은 모두 실제로 실행해서 확인했어요.',
+    ],
+  },
+  {
     id: '2026-12-18.1',
     date: '2026-12-18',
     title: '정처기 실기 하루 한 문제',
