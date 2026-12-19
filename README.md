@@ -23,7 +23,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <img src="./docs/ui/card-width.svg" width="1024" height="1" alt="">
 <h3>⚔ 주간 아레나</h3>
 <!-- arena:start -->
-<img src="./assets/attendance/arena.svg?v=a3483f8bc5" width="300" alt="전민규 5 대 6 최동영">
+<img src="./assets/attendance/arena.svg?v=e0c2e8254d" width="300" alt="전민규 6 대 6 최동영">
 <p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날도 +1점.</p>
 <details><summary>지난 우승 기록</summary>
 <ul>
@@ -34,16 +34,16 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <!-- arena:end -->
 </td></tr>
 <tr><td colspan="2" align="center">
-<p><strong><a href="https://school.programmers.co.kr/learn/courses/30/lessons/181885">할 일 목록 ↗</a></strong></p>
-<p><strong>Lv.0</strong> · 프로그래머스 181885번 · 18/90일차</p>
+<p><strong><a href="https://www.acmicpc.net/problem/2920">음계 ↗</a></strong></p>
+<p><strong>Bronze II</strong> · 백준 2920번 · 19/90일차</p>
 </td></tr>
-<tr><td colspan="2" align="center"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/181885" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-programmers.png" width="216" alt="프로그래머스에서 풀기"></a></td></tr>
+<tr><td colspan="2" align="center"><a href="https://www.acmicpc.net/problem/2920" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-baekjoon.png" width="216" alt="백준에서 풀기"></a></td></tr>
 <tr>
 <td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br>○ 오늘 문제를 풀지 않았어요!</td>
-<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181885.%20%ED%95%A0%E2%80%85%EC%9D%BC%E2%80%85%EB%AA%A9%EB%A1%9D/%ED%95%A0%E2%80%85%EC%9D%BC%E2%80%85%EB%AA%A9%EB%A1%9D.py">어떻게 풀었을까?</a></td>
+<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br>○ 오늘 문제를 풀지 않았어요!</td>
 </tr>
 <tr><td colspan="2"><details><summary>힌트 보기</summary>
-<p>해야 할 일과 완료 여부 배열에서 같은 인덱스를 함께 읽어보세요.</p>
+<p>이웃한 음을 비교해 증가와 감소 여부를 기억하거나, 기준 순서 두 개와 비교해보세요.</p>
 </details></td></tr>
 </table>
 
@@ -52,6 +52,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 
 | 일차 | 날짜 (KST) | 문제 | 전민규 | 최동영 |
 | --- | --- | --- | --- | --- |
+| 18 | 2026-12-19 | 프로그래머스 181885 · [할 일 목록](https://school.programmers.co.kr/learn/courses/30/lessons/181885) | — | ✅ [풀이 보기](./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181885.%20%ED%95%A0%E2%80%85%EC%9D%BC%E2%80%85%EB%AA%A9%EB%A1%9D/%ED%95%A0%E2%80%85%EC%9D%BC%E2%80%85%EB%AA%A9%EB%A1%9D.py) |
 | 17 | 2026-12-18 | 백준 2480 · [주사위 세개](https://www.acmicpc.net/problem/2480) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2480.%20%EC%A3%BC%EC%82%AC%EC%9C%84%E2%80%85%EC%84%B8%EA%B0%9C/%EC%A3%BC%EC%82%AC%EC%9C%84%E2%80%85%EC%84%B8%EA%B0%9C.java) | ✅ [풀이 보기](./ehdduddl/%EB%B0%B1%EC%A4%80/Unrated/2480.%20%EC%A3%BC%EC%82%AC%EC%9C%84%E2%80%85%EC%84%B8%EA%B0%9C/%EC%A3%BC%EC%82%AC%EC%9C%84%E2%80%85%EC%84%B8%EA%B0%9C.py) |
 | 16 | 2026-12-17 | 프로그래머스 120824 · [짝수 홀수 개수](https://school.programmers.co.kr/learn/courses/30/lessons/120824) | ✅ [풀이 보기](./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/120824.%20%EC%A7%9D%EC%88%98%E2%80%85%ED%99%80%EC%88%98%E2%80%85%EA%B0%9C%EC%88%98/%EC%A7%9D%EC%88%98%E2%80%85%ED%99%80%EC%88%98%E2%80%85%EA%B0%9C%EC%88%98.java) | ✅ [풀이 보기](./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/120824.%20%EC%A7%9D%EC%88%98%E2%80%85%ED%99%80%EC%88%98%E2%80%85%EA%B0%9C%EC%88%98/%EC%A7%9D%EC%88%98%E2%80%85%ED%99%80%EC%88%98%E2%80%85%EA%B0%9C%EC%88%98.py) |
 | 15 | 2026-12-16 | 백준 2490 · [윷놀이](https://www.acmicpc.net/problem/2490) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2490.%20%EC%9C%B7%EB%86%80%EC%9D%B4/%EC%9C%B7%EB%86%80%EC%9D%B4.java) | ✅ [풀이 보기](./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/2490.%20%EC%9C%B7%EB%86%80%EC%9D%B4/%EC%9C%B7%EB%86%80%EC%9D%B4.py) |
