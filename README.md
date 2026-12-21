@@ -35,16 +35,16 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <!-- arena:end -->
 </td></tr>
 <tr><td colspan="2" align="center">
-<p><strong><a href="https://school.programmers.co.kr/learn/courses/30/lessons/181886">5명씩 ↗</a></strong></p>
-<p><strong>Lv.0</strong> · 프로그래머스 181886번 · 20/90일차</p>
+<p><strong><a href="https://www.acmicpc.net/problem/2506">점수계산 ↗</a></strong></p>
+<p><strong>Bronze III</strong> · 백준 2506번 · 21/90일차</p>
 </td></tr>
-<tr><td colspan="2" align="center"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/181886" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-programmers.png" width="216" alt="프로그래머스에서 풀기"></a></td></tr>
+<tr><td colspan="2" align="center"><a href="https://www.acmicpc.net/problem/2506" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-baekjoon.png" width="216" alt="백준에서 풀기"></a></td></tr>
 <tr>
-<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181886.%205%EB%AA%85%EC%94%A9/5%EB%AA%85%EC%94%A9.java">어떻게 풀었을까?</a></td>
-<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181886.%205%EB%AA%85%EC%94%A9/5%EB%AA%85%EC%94%A9.py">어떻게 풀었을까?</a></td>
+<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br>○ 오늘 문제를 풀지 않았어요!</td>
+<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br>○ 오늘 문제를 풀지 않았어요!</td>
 </tr>
 <tr><td colspan="2"><details><summary>힌트 보기</summary>
-<p>각 그룹의 첫 인덱스가 어떤 일정한 간격으로 나타나는지 써보세요.</p>
+<p>정답이 연속될수록 현재 점수를 높이고, 틀린 답을 만나면 연속 점수를 초기화해보세요.</p>
 </details></td></tr>
 </table>
 
@@ -53,6 +53,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 
 | 일차 | 날짜 (KST) | 문제 | 전민규 | 최동영 |
 | --- | --- | --- | --- | --- |
+| 20 | 2026-12-21 | 프로그래머스 181886 · [5명씩](https://school.programmers.co.kr/learn/courses/30/lessons/181886) | ✅ [풀이 보기](./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181886.%205%EB%AA%85%EC%94%A9/5%EB%AA%85%EC%94%A9.java) | ✅ [풀이 보기](./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181886.%205%EB%AA%85%EC%94%A9/5%EB%AA%85%EC%94%A9.py) |
 | 19 | 2026-12-20 | 백준 2920 · [음계](https://www.acmicpc.net/problem/2920) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2920.%20%EC%9D%8C%EA%B3%84/%EC%9D%8C%EA%B3%84.java) | ✅ [풀이 보기](./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/2920.%20%EC%9D%8C%EA%B3%84/%EC%9D%8C%EA%B3%84.py) |
 | 18 | 2026-12-19 | 프로그래머스 181885 · [할 일 목록](https://school.programmers.co.kr/learn/courses/30/lessons/181885) | — | ✅ [풀이 보기](./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181885.%20%ED%95%A0%E2%80%85%EC%9D%BC%E2%80%85%EB%AA%A9%EB%A1%9D/%ED%95%A0%E2%80%85%EC%9D%BC%E2%80%85%EB%AA%A9%EB%A1%9D.py) |
 | 17 | 2026-12-18 | 백준 2480 · [주사위 세개](https://www.acmicpc.net/problem/2480) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2480.%20%EC%A3%BC%EC%82%AC%EC%9C%84%E2%80%85%EC%84%B8%EA%B0%9C/%EC%A3%BC%EC%82%AC%EC%9C%84%E2%80%85%EC%84%B8%EA%B0%9C.java) | ✅ [풀이 보기](./ehdduddl/%EB%B0%B1%EC%A4%80/Unrated/2480.%20%EC%A3%BC%EC%82%AC%EC%9C%84%E2%80%85%EC%84%B8%EA%B0%9C/%EC%A3%BC%EC%82%AC%EC%9C%84%E2%80%85%EC%84%B8%EA%B0%9C.py) |
