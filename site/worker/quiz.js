@@ -1,3 +1,4 @@
+import { answerIndex, isCorrect } from './grading.js';
 import { DAY_MS, studyDay } from './records.js';
 
 // 하루 문제 탭(정처기, CS)이 같이 쓰는 채점·출석 엔진이에요.
@@ -7,16 +8,6 @@ const MAX_WRONG_PER_DAY = 30;
 const HEADERS = { 'Cache-Control': 'no-store' };
 
 const dateLabel = day => new Date(day * DAY_MS).toISOString().slice(0, 10);
-
-// 공백·대소문자·문장부호 차이는 정답으로 인정해요.
-export function normalizeAnswer(text) {
-  return String(text).normalize('NFKC').toLowerCase().replace(/[\s'".,;:!?|()[\]{}<>`·]/g, '');
-}
-
-export function isCorrect(question, answer) {
-  const given = normalizeAnswer(answer);
-  return given.length > 0 && question.answers.some(candidate => normalizeAnswer(candidate) === given);
-}
 
 export function createQuiz({ table, start, pools }) {
   const slots = Object.keys(pools);
@@ -29,6 +20,7 @@ export function createQuiz({ table, start, pools }) {
   created_at INTEGER NOT NULL,
   slot TEXT NOT NULL DEFAULT '${fallbackSlot}'
 )`;
+  const isKnownAnswer = answerIndex(Object.values(pools).flat());
   let schemaReady = false;
 
   function questionFor(day, slot = fallbackSlot) {
@@ -37,13 +29,17 @@ export function createQuiz({ table, start, pools }) {
     return pool[index];
   }
 
+  const grade = (day, slot, answer) => isCorrect(questionFor(day, slot), answer, isKnownAnswer);
+
+  // 예전에 틀렸다고 저장된 답도 지금 채점 기준으로 다시 봐서, 억울한 오답은 정답으로 바꿔요.
   function slotStates(rows) {
     const states = new Map();
     for (const row of rows) {
-      const key = `${row.day}:${row.slot ?? fallbackSlot}`;
+      const slot = row.slot ?? fallbackSlot;
+      const key = `${row.day}:${slot}`;
       const state = states.get(key) ?? { solved: false, revealed: false, wrongs: [] };
       if (!state.solved && !state.revealed) {
-        if (row.result === 'correct') state.solved = true;
+        if (row.result === 'correct' || (row.result === 'wrong' && grade(row.day, slot, row.answer ?? ''))) state.solved = true;
         else if (row.result === 'reveal') state.revealed = true;
         else if (row.result === 'wrong') state.wrongs.push(row.answer ?? '');
       }
@@ -157,7 +153,7 @@ export function createQuiz({ table, start, pools }) {
       if (question.wrongs.length >= MAX_WRONG_PER_DAY) {
         return Response.json({ error: '오늘은 더 제출할 수 없어요. 정답 보기를 눌러 주세요.' }, { status: 429, headers: HEADERS });
       }
-      result = isCorrect(questionFor(today, slot), answer) ? 'correct' : 'wrong';
+      result = grade(today, slot, answer) ? 'correct' : 'wrong';
     }
     await db.prepare(`INSERT INTO ${table} (day, slot, result, answer, created_at) VALUES (?, ?, ?, ?, ?)`)
       .bind(today, slot, result, answer, Date.now()).run();

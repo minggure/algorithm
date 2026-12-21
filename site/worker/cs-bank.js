@@ -6,6 +6,9 @@ import { CS_WEB } from './cs-bank-web.js';
 // 코드·출력 문제는 고정폭 글꼴로, 나머지는 설명 글로 보여줘요.
 const typeOf = question => (/코드|출력|실행|SQL/.test(question.prompt) ? 'code' : 'theory');
 
+// 실행 결과를 묻는 문제만 글자까지 정확히 채점하고, 용어 문제는 핵심어만 맞으면 돼요.
+const isOutput = question => /출력|실행 결과/.test(question.prompt);
+
 // 같은 분야가 몰리지 않게, 분야(Java, Spring, Network …)마다 문제를 전체 주기에 고르게 퍼뜨려요.
 function spreadByArea(questions) {
   const groups = new Map();
@@ -22,4 +25,4 @@ function spreadByArea(questions) {
 }
 
 export const CS_QUESTIONS = spreadByArea([...CS_JAVA, ...CS_WEB, ...CS_SYSTEM])
-  .map(question => ({ ...question, type: typeOf(question) }));
+  .map(question => ({ ...question, type: typeOf(question), strict: isOutput(question) }));

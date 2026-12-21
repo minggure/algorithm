@@ -3,6 +3,17 @@ import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
 // Add new releases at the top with a unique ID, even for multiple patches on the same date.
 const releases = [
   {
+    id: '2026-12-21.1',
+    date: '2026-12-21',
+    title: '정처기 · CS 채점이 너그러워졌어요',
+    changes: [
+      '용어 문제는 핵심 키워드만 맞으면 정답이에요. "전송 계층"을 "전송"이라고 써도 맞아요.',
+      '"힙(heap)이요"처럼 말을 덧붙이거나, 긴 용어에서 글자 하나를 살짝 틀려도 정답으로 봐요.',
+      '전에 억울하게 틀린 답도 새 기준으로 다시 채점해서 출석과 연속 기록에 반영했어요.',
+      '코드 실행 결과와 숫자 문제는 그대로 정확히 맞혀야 해요.',
+    ],
+  },
+  {
     id: '2026-12-18.3',
     date: '2026-12-18',
     title: 'CS 면접 하루 한 문제',
