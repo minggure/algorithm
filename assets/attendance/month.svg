@@ -97,7 +97,7 @@
 <circle cx="49" cy="291" r="9" fill="#89edb5"/><path d="M45 291l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <rect x="66" y="259" width="43" height="48" rx="6" fill="#172b40" stroke="#74e3e1"/>
 <text x="73" y="275" fill="#74e3e1" font-size="13" font-weight="760" text-anchor="start">22</text>
-<circle cx="78" cy="291" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>
+<circle cx="78" cy="291" r="9" fill="#c9acff"/><path d="M74 291l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <circle cx="97" cy="291" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>
 <rect x="114" y="259" width="43" height="48" rx="6" fill="#141e32" stroke="#27344c"/>
 <text x="121" y="275" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">23</text>
