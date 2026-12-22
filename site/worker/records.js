@@ -106,6 +106,8 @@ export async function loadHistory(github, revision, tree, previous = {}) {
   }
   const days = {};
   const firstAt = {};
+  // 풀이 파일마다 그날 처음 커밋한 시각이에요.
+  const pathAt = {};
   for (const [sha, date] of commits) {
     const day = studyDay(Date.parse(date));
     if (!Number.isFinite(day)) continue;
@@ -114,6 +116,7 @@ export async function loadHistory(github, revision, tree, previous = {}) {
       const key = `${day}:${path.split('/')[0]}`;
       (days[key] ??= new Set()).add(path);
       firstAt[key] = Math.min(firstAt[key] ?? Infinity, Date.parse(date));
+      pathAt[`${day}:${path}`] = Math.min(pathAt[`${day}:${path}`] ?? Infinity, Date.parse(date));
     }
   }
   return {
@@ -122,6 +125,7 @@ export async function loadHistory(github, revision, tree, previous = {}) {
     filesByCommit,
     days: Object.fromEntries(Object.entries(days).map(([key, paths]) => [key, [...paths].sort()])),
     firstAt,
+    pathAt,
   };
 }
 
@@ -163,11 +167,14 @@ function solutionTitle(path) {
   return title.replace(/\s+/gu, ' ');
 }
 
-function attendanceDay(day, today, days, passes, fileUrl) {
+function attendanceDay(day, today, days, passes, fileUrl, pathAt = {}) {
   return {
     date: dateLabel(day),
     solutions: MEMBERS.map(({ account }) => (day > today ? [] : days[`${day}:${account}`] ?? [])
-      .map(path => ({ title: solutionTitle(path), url: fileUrl(path) }))),
+      .map(path => {
+        const time = pathAt[`${day}:${path}`];
+        return { title: solutionTitle(path), url: fileUrl(path), ...(time ? { at: new Date(time).toISOString() } : {}) };
+      })),
     states: MEMBERS.map(({ account }, index) => {
       if (day > today) return 'future';
       if (days[`${day}:${account}`]?.length) return 'done';
@@ -213,7 +220,7 @@ export function attendanceStatus(today, snapshot, fileUrl) {
   return {
     pending: history.revision !== snapshot.revision,
     week: week.map(day => attendanceDay(day, today, days, passes, fileUrl)),
-    month: Array.from({ length: next - first }, (_, offset) => attendanceDay(first + offset, today, days, passes, fileUrl)),
+    month: Array.from({ length: next - first }, (_, offset) => attendanceDay(first + offset, today, days, passes, fileUrl, history.pathAt)),
     passes: passes.map(({ balance, streak, run }) => ({ balance, streak, run, target: PASS_DAYS, max: MAX_PASSES })),
     solvedAt: MEMBERS.map(({ account }) => {
       const time = history.firstAt?.[`${today}:${account}`];

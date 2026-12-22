@@ -71,7 +71,7 @@ async function loadSnapshot(env, previous) {
   const branch = await github(`/branches/${BRANCH}`, env);
   const revision = branch.commit.sha;
   if (previous?.revision === revision && previous.history?.revision === revision && previous.history.complete
-    && previous.history.firstAt) {
+    && previous.history.pathAt) {
     return { ...previous, checkedAt };
   }
   const [tree, catalog] = await Promise.all([

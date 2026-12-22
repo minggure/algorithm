@@ -3,6 +3,15 @@ import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
 // Add new releases at the top with a unique ID, even for multiple patches on the same date.
 const releases = [
   {
+    id: '2026-12-22.1',
+    date: '2026-12-22',
+    title: '출석 달력에 푼 시간 표시',
+    changes: [
+      '이번 달 출석 달력에서 날짜를 누르면 풀이 옆에 몇 시에 풀었는지(첫 커밋 시각, 한국시간) 나와요.',
+      '날짜 칸에 마우스를 올려도 풀이 제목과 시간이 같이 보여요.',
+    ],
+  },
+  {
     id: '2026-12-21.1',
     date: '2026-12-21',
     title: '정처기 · CS 채점이 너그러워졌어요',

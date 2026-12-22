@@ -175,6 +175,7 @@ button.month-day[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
 .month-detail ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
 .month-detail li{font-size:.875rem}
 .month-detail li b{margin-right:6px}
+.month-detail .solved-time{margin:0 10px 0 6px;color:var(--muted);font-size:.8125rem;font-variant-numeric:tabular-nums}
 .month-detail a{margin-right:10px}
 
 /* archive */
@@ -511,7 +512,7 @@ function showAttendance(status){
       cell.type='button';
       cell.dataset.date=entry.date;
       cell.setAttribute('aria-pressed',String(entry.date===selectedDay));
-      cell.title=entry.solutions.flatMap((list,index)=>list.map(item=>members[index].name+' · '+item.title)).join('\\n');
+      cell.title=entry.solutions.flatMap((list,index)=>list.map(item=>members[index].name+' · '+item.title+(item.at?' · '+hourMinute.format(new Date(item.at)):''))).join('\\n');
       cell.addEventListener('click',()=>{selectedDay=selectedDay===entry.date?null:entry.date;showMonthDetail();});
     }
     const day=node('time','',String(Number(entry.date.slice(-2))));day.dateTime=entry.date;
@@ -535,7 +536,10 @@ function showMonthDetail(){
   entry.solutions.forEach((items,index)=>{
     const row=node('li');
     row.append(node('b','',members[index].name));
-    if(items.length) items.forEach(item=>row.append(link(item.title,item.url,members[index].name+' '+item.title+' 풀이 보기')));
+    if(items.length) items.forEach(item=>{
+      row.append(link(item.title,item.url,members[index].name+' '+item.title+' 풀이 보기'));
+      if(item.at){const time=node('time','solved-time',hourMinute.format(new Date(item.at))+' 풀이');time.dateTime=item.at;row.append(time);}
+    });
     else row.append(node('span','secondary',entry.states[index]==='pass'?'패스권 사용':'풀이 없음'));
     list.append(row);
   });
