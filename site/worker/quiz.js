@@ -1,4 +1,5 @@
 import { answerIndex, isCorrect } from './grading.js';
+import { hintFor } from './hint.js';
 import { DAY_MS, studyDay } from './records.js';
 
 // 하루 문제 탭(정처기, CS)이 같이 쓰는 채점·출석 엔진이에요.
@@ -74,6 +75,7 @@ export function createQuiz({ table, start, pools }) {
       code: question.code,
     };
     if (reveal) Object.assign(view, { answer: question.answers[0], explain: question.explain });
+    else view.hint = hintFor(question);
     return view;
   }
 

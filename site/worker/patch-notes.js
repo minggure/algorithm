@@ -3,6 +3,16 @@ import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
 // Add new releases at the top with a unique ID, even for multiple patches on the same date.
 const releases = [
   {
+    id: '2026-12-23.1',
+    date: '2026-12-23',
+    title: '정처기 · CS 힌트 팝업',
+    changes: [
+      '문제마다 💡 힌트 버튼이 생겼어요. 1단계로 답의 모양(몇 단어, 몇 글자)을 보여줘요.',
+      '그래도 모르겠으면 초성 보기를 눌러요. 한글은 초성, 영어·숫자는 첫 글자만 보여줘요. 예: 전송 계층 → ㅈㅅ ㄱㅊ',
+      '힌트를 봐도 출석과 🔥 연속 기록은 그대로 인정돼요.',
+    ],
+  },
+  {
     id: '2026-12-22.1',
     date: '2026-12-22',
     title: '출석 달력에 푼 시간 표시',

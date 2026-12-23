@@ -48,3 +48,17 @@ test('an answer that was unfairly marked wrong is regraded, even if the answer w
   assert.equal(status.streak, 1);
   assert.deepEqual(status.today[0].wrongs, ['네트워크']);
 });
+
+test('hints describe the answer without giving it away', async () => {
+  const { hintFor } = await import('../worker/hint.js');
+  for (const { questions, known } of BANKS) {
+    for (const q of questions) {
+      const hint = hintFor(q);
+      assert.ok(hint.shape && hint.initials, q.id);
+      assert.ok(!isCorrect(q, hint.initials, known), `${q.id} hint ${hint.initials} is a correct answer`);
+    }
+  }
+  const transport = CS_QUESTIONS.find(q => q.id === 'net-osi-transport');
+  assert.deepEqual(hintFor(transport), { shape: '한글 2단어 · 4글자예요', initials: 'ㅈㅅ ㄱㅊ' });
+  assert.equal(hintFor(CS_QUESTIONS.find(q => q.id === 'java-gc-stw')).initials, 'S○○○-T○○-W○○○○');
+});

@@ -54,6 +54,7 @@ test('CS is one question a day and its attendance is separate from the cert tab'
   assert.equal(first.today.length, 1);
   assert.equal(first.today[0].status, 'open');
   assert.equal('answer' in first.today[0], false);
+  assert.ok(first.today[0].hint.initials, 'an open question carries a hint');
 
   const wrong = await (await call('/api/cs', CS_START, { answer: '전혀 아닌 답' })).json();
   assert.equal(wrong.result, 'wrong');
@@ -62,6 +63,7 @@ test('CS is one question a day and its attendance is separate from the cert tab'
   assert.equal(solved.status, 'solved');
   assert.equal(solved.streak, 1);
   assert.match(solved.today[0].explain, /\S/);
+  assert.equal('hint' in solved.today[0], false);
   assert.equal(solved.notes.length, 1, 'the wrong attempt goes to the CS note');
 
   const cert = await (await call('/api/cert', CS_START)).json();

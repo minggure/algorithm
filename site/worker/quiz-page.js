@@ -36,7 +36,23 @@ ${SITE_STYLES}
 .cert-btn{padding:10px 18px;border:0;border-radius:6px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:600;cursor:pointer}
 .cert-btn:hover{background:var(--accent-hover)}
 .cert-btn:disabled{opacity:.6;cursor:wait}
-.reveal{margin-top:10px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:.8125rem;text-decoration:underline;cursor:pointer}
+.question-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px}
+.hint-btn{padding:5px 12px;border:1px solid var(--line-strong);border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-size:.8125rem;font-weight:600;cursor:pointer}
+.hint-btn:hover{background:var(--idle-bg)}
+.hint-btn:focus-visible,.hint-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hint-dialog{width:min(420px,100% - 32px);padding:24px;border:1px solid var(--line-strong);border-radius:12px;background:var(--paper);color:var(--text);box-shadow:0 20px 65px #0005}
+.hint-dialog::backdrop{background:rgb(7 10 16 / 55%)}
+.hint-dialog h2{font-size:1.125rem;margin-bottom:4px}
+.hint-topic{color:var(--muted);font-size:.875rem;margin-bottom:16px}
+.hint-step{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px;border-radius:8px;background:var(--bg);margin-bottom:10px}
+.hint-step span{color:var(--muted);font-size:.8125rem}
+.hint-step b{color:var(--ink)}
+.hint-step .initials{font-size:1.75rem;font-weight:700;line-height:1.5;letter-spacing:.12em;color:var(--ink);word-break:break-all}
+.hint-more{padding:6px 14px;font-size:.875rem}
+.hint-note{color:var(--muted);font-size:.8125rem;margin:4px 0 14px}
+.hint-dialog form{text-align:right}
+.hint-close{padding:8px 16px;border:1px solid var(--line-strong);border-radius:6px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+.reveal{padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:.8125rem;text-decoration:underline;cursor:pointer}
 .feedback{margin-top:12px;font-weight:600}
 .feedback[data-kind=correct]{color:var(--done)}
 .feedback[data-kind=wrong]{color:var(--miss)}
@@ -82,12 +98,20 @@ ${slots.map(({ slot, name }) => `<article class="panel question" id="${slot}" ar
     <input name="answer" maxlength="300" placeholder="답을 입력하세요" aria-label="${name} 답">
     <button type="submit" class="cert-btn">제출</button>
   </form>
-  <button type="button" class="reveal" data-part="reveal">정답 보기 (오늘은 실패로 기록돼요)</button>
+  <div class="question-tools"><button type="button" class="hint-btn" data-part="hint">💡 힌트</button><button type="button" class="reveal" data-part="reveal">정답 보기 (오늘은 실패로 기록돼요)</button></div>
   <p class="feedback" data-part="feedback" role="status"></p>
   <p class="wrongs" data-part="wrongs"></p>
   <div class="result" data-part="result" hidden></div>
 </article>`).join('\n')}
 </div>
+<dialog id="hint-dialog" class="hint-dialog" aria-labelledby="hint-title">
+  <h2 id="hint-title">💡 힌트</h2>
+  <p class="hint-topic" id="hint-topic"></p>
+  <p class="hint-step"><span>1단계</span><b id="hint-shape"></b></p>
+  <div class="hint-step"><span>2단계 · 초성</span><button type="button" class="cert-btn hint-more" id="hint-more">초성 보기</button><strong class="initials" id="hint-initials" hidden></strong></div>
+  <p class="hint-note">힌트를 봐도 출석은 그대로 인정돼요.</p>
+  <form method="dialog"><button class="hint-close">닫기</button></form>
+</dialog>
 <p id="day-done" class="day-done" hidden>${doneText}</p>
 <article class="panel" aria-labelledby="grass-title">
   <div class="panel-title"><h2 id="grass-title">출석 잔디</h2><span class="secondary">한국시간 자정 마감</span></div>
@@ -116,6 +140,18 @@ ${SITE_FOOTER}
     element.classList.toggle('theory',q.type==='theory');
   }
   const part=(slot,name)=>byId(slot).querySelector('[data-part='+name+']');
+  const hints={};
+  function openHint(slot){
+    const item=hints[slot];
+    if(!item||!item.hint) return;
+    byId('hint-topic').textContent=item.topic;
+    byId('hint-shape').textContent=item.hint.shape;
+    byId('hint-initials').textContent=item.hint.initials;
+    byId('hint-initials').hidden=true;
+    byId('hint-more').hidden=false;
+    byId('hint-dialog').showModal();
+  }
+  byId('hint-more').addEventListener('click',()=>{byId('hint-initials').hidden=false;byId('hint-more').hidden=true;});
   function renderQuestion(q){
     part(q.slot,'tag').textContent=q.no+'일차 · '+q.topic;
     part(q.slot,'prompt').textContent=q.prompt;
@@ -123,6 +159,8 @@ ${SITE_FOOTER}
     const open=q.status==='open';
     part(q.slot,'form').hidden=!open;
     part(q.slot,'reveal').hidden=!open;
+    part(q.slot,'hint').hidden=!open||!q.hint;
+    hints[q.slot]=open?{hint:q.hint,topic:q.topic}:null;
     part(q.slot,'wrongs').textContent=q.wrongs.length?'오늘 틀린 답: '+q.wrongs.join(' / '):'';
     const box=part(q.slot,'result');
     box.hidden=open;
@@ -209,6 +247,7 @@ ${SITE_FOOTER}
       const answer=byId(slot).querySelector('input').value.trim();
       if(answer) send(slot,{answer});
     });
+    part(slot,'hint').addEventListener('click',()=>openHint(slot));
     part(slot,'reveal').addEventListener('click',()=>{
       if(confirm('정답을 보면 오늘은 실패로 기록돼요. 볼까요?')) send(slot,{reveal:true});
     });
