@@ -55,13 +55,14 @@ export function createQuiz({ table, start, pools }) {
     return day < today ? 'missed' : 'open';
   }
 
-  // 하루 출석은 그날 문제를 모두 맞혀야 인정돼요.
+  // 그날 문제를 모두 맞히거나 정답을 확인하면 출석이에요. 정답을 본 날은 노란색으로만 구분해요.
   function dayStatus(stateOf, day, today) {
     const statuses = slots.map(slot => slotStatus(stateOf(day, slot), day, today));
     if (statuses.every(status => status === 'solved')) return 'solved';
-    if (statuses.includes('revealed')) return 'revealed';
+    if (statuses.every(status => status === 'solved' || status === 'revealed')) return 'revealed';
     return day < today ? 'missed' : 'open';
   }
+  const attended = status => status === 'solved' || status === 'revealed';
 
   function questionView(question, day, slot, reveal) {
     const view = {
@@ -84,11 +85,10 @@ export function createQuiz({ table, start, pools }) {
     const days = [];
     for (let day = Math.min(start, today); day <= today; day++) days.push({ date: dateLabel(day), status: dayStatus(stateOf, day, today) });
 
-    // 오늘을 아직 다 안 풀었으면 어제까지 이어진 기록을 보여주고, 오늘 정답을 봤으면 끊겨요.
+    // 오늘을 아직 다 안 끝냈으면 어제까지 이어진 기록을 보여줘요.
     const todayStatus = dayStatus(stateOf, today, today);
     let streak = 0;
-    const from = todayStatus === 'solved' ? today : todayStatus === 'revealed' ? null : today - 1;
-    for (let day = from; day !== null && day >= start && dayStatus(stateOf, day, today) === 'solved'; day--) streak++;
+    for (let day = attended(todayStatus) ? today : today - 1; day >= start && attended(dayStatus(stateOf, day, today)); day--) streak++;
 
     const notes = [];
     for (let day = today; day >= start; day--) {
@@ -110,7 +110,7 @@ export function createQuiz({ table, start, pools }) {
       }),
       status: todayStatus,
       streak,
-      solvedCount: days.filter(day => day.status === 'solved').length,
+      solvedCount: days.filter(day => attended(day.status)).length,
       days,
       notes,
     };

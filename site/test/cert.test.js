@@ -93,13 +93,17 @@ test('a day counts only when both questions are solved, answers stay hidden unti
   const revealed = await (await call(CERT_START + 2, { slot: 'theory', reveal: true })).json();
   assert.equal(revealed.status, 'revealed');
   assert.ok(revealed.today[1].answer);
-  assert.equal(revealed.streak, 0);
+  assert.equal(revealed.streak, 3, 'seeing the answer still counts as attendance');
 
   await solve(CERT_START + 3, 'code');
   const later = await (await call(CERT_START + 4)).json();
   assert.deepEqual(later.days.map(day => day.status), ['solved', 'solved', 'revealed', 'missed', 'open']);
   assert.deepEqual(later.notes.map(note => note.no + note.slot), ['4theory', '3theory', '1code']);
-  assert.equal(later.solvedCount, 2);
+  assert.equal(later.solvedCount, 3, 'the revealed day counts as attendance');
+
+  const halfRevealed = await (await call(CERT_START + 4, { slot: 'code', reveal: true })).json();
+  assert.equal(halfRevealed.status, 'open', 'the other question still has to be finished');
+  assert.equal(halfRevealed.streak, 0);
 });
 
 test('the cert page is served with a nonce and linked from the header', async () => {

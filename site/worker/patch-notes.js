@@ -3,6 +3,15 @@ import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
 // Add new releases at the top with a unique ID, even for multiple patches on the same date.
 const releases = [
   {
+    id: '2026-12-23.2',
+    date: '2026-12-23',
+    title: '정답을 봐도 출석 인정',
+    changes: [
+      '정처기 · CS 탭에서 정답 보기를 눌러도 그날 출석과 🔥 연속 기록이 인정돼요. 지난 기록에도 똑같이 적용했어요.',
+      '정답을 본 날은 잔디에 노란색으로 표시되고, 그 문제는 오답 노트에 저장돼요.',
+    ],
+  },
+  {
     id: '2026-12-23.1',
     date: '2026-12-23',
     title: '정처기 · CS 힌트 팝업',

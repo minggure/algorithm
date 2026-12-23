@@ -20,6 +20,6 @@ export const CS_PAGE = quizPage({
   api: '/api/cs',
   slots: [{ slot: 'cs', name: '🧠 오늘의 CS 질문', icon: '🧠', short: '' }],
   startNote: '12월 18일부터 시작해요.',
-  doneText: '🔥 정답! 오늘 CS 출석 완료',
-  solvedLegend: '정답',
+  doneText: '🔥 오늘 CS 출석 완료',
+  solvedLegend: '맞힘',
 });

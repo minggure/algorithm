@@ -98,7 +98,7 @@ ${slots.map(({ slot, name }) => `<article class="panel question" id="${slot}" ar
     <input name="answer" maxlength="300" placeholder="답을 입력하세요" aria-label="${name} 답">
     <button type="submit" class="cert-btn">제출</button>
   </form>
-  <div class="question-tools"><button type="button" class="hint-btn" data-part="hint">💡 힌트</button><button type="button" class="reveal" data-part="reveal">정답 보기 (오늘은 실패로 기록돼요)</button></div>
+  <div class="question-tools"><button type="button" class="hint-btn" data-part="hint">💡 힌트</button><button type="button" class="reveal" data-part="reveal">정답 보기</button></div>
   <p class="feedback" data-part="feedback" role="status"></p>
   <p class="wrongs" data-part="wrongs"></p>
   <div class="result" data-part="result" hidden></div>
@@ -116,7 +116,7 @@ ${slots.map(({ slot, name }) => `<article class="panel question" id="${slot}" ar
 <article class="panel" aria-labelledby="grass-title">
   <div class="panel-title"><h2 id="grass-title">출석 잔디</h2><span class="secondary">한국시간 자정 마감</span></div>
   <div id="grass" class="grass"></div>
-  <div class="legend"><span>🟩 ${solvedLegend}</span><span>🟨 정답 보기</span><span>🟥 안 풂</span><span>🔲 오늘</span></div>
+  <div class="legend"><span>🟩 ${solvedLegend}</span><span>🟨 정답 보고 출석</span><span>🟥 안 풂</span><span>🔲 오늘</span></div>
 </article>
 <article class="panel" aria-labelledby="notes-title">
   <div class="panel-title"><h2 id="notes-title">오답 노트</h2><span class="secondary">틀렸거나 못 푼 문제</span></div>
@@ -186,7 +186,7 @@ ${SITE_FOOTER}
       return;
     }
     data.today.forEach(renderQuestion);
-    byId('day-done').hidden=data.status!=='solved';
+    byId('day-done').hidden=data.status!=='solved'&&data.status!=='revealed';
     const grass=byId('grass');
     grass.replaceChildren(...data.days.map(day=>{
       const cell=node('span');
@@ -236,7 +236,7 @@ ${SITE_FOOTER}
       if(!response.ok) throw new Error(data.error);
       render(data);
       feedback.dataset.kind=data.result;
-      feedback.textContent=data.result==='correct'?(data.status==='solved'?'정답이에요! 오늘 출석 완료 🔥':'정답이에요! 나머지 문제도 풀어야 출석이에요.'):data.result==='wrong'?'틀렸어요. 다시 생각해 보세요.':data.result==='reveal'?'정답을 확인했어요. 오답 노트에 저장했어요.':'';
+      feedback.textContent=data.result==='correct'?(data.status!=='open'?'정답이에요! 오늘 출석 완료 🔥':'정답이에요! 나머지 문제도 풀어야 출석이에요.'):data.result==='wrong'?'틀렸어요. 다시 생각해 보세요.':data.result==='reveal'?(data.status!=='open'?'정답을 확인했어요. 오늘 출석 완료 🔥 오답 노트에도 저장했어요.':'정답을 확인했어요. 나머지 문제도 끝내면 출석이에요.'):'';
       if(data.result==='wrong') byId(slot).querySelector('input').select();
     }catch(error){feedback.dataset.kind='wrong';feedback.textContent=error.message||'제출하지 못했어요.';}
     finally{busy[slot]=false;button.disabled=false;}
@@ -249,7 +249,7 @@ ${SITE_FOOTER}
     });
     part(slot,'hint').addEventListener('click',()=>openHint(slot));
     part(slot,'reveal').addEventListener('click',()=>{
-      if(confirm('정답을 보면 오늘은 실패로 기록돼요. 볼까요?')) send(slot,{reveal:true});
+      if(confirm('정답을 볼까요? 이 문제는 오답 노트에 저장돼요.')) send(slot,{reveal:true});
     });
   }
   load();

@@ -11,6 +11,6 @@ export const CERT_PAGE = quizPage({
     { slot: 'theory', name: '📘 이론 문제', icon: '📘', short: '이론' },
   ],
   startNote: '12월 18일부터 시작해요.',
-  doneText: '🔥 오늘 두 문제 모두 정답! 출석 완료',
-  solvedLegend: '두 문제 정답',
+  doneText: '🔥 오늘 두 문제 끝! 출석 완료',
+  solvedLegend: '두 문제 다 맞힘',
 });
