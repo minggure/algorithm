@@ -23,7 +23,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <img src="./docs/ui/card-width.svg" width="1024" height="1" alt="">
 <h3>⚔ 주간 아레나</h3>
 <!-- arena:start -->
-<img src="./assets/attendance/arena.svg?v=fcbc2cf000" width="300" alt="전민규 4 대 3 최동영">
+<img src="./assets/attendance/arena.svg?v=b426838353" width="300" alt="전민규 4 대 4 최동영">
 <p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날도 +1점.</p>
 <details><summary>지난 우승 기록</summary>
 <ul>
@@ -35,16 +35,16 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <!-- arena:end -->
 </td></tr>
 <tr><td colspan="2" align="center">
-<p><strong><a href="https://www.acmicpc.net/problem/1977">완전제곱수 ↗</a></strong></p>
-<p><strong>Bronze II</strong> · 백준 1977번 · 23/90일차</p>
+<p><strong><a href="https://school.programmers.co.kr/learn/courses/30/lessons/181935">홀짝에 따라 다른 값 반환하기 ↗</a></strong></p>
+<p><strong>Lv.0</strong> · 프로그래머스 181935번 · 24/90일차</p>
 </td></tr>
-<tr><td colspan="2" align="center"><a href="https://www.acmicpc.net/problem/1977" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-baekjoon.png" width="216" alt="백준에서 풀기"></a></td></tr>
+<tr><td colspan="2" align="center"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/181935" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-programmers.png" width="216" alt="프로그래머스에서 풀기"></a></td></tr>
 <tr>
-<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%EB%B0%B1%EC%A4%80/Bronze/1977.%20%EC%99%84%EC%A0%84%EC%A0%9C%EA%B3%B1%EC%88%98/%EC%99%84%EC%A0%84%EC%A0%9C%EA%B3%B1%EC%88%98.java">어떻게 풀었을까?</a></td>
+<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br>○ 오늘 문제를 풀지 않았어요!</td>
 <td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br>○ 오늘 문제를 풀지 않았어요!</td>
 </tr>
 <tr><td colspan="2"><details><summary>힌트 보기</summary>
-<p>정수를 차례로 제곱해 범위 안에 있는 것만 모아보세요. 아무 값도 없을 때의 출력도 확인하세요.</p>
+<p>n의 홀짝을 먼저 확인하고, 그 경우에 해당하는 수를 2씩 건너뛰며 더해보세요.</p>
 </details></td></tr>
 </table>
 
@@ -53,6 +53,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 
 | 일차 | 날짜 (KST) | 문제 | 전민규 | 최동영 |
 | --- | --- | --- | --- | --- |
+| 23 | 2026-12-24 | 백준 1977 · [완전제곱수](https://www.acmicpc.net/problem/1977) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/1977.%20%EC%99%84%EC%A0%84%EC%A0%9C%EA%B3%B1%EC%88%98/%EC%99%84%EC%A0%84%EC%A0%9C%EA%B3%B1%EC%88%98.java) | — |
 | 22 | 2026-12-23 | 프로그래머스 181927 · [마지막 두 원소](https://school.programmers.co.kr/learn/courses/30/lessons/181927) | ✅ [풀이 보기](./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181927.%20%EB%A7%88%EC%A7%80%EB%A7%89%E2%80%85%EB%91%90%E2%80%85%EC%9B%90%EC%86%8C/%EB%A7%88%EC%A7%80%EB%A7%89%E2%80%85%EB%91%90%E2%80%85%EC%9B%90%EC%86%8C.java) | ✅ [풀이 보기](./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181927.%20%EB%A7%88%EC%A7%80%EB%A7%89%E2%80%85%EB%91%90%E2%80%85%EC%9B%90%EC%86%8C/%EB%A7%88%EC%A7%80%EB%A7%89%E2%80%85%EB%91%90%E2%80%85%EC%9B%90%EC%86%8C.py) |
 | 21 | 2026-12-22 | 백준 2506 · [점수계산](https://www.acmicpc.net/problem/2506) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/2506.%20%EC%A0%90%EC%88%98%EA%B3%84%EC%82%B0/%EC%A0%90%EC%88%98%EA%B3%84%EC%82%B0.java) | ✅ [풀이 보기](./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/2506.%20%EC%A0%90%EC%88%98%EA%B3%84%EC%82%B0/%EC%A0%90%EC%88%98%EA%B3%84%EC%82%B0.py) |
 | 20 | 2026-12-21 | 프로그래머스 181886 · [5명씩](https://school.programmers.co.kr/learn/courses/30/lessons/181886) | ✅ [풀이 보기](./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181886.%205%EB%AA%85%EC%94%A9/5%EB%AA%85%EC%94%A9.java) | ✅ [풀이 보기](./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181886.%205%EB%AA%85%EC%94%A9/5%EB%AA%85%EC%94%A9.py) |
