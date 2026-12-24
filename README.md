@@ -23,7 +23,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <img src="./docs/ui/card-width.svg" width="1024" height="1" alt="">
 <h3>⚔ 주간 아레나</h3>
 <!-- arena:start -->
-<img src="./assets/attendance/arena.svg?v=b0a32c054f" width="300" alt="전민규 3 대 3 최동영">
+<img src="./assets/attendance/arena.svg?v=fcbc2cf000" width="300" alt="전민규 4 대 3 최동영">
 <p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날도 +1점.</p>
 <details><summary>지난 우승 기록</summary>
 <ul>
@@ -40,7 +40,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 </td></tr>
 <tr><td colspan="2" align="center"><a href="https://www.acmicpc.net/problem/1977" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-baekjoon.png" width="216" alt="백준에서 풀기"></a></td></tr>
 <tr>
-<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br>○ 오늘 문제를 풀지 않았어요!</td>
+<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%EB%B0%B1%EC%A4%80/Bronze/1977.%20%EC%99%84%EC%A0%84%EC%A0%9C%EA%B3%B1%EC%88%98/%EC%99%84%EC%A0%84%EC%A0%9C%EA%B3%B1%EC%88%98.java">어떻게 풀었을까?</a></td>
 <td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br>○ 오늘 문제를 풀지 않았어요!</td>
 </tr>
 <tr><td colspan="2"><details><summary>힌트 보기</summary>
