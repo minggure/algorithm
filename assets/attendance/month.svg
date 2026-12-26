@@ -111,14 +111,14 @@
 <text x="217" y="275" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">25</text>
 <text x="222" y="296" fill="#ffcf86" font-size="15" font-weight="750" text-anchor="middle">P</text>
 <text x="241" y="296" fill="#ffcf86" font-size="15" font-weight="750" text-anchor="middle">P</text>
-<rect x="258" y="259" width="43" height="48" rx="6" fill="#172b40" stroke="#74e3e1"/>
-<text x="265" y="275" fill="#74e3e1" font-size="13" font-weight="760" text-anchor="start">26</text>
+<rect x="258" y="259" width="43" height="48" rx="6" fill="#141e32" stroke="#27344c"/>
+<text x="265" y="275" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">26</text>
 <circle cx="270" cy="291" r="9" fill="#c9acff"/><path d="M266 291l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <circle cx="289" cy="291" r="9" fill="#89edb5"/><path d="M285 291l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<rect x="306" y="259" width="43" height="48" rx="6" fill="#141e32" stroke="#27344c"/>
-<text x="313" y="275" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">27</text>
-<path d="M313 291h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
-<path d="M332 291h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
+<rect x="306" y="259" width="43" height="48" rx="6" fill="#172b40" stroke="#74e3e1"/>
+<text x="313" y="275" fill="#74e3e1" font-size="13" font-weight="760" text-anchor="start">27</text>
+<circle cx="318" cy="291" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>
+<circle cx="337" cy="291" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>
 <rect x="18" y="312" width="43" height="48" rx="6" fill="#141e32" stroke="#27344c"/>
 <text x="25" y="328" fill="#f3f6ff" font-size="13" font-weight="760" text-anchor="start">28</text>
 <path d="M25 344h10" stroke="#51617b" stroke-width="2" stroke-linecap="round"/>
