@@ -23,10 +23,11 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <img src="./docs/ui/card-width.svg" width="1024" height="1" alt="">
 <h3>⚔ 주간 아레나</h3>
 <!-- arena:start -->
-<img src="./assets/attendance/arena.svg?v=1d4f3dc3b7" width="300" alt="전민규 7 대 7 최동영">
+<img src="./assets/attendance/arena.svg?v=4758685de7" width="300" alt="전민규 0 대 0 최동영">
 <p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날도 +1점.</p>
 <details><summary>지난 우승 기록</summary>
 <ul>
+<li>12/21 주간 · 👑 공동 우승 (7:7)</li>
 <li>12/14 주간 · 👑 공동 우승 (7:7)</li>
 <li>12/07 주간 · 👑 전민규 우승 (7:1)</li>
 <li>11/30 주간 · 👑 공동 우승 (5:5)</li>
@@ -35,16 +36,16 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <!-- arena:end -->
 </td></tr>
 <tr><td colspan="2" align="center">
-<p><strong><a href="https://school.programmers.co.kr/learn/courses/30/lessons/12928">약수의 합 ↗</a></strong></p>
-<p><strong>Lv.1</strong> · 프로그래머스 12928번 · 26/90일차</p>
+<p><strong><a href="https://www.acmicpc.net/problem/1978">소수 찾기 ↗</a></strong></p>
+<p><strong>Bronze II</strong> · 백준 1978번 · 27/90일차</p>
 </td></tr>
-<tr><td colspan="2" align="center"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/12928" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-programmers.png" width="216" alt="프로그래머스에서 풀기"></a></td></tr>
+<tr><td colspan="2" align="center"><a href="https://www.acmicpc.net/problem/1978" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-baekjoon.png" width="216" alt="백준에서 풀기"></a></td></tr>
 <tr>
-<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/1/12928.%20%EC%95%BD%EC%88%98%EC%9D%98%E2%80%85%ED%95%A9/%EC%95%BD%EC%88%98%EC%9D%98%E2%80%85%ED%95%A9.java">어떻게 풀었을까?</a></td>
-<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/1/12928.%20%EC%95%BD%EC%88%98%EC%9D%98%E2%80%85%ED%95%A9/%EC%95%BD%EC%88%98%EC%9D%98%E2%80%85%ED%95%A9.py">어떻게 풀었을까?</a></td>
+<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br>○ 오늘 문제를 풀지 않았어요!</td>
+<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br>○ 오늘 문제를 풀지 않았어요!</td>
 </tr>
 <tr><td colspan="2"><details><summary>힌트 보기</summary>
-<p>1부터 n까지 검사하면서 n을 나누어떨어지게 하는 수만 합계에 넣어보세요.</p>
+<p>1은 소수가 아니에요. 각 수에서 자기 자신보다 작은 약수가 있는지 확인해보세요.</p>
 </details></td></tr>
 </table>
 
@@ -53,6 +54,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 
 | 일차 | 날짜 (KST) | 문제 | 전민규 | 최동영 |
 | --- | --- | --- | --- | --- |
+| 26 | 2026-12-27 | 프로그래머스 12928 · [약수의 합](https://school.programmers.co.kr/learn/courses/30/lessons/12928) | ✅ [풀이 보기](./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/1/12928.%20%EC%95%BD%EC%88%98%EC%9D%98%E2%80%85%ED%95%A9/%EC%95%BD%EC%88%98%EC%9D%98%E2%80%85%ED%95%A9.java) | ✅ [풀이 보기](./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/1/12928.%20%EC%95%BD%EC%88%98%EC%9D%98%E2%80%85%ED%95%A9/%EC%95%BD%EC%88%98%EC%9D%98%E2%80%85%ED%95%A9.py) |
 | 25 | 2026-12-26 | 백준 5086 · [배수와 약수](https://www.acmicpc.net/problem/5086) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/5086.%20%EB%B0%B0%EC%88%98%EC%99%80%E2%80%85%EC%95%BD%EC%88%98/%EB%B0%B0%EC%88%98%EC%99%80%E2%80%85%EC%95%BD%EC%88%98.java) | ✅ [풀이 보기](./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/5086.%20%EB%B0%B0%EC%88%98%EC%99%80%E2%80%85%EC%95%BD%EC%88%98/%EB%B0%B0%EC%88%98%EC%99%80%E2%80%85%EC%95%BD%EC%88%98.py) |
 | 24 | 2026-12-25 | 프로그래머스 181935 · [홀짝에 따라 다른 값 반환하기](https://school.programmers.co.kr/learn/courses/30/lessons/181935) | — | — |
 | 23 | 2026-12-24 | 백준 1977 · [완전제곱수](https://www.acmicpc.net/problem/1977) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/1977.%20%EC%99%84%EC%A0%84%EC%A0%9C%EA%B3%B1%EC%88%98/%EC%99%84%EC%A0%84%EC%A0%9C%EA%B3%B1%EC%88%98.java) | — |
