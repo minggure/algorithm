@@ -23,7 +23,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <img src="./docs/ui/card-width.svg" width="1024" height="1" alt="">
 <h3>⚔ 주간 아레나</h3>
 <!-- arena:start -->
-<img src="./assets/attendance/arena.svg?v=de480d59fe" width="300" alt="전민규 7 대 6 최동영">
+<img src="./assets/attendance/arena.svg?v=1d4f3dc3b7" width="300" alt="전민규 7 대 7 최동영">
 <p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날도 +1점.</p>
 <details><summary>지난 우승 기록</summary>
 <ul>
@@ -41,7 +41,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <tr><td colspan="2" align="center"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/12928" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-programmers.png" width="216" alt="프로그래머스에서 풀기"></a></td></tr>
 <tr>
 <td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/1/12928.%20%EC%95%BD%EC%88%98%EC%9D%98%E2%80%85%ED%95%A9/%EC%95%BD%EC%88%98%EC%9D%98%E2%80%85%ED%95%A9.java">어떻게 풀었을까?</a></td>
-<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br>○ 오늘 문제를 풀지 않았어요!</td>
+<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/1/12928.%20%EC%95%BD%EC%88%98%EC%9D%98%E2%80%85%ED%95%A9/%EC%95%BD%EC%88%98%EC%9D%98%E2%80%85%ED%95%A9.py">어떻게 풀었을까?</a></td>
 </tr>
 <tr><td colspan="2"><details><summary>힌트 보기</summary>
 <p>1부터 n까지 검사하면서 n을 나누어떨어지게 하는 수만 합계에 넣어보세요.</p>
