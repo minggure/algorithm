@@ -186,6 +186,11 @@ button.month-day[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
 .archive td:first-child,.archive th:first-child{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums;padding-left:0}
 .archive td a{overflow-wrap:anywhere}
 .archive-problem{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 7px}
+.archive-pager{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px}
+.archive-pager button{min-width:34px;height:34px;padding:0 10px;border:1px solid var(--line-strong);border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:.875rem;font-variant-numeric:tabular-nums;cursor:pointer}
+.archive-pager button[aria-current=page]{background:var(--ink);border-color:var(--ink);color:var(--bg);opacity:1}
+.archive-pager button:disabled:not([aria-current]){opacity:.35;cursor:default}
+.archive-count{margin-left:auto;color:var(--muted);font-size:.8125rem}
 .archive-platform{padding:0 5px;border:1px solid var(--line-strong);border-radius:4px;color:var(--muted);font-size:.8125rem;white-space:nowrap}
 .levels{margin-bottom:28px}
 .levels-legend{display:flex;gap:12px;font-size:.8125rem;color:var(--muted)}
@@ -261,7 +266,7 @@ ${siteHeader()}
 <article class="panel month-panel"><div class="panel-title"><h3>이번 달 출석 달력</h3><span id="month-label" class="secondary"></span></div><div id="month-head" class="month-grid month-weekdays" aria-hidden="true"></div><div id="month" class="month-grid" aria-label="월간 출석 기록"></div><div id="month-detail" class="month-detail" aria-live="polite" hidden></div></article></div>
 </section>
 <section class="section" aria-labelledby="archive"><div class="section-head"><h2 id="archive">학습 기록</h2></div><div class="study-bottom">
-<article class="panel"><div class="panel-title"><h3>지난 문제</h3><span class="secondary">두 사람의 풀이 링크</span></div><p id="archive-empty" class="secondary">공개된 문제를 확인하는 중이에요.</p><div class="table-wrap"><table id="archive-table" class="archive" hidden><thead id="archive-head"></thead><tbody id="archive-body"></tbody></table></div></article>
+<article class="panel"><div class="panel-title"><h3>지난 문제</h3><span class="secondary">두 사람의 풀이 링크</span></div><p id="archive-empty" class="secondary">공개된 문제를 확인하는 중이에요.</p><div class="table-wrap"><table id="archive-table" class="archive" hidden><thead id="archive-head"></thead><tbody id="archive-body"></tbody></table></div><nav id="archive-pager" class="archive-pager" aria-label="지난 문제 페이지" hidden></nav></article>
 <article class="panel"><div id="levels" class="levels" hidden><div class="panel-title"><h3>난이도별 풀이</h3><span id="levels-legend" class="levels-legend"></span></div><div id="level-rows" class="level-rows"></div></div><h3>스터디 자료</h3><details class="details" open><summary>90일 학습 순서</summary><ol class="course-list"><li><strong>1–14일</strong><span>반복문과 누적 계산</span></li><li><strong>15–28일</strong><span>조건문과 반복문</span></li><li><strong>29–44일</strong><span>문자열 추출·변환</span></li><li><strong>45–60일</strong><span>배열과 리스트</span></li><li><strong>61–75일</strong><span>정렬·집합·해시</span></li><li><strong>76–90일</strong><span>스택과 큐</span></li></ol></details><details id="contributions" class="details"><summary>두 사람의 GitHub 기여 기록</summary><div id="profiles" class="profiles"></div></details></article>
 </div></section>
 ${SITE_FOOTER}
@@ -576,15 +581,27 @@ function showLevels(levels,members){
     return row;
   }));
 }
+// 지난 문제는 10개씩 페이지로 나눠 보여줘요. 자동 새로고침이 돼도 보던 페이지는 그대로예요.
+const ARCHIVE_PAGE_SIZE=10;
+let archiveState={archive:[],members:[],page:0};
 function showArchive(archive,members){
   if(!changed('archive',archive)) return;
+  archiveState={archive,members,page:archiveState.page};
   byId('archive-empty').hidden=archive.length>0;
   set('archive-empty','공개된 지난 문제가 아직 없어요.');
   byId('archive-table').hidden=archive.length===0;
   const header=node('tr');
   for(const name of ['날짜','문제',...members.map(member=>member.name)]){const cell=node('th','',name);cell.scope='col'; header.append(cell);}
   byId('archive-head').replaceChildren(header);
-  byId('archive-body').replaceChildren(...archive.map(problem=>{
+  showArchivePage(archiveState.page);
+}
+function showArchivePage(page){
+  const {archive,members}=archiveState;
+  const pages=Math.max(1,Math.ceil(archive.length/ARCHIVE_PAGE_SIZE));
+  page=Math.min(Math.max(page,0),pages-1);
+  archiveState.page=page;
+  const shown=archive.slice(page*ARCHIVE_PAGE_SIZE,(page+1)*ARCHIVE_PAGE_SIZE);
+  byId('archive-body').replaceChildren(...shown.map(problem=>{
     const row=node('tr');
     const title=node('td');
     const problemLabel=node('div','archive-problem');
@@ -599,6 +616,23 @@ function showArchive(archive,members){
     }
     return row;
   }));
+  const pager=byId('archive-pager');
+  pager.hidden=pages<2;
+  if(pages<2){pager.replaceChildren();return;}
+  const button=(label,target,aria,current)=>{
+    const item=node('button','',label);
+    item.type='button';
+    item.dataset.page=String(target);
+    if(aria) item.setAttribute('aria-label',aria);
+    if(current) item.setAttribute('aria-current','page');
+    item.disabled=target<0||target>=pages||current;
+    return item;
+  };
+  // 페이지가 많아도 버튼은 현재 페이지 주변 5개만 보여줘요.
+  const first=Math.max(0,Math.min(page-2,pages-5));
+  const numbers=[];
+  for(let index=first;index<Math.min(pages,first+5);index++) numbers.push(button(String(index+1),index,(index+1)+'페이지',index===page));
+  pager.replaceChildren(button('‹',page-1,'이전 페이지'),...numbers,button('›',page+1,'다음 페이지'),node('span','archive-count',archive.length+'문제'));
 }
 async function refresh(){
   if(loading || document.hidden) return;
@@ -656,6 +690,10 @@ async function showContributions(){
 }
 byId('legend').replaceChildren(...['done','pass','missed','pending'].map(state=>{const item=node('span');item.append(mark(state),states[state][1]);return item;}));
 byId('month-head').replaceChildren(...weekday.map(day=>node('span','',day)));
+byId('archive-pager').addEventListener('click',event=>{
+  const target=event.target.closest('button[data-page]');
+  if(target&&!target.disabled) showArchivePage(Number(target.dataset.page));
+});
 byId('contributions').addEventListener('toggle',showContributions);
 document.addEventListener('visibilitychange',refresh);
 setInterval(showDeadline,30000);

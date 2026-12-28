@@ -3,6 +3,14 @@ import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
 // Add new releases at the top with a unique ID, even for multiple patches on the same date.
 const releases = [
   {
+    id: '2026-12-28.1',
+    date: '2026-12-28',
+    title: '지난 문제 페이지 나누기',
+    changes: [
+      '학습 기록의 지난 문제를 한 페이지에 10개씩 보여주고, 아래 번호 버튼으로 넘겨 볼 수 있어요.',
+    ],
+  },
+  {
     id: '2026-12-23.2',
     date: '2026-12-23',
     title: '정답을 봐도 출석 인정',
