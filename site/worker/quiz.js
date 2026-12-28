@@ -10,8 +10,11 @@ const HEADERS = { 'Cache-Control': 'no-store' };
 
 const dateLabel = day => new Date(day * DAY_MS).toISOString().slice(0, 10);
 
-export function createQuiz({ table, start, pools }) {
+// slotStarts로 나중에 추가한 문제 칸(예: SQLD)은 그날부터만 나오고, 그 전 날짜의 출석은 그대로 둬요.
+export function createQuiz({ table, start, pools, slotStarts = {} }) {
   const slots = Object.keys(pools);
+  const slotStart = slot => slotStarts[slot] ?? start;
+  const slotsOn = day => slots.filter(slot => day >= slotStart(slot));
   const fallbackSlot = slots[0];
   const schema = `CREATE TABLE IF NOT EXISTS ${table} (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -26,7 +29,7 @@ export function createQuiz({ table, start, pools }) {
 
   function questionFor(day, slot = fallbackSlot) {
     const pool = pools[slot];
-    const index = ((day - start) % pool.length + pool.length) % pool.length;
+    const index = ((day - slotStart(slot)) % pool.length + pool.length) % pool.length;
     return pool[index];
   }
 
@@ -57,7 +60,7 @@ export function createQuiz({ table, start, pools }) {
 
   // 그날 문제를 모두 맞히거나 정답을 확인하면 출석이에요. 정답을 본 날은 노란색으로만 구분해요.
   function dayStatus(stateOf, day, today) {
-    const statuses = slots.map(slot => slotStatus(stateOf(day, slot), day, today));
+    const statuses = slotsOn(day).map(slot => slotStatus(stateOf(day, slot), day, today));
     if (statuses.every(status => status === 'solved')) return 'solved';
     if (statuses.every(status => status === 'solved' || status === 'revealed')) return 'revealed';
     return day < today ? 'missed' : 'open';
@@ -92,7 +95,7 @@ export function createQuiz({ table, start, pools }) {
 
     const notes = [];
     for (let day = today; day >= start; day--) {
-      for (const slot of slots) {
+      for (const slot of slotsOn(day)) {
         const state = stateOf(day, slot);
         const slotState = slotStatus(state, day, today);
         if (slotState === 'open' || (slotState === 'solved' && !state.wrongs.length)) continue;
@@ -103,7 +106,7 @@ export function createQuiz({ table, start, pools }) {
       date: dateLabel(today),
       started: today >= start,
       total: Object.fromEntries(slots.map(slot => [slot, pools[slot].length])),
-      today: slots.map(slot => {
+      today: slotsOn(today).map(slot => {
         const state = stateOf(today, slot);
         const slotState = slotStatus(state, today, today);
         return { ...questionView(questionFor(today, slot), today, slot, slotState !== 'open'), status: slotState, wrongs: state.wrongs };
@@ -141,6 +144,7 @@ export function createQuiz({ table, start, pools }) {
     const current = status(today, rows);
     if (!current.started) return Response.json({ error: '아직 시작 전이에요.' }, { status: 409, headers: HEADERS });
     const question = current.today.find(item => item.slot === slot);
+    if (!question) return Response.json({ error: '이 문제는 아직 시작 전이에요.' }, { status: 409, headers: HEADERS });
     if (question.status !== 'open') return Response.json({ result: 'done', slot, ...current }, { headers: HEADERS });
 
     let result;

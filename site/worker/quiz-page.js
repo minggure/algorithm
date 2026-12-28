@@ -22,7 +22,8 @@ ${SITE_STYLES}
 .questions .panel{margin-top:0}
 .questions{margin-bottom:20px}
 .day-done{margin-bottom:20px}
-.questions{display:grid;grid-template-columns:repeat(${slots.length},minmax(0,1fr));gap:20px;align-items:start}
+.questions{display:grid;grid-template-columns:repeat(${Math.min(slots.length, 2)},minmax(0,1fr));gap:20px;align-items:start}
+.questions>.question:last-of-type:nth-of-type(odd){grid-column:1/-1}
 @media (max-width:900px){.questions{grid-template-columns:minmax(0,1fr)}}
 .day-done{padding:12px 16px;border-radius:8px;background:var(--done-bg);color:var(--done);font-weight:700;text-align:center}
 .panel-title{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 10px;margin-bottom:14px}
@@ -185,6 +186,7 @@ ${SITE_FOOTER}
       byId('cert').hidden=true;
       return;
     }
+    for(const {slot} of CONFIG.slots) byId(slot).hidden=!data.today.some(q=>q.slot===slot);
     data.today.forEach(renderQuestion);
     byId('day-done').hidden=data.status!=='solved'&&data.status!=='revealed';
     const grass=byId('grass');

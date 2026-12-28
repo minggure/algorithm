@@ -3,6 +3,15 @@ import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
 // Add new releases at the top with a unique ID, even for multiple patches on the same date.
 const releases = [
   {
+    id: '2026-12-28.2',
+    date: '2026-12-28',
+    title: '정처기 탭에 SQLD 문제 추가',
+    changes: [
+      '정처기 탭에 하루 한 문제씩 SQLD 문제가 같이 나와요. 데이터 모델링 개념 157개, SQL 결과·빈칸 123개, 총 280개예요.',
+      '오늘(12/28)부터 코드·이론·SQLD 세 문제를 다 풀거나 정답을 확인해야 출석이에요. 어제까지 기록은 두 문제 기준 그대로예요.',
+    ],
+  },
+  {
     id: '2026-12-28.1',
     date: '2026-12-28',
     title: '지난 문제 페이지 나누기',

@@ -10,7 +10,7 @@ const typeOf = question => (/코드|출력|실행|SQL/.test(question.prompt) ? '
 const isOutput = question => /출력|실행 결과/.test(question.prompt);
 
 // 같은 분야가 몰리지 않게, 분야(Java, Spring, Network …)마다 문제를 전체 주기에 고르게 퍼뜨려요.
-function spreadByArea(questions) {
+export function spreadByArea(questions) {
   const groups = new Map();
   for (const question of questions) {
     const area = question.topic.split(' · ')[0];

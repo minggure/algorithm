@@ -3,10 +3,11 @@ import test from 'node:test';
 import { CERT_CODE, CERT_THEORY } from '../worker/cert-bank.js';
 import { CS_QUESTIONS } from '../worker/cs-bank.js';
 import { CS_START, csQuestionFor, csStatus } from '../worker/cs.js';
+import { SQLD_QUESTIONS } from '../worker/sqld-bank.js';
 import { answerIndex, isCorrect } from '../worker/grading.js';
 
 // 실제 사이트처럼 탭마다 따로 채점해요.
-const BANKS = [[...CERT_CODE, ...CERT_THEORY], CS_QUESTIONS].map(questions => ({ questions, known: answerIndex(questions) }));
+const BANKS = [[...CERT_CODE, ...CERT_THEORY, ...SQLD_QUESTIONS], CS_QUESTIONS].map(questions => ({ questions, known: answerIndex(questions) }));
 const check = (first, answer) => {
   const results = BANKS.flatMap(({ questions, known }) => questions
     .filter(q => q.type === 'theory' && q.answers[0] === first).map(q => isCorrect(q, answer, known)));

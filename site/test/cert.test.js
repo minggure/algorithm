@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import worker from '../worker/index.js';
 import { CERT_CODE, CERT_THEORY } from '../worker/cert-bank.js';
-import { CERT_START, certStatus, isCorrect, questionFor } from '../worker/cert.js';
+import { CERT_START, SQLD_START, certStatus, isCorrect, questionFor } from '../worker/cert.js';
+import { SQLD_QUESTIONS } from '../worker/sqld-bank.js';
 import { DAY_MS } from '../worker/records.js';
 
 function memoryDb() {
@@ -106,6 +107,41 @@ test('a day counts only when both questions are solved, answers stay hidden unti
   assert.equal(halfRevealed.streak, 0);
 });
 
+test('SQLD joins as a third question from its start day without touching earlier days', async t => {
+  assert.ok(SQLD_QUESTIONS.length >= 150);
+  assert.equal(new Set([...ALL, ...SQLD_QUESTIONS].map(q => q.id)).size, ALL.length + SQLD_QUESTIONS.length);
+  for (const q of SQLD_QUESTIONS) assert.ok(q.answers.length && q.explain && q.code && q.prompt && q.topic, q.id);
+  assert.equal(questionFor(SQLD_START, 'sqld'), SQLD_QUESTIONS[0]);
+  const areas = SQLD_QUESTIONS.map(q => q.topic.split(' · ')[0]);
+  assert.ok(areas.every((area, index) => index === 0 || area !== areas[index - 1]), 'the same area never comes twice in a row');
+
+  const db = memoryDb();
+  const env = { STUDY_DB: db };
+  const call = (day, body) => {
+    t.mock.method(Date, 'now', () => atDay(day));
+    const init = body ? { method: 'POST', body: JSON.stringify(body) } : {};
+    return worker.fetch(new Request('http://study.test/api/cert', init), env);
+  };
+  const solve = (day, slot) => call(day, { slot, answer: questionFor(day, slot).answers[0] });
+  const day = SQLD_START - 1;
+  await solve(day, 'code');
+  await solve(day, 'theory');
+  assert.equal((await call(day, { slot: 'sqld', answer: 'x' })).status, 409, 'no SQLD question before its start day');
+
+  const opening = await (await call(SQLD_START)).json();
+  assert.deepEqual(opening.today.map(q => q.slot), ['code', 'theory', 'sqld']);
+  assert.equal(opening.total.sqld, SQLD_QUESTIONS.length);
+  assert.equal(opening.days.at(-2).status, 'solved', 'the day before stays a two-question day');
+  assert.equal(opening.streak, 1);
+
+  await solve(SQLD_START, 'code');
+  const two = await (await solve(SQLD_START, 'theory')).json();
+  assert.equal(two.status, 'open', 'the SQLD question is needed too');
+  const three = await (await solve(SQLD_START, 'sqld')).json();
+  assert.equal(three.status, 'solved');
+  assert.equal(three.streak, 2);
+});
+
 test('the cert page is served with a nonce and linked from the header', async () => {
   const response = await worker.fetch(new Request('http://study.test/cert'));
   assert.equal(response.status, 200);
@@ -113,6 +149,7 @@ test('the cert page is served with a nonce and linked from the header', async ()
   assert.match(html, /정처기 실기/);
   assert.match(html, /id="code"/);
   assert.match(html, /id="theory"/);
+  assert.match(html, /id="sqld"/);
   assert.doesNotMatch(html, /\{\{nonce\}\}/);
   assert.match(html, /<a href="\/cert" aria-current="page">정처기<\/a>/);
 });

@@ -24,7 +24,7 @@ function shapeOf(answer, output) {
   const letters = [...answer.replace(/\s+/g, '')].length;
   if (output) return words.length > 1 ? `값 ${words.length}개를 공백으로 구분해서 써요` : `${letters}글자예요`;
   if (/^\d+$/.test(answer)) return `숫자 ${letters}자리예요`;
-  const kinds = [HANGUL.test(answer) && '한글', LETTER.test(answer) && '영문', DIGIT.test(answer) && '숫자'].filter(Boolean).join('·');
+  const kinds = [HANGUL.test(answer) && '한글', LETTER.test(answer) && '영문', DIGIT.test(answer) && '숫자'].filter(Boolean).join('·') || '기호';
   return `${kinds} ${words.length > 1 ? `${words.length}단어 · ` : ''}${letters}글자예요`;
 }
 
@@ -32,6 +32,10 @@ export function hintFor(question) {
   const answer = question.answers[0].trim();
   const output = question.strict ?? question.type !== 'theory';
   const numeric = /^\d+$/.test(answer);
+  // 기호만으로 된 답(오라클 외부 조인 (+) 등)은 괄호만 남기고 나머지 기호를 가려요.
+  if (!/[a-z0-9가-힣]/i.test(answer)) {
+    return { shape: shapeOf(answer, output), initials: answer.replace(/[^()[\]{}\s]/g, HIDDEN) };
+  }
   return {
     shape: shapeOf(answer, output),
     initials: answer.split(/\s+/).map(word => maskWord(word, !output && !numeric && HANGUL.test(word))).join(' '),
