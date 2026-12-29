@@ -3,7 +3,7 @@ import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import worker from '../worker/index.js';
 import { DAY_MS, FIRST_DAY } from '../worker/records.js';
-import { DAILY_LIMIT, REVIEW_VERSION, parseReview, performanceOf, reviewTargets, runReviews } from '../worker/review.js';
+import { BACKLOG_LIMIT, DAILY_LIMIT, REVIEW_VERSION, parseReview, performanceOf, reviewTargets, runReviews } from '../worker/review.js';
 
 // D1과 같은 모양(prepare → bind → run/all/first)으로 SQLite를 감싸요.
 function sqliteD1() {
@@ -141,6 +141,18 @@ test('a failed review falls back to the second model, then retries later, and th
   db.raw.prepare('UPDATE review_usage SET calls = ?').run(DAILY_LIMIT);
   db.raw.prepare("DELETE FROM code_review WHERE key = 'ehdduddl/BAEKJOON/1000'").run();
   assert.equal(await runReviews({ STUDY_DB: db, AI: fixed }, snapshot, readFile, Date.now() + 3 * 3600_000), null, 'daily limit reached');
+});
+
+test('old solutions stop at the backlog limit so new solutions always get reviewed the same day', async () => {
+  const db = sqliteD1();
+  const env = { STUDY_DB: db, AI: fakeAi(GOOD) };
+  const today = FIRST_DAY + 10;
+  db.raw.exec('CREATE TABLE review_usage (day INTEGER PRIMARY KEY, calls INTEGER NOT NULL)');
+  db.raw.prepare('INSERT INTO review_usage VALUES (?, ?)').run(today, BACKLOG_LIMIT);
+  const late = { ...snapshot, catalog: [...catalog, ...Array.from({ length: 8 }, (_, index) => ({ site: 'BAEKJOON', id: String(2000 + index), title: `문제 ${index}`, level: 'Bronze I', hint: '-' }))] };
+  assert.equal(await runReviews(env, late, async () => 'x', noon(today)), null, 'old problems wait for tomorrow');
+  late.solutions = { ...late.solutions, 'ehdduddl/BAEKJOON/2007': 'ehdduddl/백준/Bronze/2007. 문제 7/문제 7.py' };
+  assert.equal((await runReviews(env, late, async () => 'x', noon(today) + 1000)).key, 'ehdduddl/BAEKJOON/2007', "today's solution still goes through");
 });
 
 test('without the AI binding nothing happens', async () => {

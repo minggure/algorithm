@@ -11,6 +11,9 @@ export const REVIEW_MODELS = [
 // 채점 기준이 바뀌면 숫자를 올려요. 예전 기준의 리뷰는 새 풀이를 다 리뷰한 뒤에 차례로 다시 채점돼요.
 export const REVIEW_VERSION = 2;
 export const DAILY_LIMIT = 15;
+// 예전 풀이·재채점은 하루 10건까지만 해서, 오늘·어제 올라온 새 풀이용으로 5건을 항상 남겨 둬요.
+export const BACKLOG_LIMIT = 10;
+const FRESH_DAYS = 2;
 const MAX_CODE = 6000;
 const MAX_PAST_CODE = 1500;
 const PAST_SAMPLES = 3;
@@ -190,12 +193,15 @@ export async function runReviews(env, snapshot, readFile, now = Date.now()) {
   await ensureSchema(db);
   const today = studyDay(now);
   const usage = await db.prepare('SELECT calls FROM review_usage WHERE day = ?').bind(today).first();
-  if ((usage?.calls ?? 0) >= DAILY_LIMIT) return null;
+  const calls = usage?.calls ?? 0;
+  if (calls >= DAILY_LIMIT) return null;
 
   const { results } = await db.prepare('SELECT key, path, status, attempts, version, claimed_at, updated_at FROM code_review').all();
   const rows = new Map((results ?? []).map(row => [row.key, row]));
   const targets = reviewTargets(snapshot, today);
-  const ranked = targets.map(item => ({ item, rank: priority(rows.get(item.key), item, now) })).filter(entry => entry.rank !== null);
+  const isFresh = (item, rank) => rank === 0 && item.day > today - FRESH_DAYS;
+  const ranked = targets.map(item => ({ item, rank: priority(rows.get(item.key), item, now) }))
+    .filter(entry => entry.rank !== null && (calls < BACKLOG_LIMIT || isFresh(entry.item, entry.rank)));
   const target = (ranked.find(entry => entry.rank === 0) ?? ranked[0])?.item;
   if (!target) return null;
 
