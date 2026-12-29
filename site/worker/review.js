@@ -237,7 +237,7 @@ export async function reviews(env) {
   const db = env.STUDY_DB;
   if (!db) return Response.json({ reviews: {} }, { headers: HEADERS });
   await ensureSchema(db);
-  const { results } = await db.prepare(`SELECT key, status, score, breakdown, complexity, summary, good, improve, style, updated_at FROM code_review
+  const { results } = await db.prepare(`SELECT key, status, score, breakdown, complexity, summary, good, improve, style, model, updated_at FROM code_review
     WHERE status IN ('done', 'pending')`).all();
   const items = {};
   for (const row of results ?? []) {
@@ -247,7 +247,7 @@ export async function reviews(env) {
       status: 'done', score: row.score, complexity: row.complexity, summary: row.summary,
       good: parseList(row.good), improve: parseList(row.improve), style: row.style || null,
       breakdown: breakdown ? CRITERIA.map(({ key, label, max }) => ({ label, points: breakdown[key], max })) : null,
-      reviewedAt: new Date(row.updated_at).toISOString(),
+      model: row.model, reviewedAt: new Date(row.updated_at).toISOString(),
     };
   }
   return Response.json({ reviews: items }, { headers: HEADERS });
