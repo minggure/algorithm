@@ -58,12 +58,28 @@ function isTypo(given, accepted) {
 
 const isStrict = question => question.strict ?? question.type !== 'theory';
 
+// 출력 문제는 값 사이 구분과 소수점을 살려서 비교해요: "1 0" ≠ "10", "0.6" ≠ "6"
+// 쉼표·세미콜론은 공백처럼, 괄호 옆 공백과 끝 문장부호는 무시해요: "[20,40]" = "[20, 40]"
+export function strictAnswer(text) {
+  return String(text).normalize('NFKC').toLowerCase()
+    .replace(/['"`]/g, '')
+    .replace(/[,;|]/g, ' ')
+    .replace(/\s*([()[\]{}<>])\s*/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/[.!?]+$/, '')
+    .trim();
+}
+
 // isOtherAnswer: 오타처럼 보여도 다른 문제의 정답이면(스니핑/스누핑) 오답으로 봐요.
 export function isCorrect(question, answer, isOtherAnswer = () => false) {
   const exact = normalizeAnswer(answer);
   if (!exact) return false;
+  if (isStrict(question)) {
+    const given = strictAnswer(answer);
+    return question.answers.some(candidate => strictAnswer(candidate) === given);
+  }
   if (question.answers.some(candidate => normalizeAnswer(candidate) === exact)) return true;
-  if (isStrict(question)) return false;
   // 숫자 답은 숫자가 같아야 해요. 뒤에 붙인 단위나 설명은 괜찮아요: "301 Moved Permanently"
   if (/^\d+$/.test(question.answers[0])) return String(answer).trim().match(/^(\d+)(?![.,]\d)\D*$/)?.[1] === question.answers[0];
   if (/^[\d\s.]+$/.test(question.answers[0])) return false;

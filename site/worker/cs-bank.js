@@ -24,5 +24,7 @@ export function spreadByArea(questions) {
   return slots.sort((a, b) => a.at - b.at || a.order - b.order).map(slot => slot.question);
 }
 
+// 날짜별 문제는 이 순서로 정해져요. 기존 파일에 문제를 넣으면 spreadByArea 결과 전체가 바뀌니까,
+// 새 문제는 따로 모아서 [...spreadByArea(기존), ...spreadByArea(새 문제)]처럼 맨 뒤에 붙여 주세요.
 export const CS_QUESTIONS = spreadByArea([...CS_JAVA, ...CS_WEB, ...CS_SYSTEM])
   .map(question => ({ ...question, type: typeOf(question), strict: isOutput(question) }));

@@ -40,6 +40,24 @@ test('output questions stay exact and numbers must match', () => {
   assert.ok(!isCorrect(status, '3012'));
 });
 
+test('output answers keep value separators and decimal points', () => {
+  const sql = id => SQLD_QUESTIONS.find(q => q.id === id);
+  assert.ok(isCorrect(sql('qs-percent-rank'), '0.6'));
+  assert.ok(isCorrect(sql('qs-percent-rank'), '.6'));
+  assert.ok(!isCorrect(sql('qs-percent-rank'), '6'));
+  assert.ok(isCorrect(sql('qs-in-null-list'), '1  0'));
+  assert.ok(!isCorrect(sql('qs-in-null-list'), '10'));
+  assert.ok(isCorrect(sql('qs-avg-nvl'), '300, 262.5'));
+  assert.ok(!isCorrect(sql('qs-avg-nvl'), '300 2625'));
+  const lists = { type: 'code', answers: ['[20, 40] [50, 60] 60'] };
+  assert.ok(isCorrect(lists, '[20,40] [50,60] 60'));
+  assert.ok(isCorrect(lists, '[ 20, 40 ][ 50, 60 ] 60.'));
+  assert.ok(!isCorrect(lists, '[2040] [5060] 60'));
+  for (const { questions, known } of BANKS) {
+    for (const q of questions) for (const answer of q.answers) assert.ok(isCorrect(q, answer, known), `${q.id} rejects ${answer}`);
+  }
+});
+
 test('an answer that was unfairly marked wrong is regraded, even if the answer was revealed later', () => {
   const day = CS_START + 2;
   assert.equal(csQuestionFor(day).id, 'net-osi-transport');
