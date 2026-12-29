@@ -199,6 +199,11 @@ button.month-day[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
 .review-score strong{font-size:2rem;font-variant-numeric:tabular-nums}
 .review-score span{color:var(--muted);font-size:.875rem}
 .review-summary{margin:6px 0 4px;color:var(--ink)}
+.review-breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin:12px 0 4px!important;padding:0!important;list-style:none}
+.review-breakdown li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;margin:0!important;font-size:.8125rem;color:var(--muted)}
+.review-breakdown progress{width:100%;height:6px;accent-color:var(--accent)}
+.review-breakdown b{color:var(--ink);font-variant-numeric:tabular-nums}
+#review-style{margin-top:6px}
 .review-dialog h3{margin-top:14px;font-size:.9375rem}
 .review-dialog ul{margin:6px 0 0}
 .archive-platform{padding:0 5px;border:1px solid var(--line-strong);border-radius:4px;color:var(--muted);font-size:.8125rem;white-space:nowrap}
@@ -288,8 +293,10 @@ ${PATCH_DIALOG}
   <h2 id="review-title"></h2>
   <div class="review-score"><strong id="review-score"></strong><span id="review-complexity"></span></div>
   <p id="review-summary" class="review-summary"></p>
+  <ul id="review-breakdown" class="review-breakdown"></ul>
   <div id="review-good-box"><h3>👍 잘한 점</h3><ul id="review-good"></ul></div>
   <div id="review-improve-box"><h3>🔧 개선하면 좋은 점</h3><ul id="review-improve"></ul></div>
+  <div id="review-style-box"><h3>🪞 평소 스타일과 비교</h3><p id="review-style"></p></div>
   <div class="patch-actions"><form method="dialog"><button type="submit" class="action" autofocus>닫기</button></form></div>
 </dialog>
 <dialog id="settle-dialog" class="patch-dialog settle-dialog" aria-labelledby="settle-title">
@@ -438,6 +445,19 @@ function openReview(key){
   set('review-summary',review.summary);
   byId('review-good').replaceChildren(...review.good.map(item=>node('li','',item)));
   byId('review-improve').replaceChildren(...review.improve.map(item=>node('li','',item)));
+  const breakdown=review.breakdown||[];
+  byId('review-breakdown').replaceChildren(...breakdown.map(part=>{
+    const item=node('li');
+    const bar=node('progress');
+    bar.max=part.max;
+    bar.value=part.points;
+    bar.setAttribute('aria-label',part.label+' '+part.points+' / '+part.max+'점');
+    item.append(node('span','',part.label),bar,node('b','',part.points+'/'+part.max));
+    return item;
+  }));
+  byId('review-breakdown').hidden=!breakdown.length;
+  set('review-style',review.style||'');
+  byId('review-style-box').hidden=!review.style;
   byId('review-good-box').hidden=!review.good.length;
   byId('review-improve-box').hidden=!review.improve.length;
   byId('review-dialog').showModal();

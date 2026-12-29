@@ -3,7 +3,7 @@ import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import worker from '../worker/index.js';
 import { DAY_MS, FIRST_DAY } from '../worker/records.js';
-import { DAILY_LIMIT, parseReview, reviewTargets, runReviews } from '../worker/review.js';
+import { DAILY_LIMIT, REVIEW_VERSION, parseReview, performanceOf, reviewTargets, runReviews } from '../worker/review.js';
 
 // D1과 같은 모양(prepare → bind → run/all/first)으로 SQLite를 감싸요.
 function sqliteD1() {
@@ -43,16 +43,21 @@ function fakeAi(reply) {
     },
   };
 }
-const GOOD = '리뷰예요:\n```json\n{"score": 88, "complexity": "O(1)", "summary": "깔끔해요", "good": ["입출력이 간단해요"], "improve": ["BufferedReader를 써 보세요", "", "변수 이름", "넷째"]}\n```';
+const GOOD = '리뷰예요:\n```json\n{"approach": 38, "efficiency": 27, "readability": 15, "language": 8, "complexity": "O(1)", "summary": "깔끔해요", "good": ["입출력이 간단해요"], "improve": ["BufferedReader를 써 보세요", "", "변수 이름", "넷째"], "style": "평소처럼 짧은 변수 이름을 써요"}\n```';
 
 test('parseReview pulls the JSON out of chatty output and checks the score', () => {
   assert.deepEqual(parseReview(GOOD), {
-    score: 88, complexity: 'O(1)', summary: '깔끔해요', good: ['입출력이 간단해요'], improve: ['BufferedReader를 써 보세요', '변수 이름', '넷째'],
+    score: 88, breakdown: { approach: 38, efficiency: 27, readability: 15, language: 8 },
+    complexity: 'O(1)', summary: '깔끔해요', good: ['입출력이 간단해요'], improve: ['BufferedReader를 써 보세요', '변수 이름', '넷째'],
+    style: '평소처럼 짧은 변수 이름을 써요',
   });
-  assert.equal(parseReview({ score: 70.4, summary: 'ok', good: 'x' }).score, 70);
-  assert.throws(() => parseReview('{"score": 140, "summary": "x"}'));
+  assert.equal(parseReview({ approach: 40, efficiency: 29.6, readability: 20, language: 10, summary: 'ok' }).score, 100, 'the total is the sum of the parts');
+  assert.throws(() => parseReview('{"approach": 45, "efficiency": 30, "readability": 20, "language": 10, "summary": "x"}'), 'a part over its maximum');
+  assert.throws(() => parseReview('{"score": 80, "summary": "x"}'), 'parts are required');
   assert.throws(() => parseReview('점수는 80점이에요'));
-  assert.throws(() => parseReview('{"score": 80, "summary": ""}'));
+  assert.throws(() => parseReview('{"approach": 30, "efficiency": 20, "readability": 10, "language": 5, "summary": ""}'));
+  assert.equal(performanceOf('### 성능 요약\n\n메모리: 14216 KB, 시간: 128 ms\n'), '메모리 14216 KB, 시간 128 ms');
+  assert.equal(performanceOf(null), null);
 });
 
 test('only released problems with a solution are reviewed, newest first', () => {
@@ -65,7 +70,11 @@ test('reviews run one at a time, are stored once, and show up in /api/reviews', 
   const ai = fakeAi(GOOD);
   const env = { STUDY_DB: db, AI: ai };
   const read = [];
-  const readFile = async path => { read.push(path); return 'class Main {}'; };
+  const readFile = async path => {
+    read.push(path);
+    if (path.endsWith('README.md')) return '메모리: 14216 KB, 시간: 128 ms';
+    return `// ${path}`;
+  };
   const now = noon(FIRST_DAY + 1);
 
   const first = await runReviews(env, snapshot, readFile, now);
@@ -74,18 +83,42 @@ test('reviews run one at a time, are stored once, and show up in /api/reviews', 
   assert.equal(ai.calls.length, 1);
   assert.match(ai.calls[0].input.messages[1].content, /백준 1001번 「A-B」/);
   assert.match(ai.calls[0].input.messages[1].content, /언어: Java/);
+  assert.match(ai.calls[0].input.messages[1].content, /실행 결과: 메모리 14216 KB, 시간 128 ms/);
+  assert.match(ai.calls[0].input.messages[1].content, /예전에 푼 다른 문제 코드 1개[\s\S]*「A\+B」[\s\S]*A\+B\.java/, 'the older Java solution is shown for the style comment');
+  assert.doesNotMatch(ai.calls[0].input.messages[1].content, /A\+B\.py/, 'other people and languages are not mixed in');
 
   assert.equal((await runReviews(env, snapshot, readFile, now + 1000)).key, 'minggure/BAEKJOON/1000');
   assert.equal((await runReviews(env, snapshot, readFile, now + 2000)).key, 'ehdduddl/BAEKJOON/1000');
   assert.equal(await runReviews(env, snapshot, readFile, now + 3000), null, 'everything released is reviewed');
   assert.equal(ai.calls.length, 3);
-  assert.deepEqual(read, ['minggure/백준/Bronze/1001. A-B/A-B.java', 'minggure/백준/Bronze/1000. A+B/A+B.java', 'ehdduddl/백준/Bronze/1000. A+B/A+B.py']);
+  assert.equal(ai.calls[2].input.messages[1].content.includes('예전에 푼'), false, 'no past code, no style comparison');
 
   const response = await worker.fetch(new Request('http://study.test/api/reviews'), env);
   const { reviews } = await response.json();
   assert.deepEqual(Object.keys(reviews).sort(), ['ehdduddl/BAEKJOON/1000', 'minggure/BAEKJOON/1000', 'minggure/BAEKJOON/1001']);
   assert.equal(reviews['minggure/BAEKJOON/1001'].score, 88);
   assert.deepEqual(reviews['minggure/BAEKJOON/1001'].improve, ['BufferedReader를 써 보세요', '변수 이름', '넷째']);
+  assert.equal(reviews['minggure/BAEKJOON/1001'].style, '평소처럼 짧은 변수 이름을 써요');
+  assert.deepEqual(reviews['minggure/BAEKJOON/1001'].breakdown.map(part => part.points + '/' + part.max), ['38/40', '27/30', '15/20', '8/10']);
+});
+
+test('reviews from an older rubric are redone later, and stay visible meanwhile', async () => {
+  const db = sqliteD1();
+  const env = { STUDY_DB: db, AI: fakeAi(GOOD) };
+  const readFile = async () => 'x';
+  const now = noon(FIRST_DAY + 1);
+  for (let index = 0; index < 3; index++) await runReviews(env, snapshot, readFile, now + index);
+  db.raw.prepare('UPDATE code_review SET version = 1, score = 50, updated_at = ?, claimed_at = ?').run(now, now);
+  assert.equal(await runReviews(env, snapshot, readFile, now + 1000), null, 'just reviewed, so it waits an hour');
+
+  const slow = { STUDY_DB: db, AI: { async run() {
+    const { reviews } = await (await worker.fetch(new Request('http://study.test/api/reviews'), { STUDY_DB: db })).json();
+    assert.equal(reviews['minggure/BAEKJOON/1001'].score, 50, 'the old review is still shown while it is redone');
+    return { response: GOOD };
+  } } };
+  const redone = await runReviews(slow, snapshot, readFile, now + 2 * 3600_000);
+  assert.equal(redone.key, 'minggure/BAEKJOON/1001');
+  assert.equal(db.raw.prepare("SELECT version FROM code_review WHERE key = 'minggure/BAEKJOON/1001'").get().version, REVIEW_VERSION);
 });
 
 test('a failed review falls back to the second model, then retries later, and the daily limit holds', async () => {
@@ -98,12 +131,12 @@ test('a failed review falls back to the second model, then retries later, and th
   assert.equal(broken.calls.length, 2, 'both models were tried');
   assert.equal(db.raw.prepare("SELECT status FROM code_review WHERE key = 'minggure/BAEKJOON/1002'").get().status, 'failed');
 
-  const fixed = fakeAi((count, model) => (model.includes('gemma') ? GOOD : 'oops'));
+  const fixed = fakeAi((count, model) => (model.includes('qwen') ? GOOD : 'oops'));
   const soon = await runReviews({ STUDY_DB: db, AI: fixed }, snapshot, readFile, Date.now() + 1000);
   assert.equal(soon.key, 'minggure/BAEKJOON/1001', 'the failed one waits an hour; the next solution goes first');
   const later = await runReviews({ STUDY_DB: db, AI: fixed }, snapshot, readFile, Date.now() + 2 * 3600_000);
   assert.equal(later.key, 'minggure/BAEKJOON/1002');
-  assert.equal(db.raw.prepare("SELECT attempts FROM code_review WHERE key = 'minggure/BAEKJOON/1002'").get().attempts, 2);
+  assert.deepEqual({ ...db.raw.prepare("SELECT status, attempts FROM code_review WHERE key = 'minggure/BAEKJOON/1002'").get() }, { status: 'done', attempts: 0 });
 
   db.raw.prepare('UPDATE review_usage SET calls = ?').run(DAILY_LIMIT);
   db.raw.prepare("DELETE FROM code_review WHERE key = 'ehdduddl/BAEKJOON/1000'").run();

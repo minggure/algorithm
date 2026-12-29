@@ -3,6 +3,16 @@ import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
 // Add new releases at the top with a unique ID, even for multiple patches on the same date.
 const releases = [
   {
+    id: '2026-12-29.2',
+    date: '2026-12-29',
+    title: 'AI 리뷰 채점 기준 강화 · 스타일 비교',
+    changes: [
+      '점수를 풀이 방식 40 · 효율 30 · 가독성 20 · 언어 활용 10점으로 나눠 기준표대로 매기고, 리뷰 창에서 항목별 점수를 볼 수 있어요.',
+      '더 똑똑한 추론 모델로 바꾸고, 백준 실행 시간·메모리도 같이 보고 채점해요. 예전 리뷰는 차례로 새 기준으로 다시 채점돼요.',
+      '같은 사람이 예전에 푼 코드와 비교해서 "평소 스타일과 비교" 코멘트를 한 줄 남겨요.',
+    ],
+  },
+  {
     id: '2026-12-29.1',
     date: '2026-12-29',
     title: '풀이 코드 AI 리뷰',
