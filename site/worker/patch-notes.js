@@ -3,6 +3,16 @@ import { SITE_FOOTER, SITE_STYLES, siteHeader } from './layout.js';
 // Add new releases at the top with a unique ID, even for multiple patches on the same date.
 const releases = [
   {
+    id: '2026-12-29.1',
+    date: '2026-12-29',
+    title: '풀이 코드 AI 리뷰',
+    changes: [
+      '풀이를 커밋하면 AI가 코드를 읽고 100점 만점 점수와 피드백(잘한 점, 개선점, 시간복잡도)을 남겨요.',
+      '오늘 풀이 현황과 지난 문제 표의 🤖 점수를 누르면 자세한 리뷰를 볼 수 있어요. 리뷰는 보통 몇 분 안에 붙어요.',
+      'Cloudflare 무료 AI라 하루 리뷰 수에 제한이 있어요. 예전 풀이는 며칠에 걸쳐 차례로 리뷰돼요.',
+    ],
+  },
+  {
     id: '2026-12-28.2',
     date: '2026-12-28',
     title: '정처기 탭에 SQLD 문제 추가',

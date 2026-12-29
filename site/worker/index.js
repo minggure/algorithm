@@ -1,5 +1,6 @@
 import { contributions } from './contributions.js';
 import { quit } from './quit.js';
+import { reviews, runReviews } from './review.js';
 import { cert } from './cert.js';
 import { CERT_PAGE } from './cert-page.js';
 import { cs, CS_PAGE } from './cs.js';
@@ -17,6 +18,24 @@ const FILE_CHANGE_TYPES = ['added', 'modified', 'removed'];
 const REFRESH_MS = 60_000;
 
 let cachedSnapshot;
+let lastReviewRun = 0;
+const REVIEW_INTERVAL_MS = 60_000;
+
+// 풀이 파일은 공개 저장소의 raw 주소로 읽어요. GitHub API 호출 한도를 쓰지 않아요.
+async function readSolution(revision, path) {
+  const url = `https://raw.githubusercontent.com/${REPO}/${revision}/${path.split('/').map(encodeURIComponent).join('/')}`;
+  const response = await fetch(url, { headers: { 'User-Agent': 'algorithm-study-live' }, signal: AbortSignal.timeout(7000) });
+  if (!response.ok) throw new Error(`풀이 파일을 읽지 못했어요 (${response.status})`);
+  return response.text();
+}
+
+// 리뷰는 응답을 보낸 뒤 백그라운드에서 돌아요. 한 인스턴스에서 1분에 한 번만 시도해요.
+function scheduleReview(env, snapshot, ctx, force = false) {
+  if (!ctx || !env.AI || !snapshot) return;
+  if (!force && Date.now() - lastReviewRun < REVIEW_INTERVAL_MS) return;
+  lastReviewRun = Date.now();
+  ctx.waitUntil(runReviews(env, snapshot, path => readSolution(snapshot.revision, path)).catch(() => {}));
+}
 
 export function parseCatalog(source) {
   const records = [];
@@ -153,7 +172,7 @@ function affectsStudyData(payload) {
   ))));
 }
 
-async function webhook(request, env) {
+async function webhook(request, env, ctx) {
   if (!env.GITHUB_WEBHOOK_SECRET || !env.STUDY_DB) return new Response('웹훅 설정이 필요합니다.', { status: 503 });
   const event = request.headers.get('X-GitHub-Event');
   if (event !== 'push' && event !== 'ping') return new Response(null, { status: 204 });
@@ -169,7 +188,8 @@ async function webhook(request, env) {
   }
   if (!affectsStudyData(payload)) return new Response(null, { status: 204 });
   const previous = await readSnapshot(env);
-  if (previous?.revision !== payload.after) await refreshSnapshot(env, previous);
+  const snapshot = previous?.revision !== payload.after ? await refreshSnapshot(env, previous) : previous;
+  scheduleReview(env, snapshot, ctx, true);
   return new Response(null, { status: 204 });
 }
 
@@ -177,16 +197,21 @@ export default {
   async fetch(request, env = {}, ctx) {
     const { pathname } = new URL(request.url);
     if (pathname === '/webhooks/github' && request.method === 'POST') {
-      try { return await webhook(request, env); } catch { return new Response('동기화 실패', { status: 502 }); }
+      try { return await webhook(request, env, ctx); } catch { return new Response('동기화 실패', { status: 502 }); }
     }
     if (pathname === '/api/status' && request.method === 'GET') {
       const headers = { 'Cache-Control': 'no-store' };
       const cacheKey = new URL('/.well-known/algorithm-study-snapshot', request.url).href;
       try {
-        return Response.json(studyStatus(await snapshotForStatus(env, cacheKey, ctx)), { headers });
+        const snapshot = await snapshotForStatus(env, cacheKey, ctx);
+        scheduleReview(env, snapshot, ctx);
+        return Response.json(studyStatus(snapshot), { headers });
       } catch {
         return Response.json({ error: 'GitHub의 풀이 기록을 가져오지 못했어요. 잠시 후 다시 확인해 주세요.' }, { status: 502, headers });
       }
+    }
+    if (pathname === '/api/reviews' && request.method === 'GET') {
+      try { return await reviews(env); } catch { return Response.json({ error: '리뷰를 불러오지 못했어요.' }, { status: 502 }); }
     }
     if (pathname === '/api/contributions' && request.method === 'GET') return contributions(request, ctx);
     if (pathname === '/api/quit' && (request.method === 'GET' || request.method === 'POST')) {

@@ -191,6 +191,17 @@ button.month-day[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
 .archive-pager button[aria-current=page]{background:var(--ink);border-color:var(--ink);color:var(--bg);opacity:1}
 .archive-pager button:disabled:not([aria-current]){opacity:.35;cursor:default}
 .archive-count{margin-left:auto;color:var(--muted);font-size:.8125rem}
+.review-chip{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 8px;border:1px solid var(--line-strong);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:.75rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer}
+.review-chip[data-band=high]{border-color:var(--done,#2f9e5b);color:var(--done,#2f9e5b)}
+.review-chip[data-band=low]{border-color:var(--miss,#d9534f);color:var(--miss,#d9534f)}
+.review-chip.pending{cursor:default;color:var(--muted);font-weight:400}
+.review-score{display:flex;align-items:baseline;gap:10px;margin:10px 0 4px}
+.review-score strong{font-size:2rem;font-variant-numeric:tabular-nums}
+.review-score span{color:var(--muted);font-size:.875rem}
+.review-summary{margin:6px 0 4px;color:var(--ink)}
+.review-dialog h3{margin-top:14px;font-size:.9375rem}
+.review-dialog ul{margin:6px 0 0}
+.review-note{margin-top:16px;color:var(--muted);font-size:.8125rem}
 .archive-platform{padding:0 5px;border:1px solid var(--line-strong);border-radius:4px;color:var(--muted);font-size:.8125rem;white-space:nowrap}
 .levels{margin-bottom:28px}
 .levels-legend{display:flex;gap:12px;font-size:.8125rem;color:var(--muted)}
@@ -273,6 +284,16 @@ ${SITE_FOOTER}
 <noscript><p>풀이와 출석 현황을 보려면 자바스크립트를 켜주세요.</p></noscript>
 </main>
 ${PATCH_DIALOG}
+<dialog id="review-dialog" class="patch-dialog review-dialog" aria-labelledby="review-title">
+  <time id="review-date"></time>
+  <h2 id="review-title"></h2>
+  <div class="review-score"><strong id="review-score"></strong><span id="review-complexity"></span></div>
+  <p id="review-summary" class="review-summary"></p>
+  <div id="review-good-box"><h3>👍 잘한 점</h3><ul id="review-good"></ul></div>
+  <div id="review-improve-box"><h3>🔧 개선하면 좋은 점</h3><ul id="review-improve"></ul></div>
+  <p class="review-note">Cloudflare 무료 AI가 자동으로 남긴 리뷰예요. 가끔 틀릴 수 있으니 참고만 해 주세요.</p>
+  <div class="patch-actions"><form method="dialog"><button type="submit" class="action" autofocus>닫기</button></form></div>
+</dialog>
 <dialog id="settle-dialog" class="patch-dialog settle-dialog" aria-labelledby="settle-title">
   <time id="settle-week"></time>
   <h2 id="settle-title"></h2>
@@ -376,6 +397,57 @@ function changed(key,value){
 function shortDate(date){ return date.slice(5).replace('-','/'); }
 function dateObject(date){ return new Date(date+'T00:00:00+09:00'); }
 function utcDate(date){ return new Date(date+'T00:00:00Z'); }
+// 풀이 코드 AI 리뷰: 1분마다 새로 받아오고, 점수 칩을 누르면 자세한 리뷰를 보여줘요.
+let reviewData={};
+let reviewsFetchedAt=0;
+const reviewDetails=new Map();
+async function loadReviews(){
+  if(Date.now()-reviewsFetchedAt<60000) return false;
+  reviewsFetchedAt=Date.now();
+  try{
+    const response=await fetch('/api/reviews',{cache:'no-store'});
+    if(!response.ok) return false;
+    const data=await response.json();
+    if(JSON.stringify(data.reviews)===JSON.stringify(reviewData)) return false;
+    reviewData=data.reviews||{};
+    return true;
+  }catch{return false;}
+}
+function reviewChip(key,name,title){
+  const review=reviewData[key];
+  if(!review) return null;
+  if(review.status!=='done'){
+    const waiting=node('span','review-chip pending','🤖 리뷰 중');
+    waiting.title='AI가 코드를 읽고 있어요';
+    return waiting;
+  }
+  const chip=node('button','review-chip','🤖 '+review.score+'점');
+  chip.type='button';
+  chip.dataset.band=review.score>=85?'high':review.score<60?'low':'mid';
+  chip.dataset.review=key;
+  chip.setAttribute('aria-label',name+' '+title+' AI 리뷰 '+review.score+'점 보기');
+  reviewDetails.set(key,{name,title});
+  return chip;
+}
+function openReview(key){
+  const review=reviewData[key];
+  const info=reviewDetails.get(key);
+  if(!review||review.status!=='done'||!info) return;
+  set('review-date',shortDate(review.reviewedAt.slice(0,10))+' AI 리뷰');
+  set('review-title',info.name+' · '+info.title);
+  set('review-score',review.score+'점');
+  set('review-complexity',review.complexity?'시간복잡도 '+review.complexity:'');
+  set('review-summary',review.summary);
+  byId('review-good').replaceChildren(...review.good.map(item=>node('li','',item)));
+  byId('review-improve').replaceChildren(...review.improve.map(item=>node('li','',item)));
+  byId('review-good-box').hidden=!review.good.length;
+  byId('review-improve-box').hidden=!review.improve.length;
+  byId('review-dialog').showModal();
+}
+document.addEventListener('click',event=>{
+  const chip=event.target.closest('button[data-review]');
+  if(chip) openReview(chip.dataset.review);
+});
 function showProblem(status){
   const {date,day,total,problem,members,tier,attendance}=status;
   const dateElement=byId('date');
@@ -405,7 +477,7 @@ function showProblem(status){
   }
   const streaks=attendance?.passes.map(pass=>pass.run ?? pass.streak) ?? [];
   const solvedAt=attendance?.solvedAt ?? [];
-  if(changed('people',[members,Boolean(problem),streaks,solvedAt])){
+  if(changed('people',[members,Boolean(problem),streaks,solvedAt,reviewData])){
     set('count',problem ? members.filter(member=>member.url).length+' / '+members.length+'명 완료' : '');
     byId('people').replaceChildren(...(problem ? members.map((member,index)=>{
       const card=node('article','person');
@@ -420,8 +492,11 @@ function showProblem(status){
       }
       if(member.url){
         const solution=link('풀이 보기',member.url,member.name+' 풀이 보기');
-        solution.className='status-link';
-        detail.append(solution);
+        const line=node('span','status-link');
+        line.append(solution);
+        const chip=reviewChip(member.account+'/'+problem.site+'/'+problem.id,member.name,problem.title);
+        if(chip) line.append(chip);
+        detail.append(line);
       }
       const side=node('div','result-side');
       side.append(node('span',member.url?'result done':'result',member.url?'풀이 완료':'미풀이'));
@@ -585,7 +660,7 @@ function showLevels(levels,members){
 const ARCHIVE_PAGE_SIZE=10;
 let archiveState={archive:[],members:[],page:0};
 function showArchive(archive,members){
-  if(!changed('archive',archive)) return;
+  if(!changed('archive',[archive,reviewData])) return;
   archiveState={archive,members,page:archiveState.page};
   byId('archive-empty').hidden=archive.length>0;
   set('archive-empty','공개된 지난 문제가 아직 없어요.');
@@ -610,7 +685,11 @@ function showArchivePage(page){
     row.append(node('td','',shortDate(problem.date)),title);
     for(let index=0;index<problem.links.length;index++){
       const url=problem.links[index];const td=node('td');
-      if(url) td.append(link('보기',url,members[index].name+' '+problem.title+' 풀이'));
+      if(url){
+        td.append(link('보기',url,members[index].name+' '+problem.title+' 풀이'));
+        const chip=reviewChip(members[index].account+'/'+problem.site+'/'+problem.id,members[index].name,problem.title);
+        if(chip) td.append(chip);
+      }
       else td.textContent='–';
       row.append(td);
     }
@@ -644,6 +723,7 @@ async function refresh(){
     const response=await fetch('/api/status',{cache:'no-store'});
     if(!response.ok) throw new Error('sync');
     const status=await response.json();
+    await loadReviews();
     showProblem(status);
     showAttendance(status);
     showArchive(status.archive || [],status.members);
