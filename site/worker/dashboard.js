@@ -201,7 +201,6 @@ button.month-day[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
 .review-summary{margin:6px 0 4px;color:var(--ink)}
 .review-dialog h3{margin-top:14px;font-size:.9375rem}
 .review-dialog ul{margin:6px 0 0}
-.review-note{margin-top:16px;color:var(--muted);font-size:.8125rem}
 .archive-platform{padding:0 5px;border:1px solid var(--line-strong);border-radius:4px;color:var(--muted);font-size:.8125rem;white-space:nowrap}
 .levels{margin-bottom:28px}
 .levels-legend{display:flex;gap:12px;font-size:.8125rem;color:var(--muted)}
@@ -291,7 +290,6 @@ ${PATCH_DIALOG}
   <p id="review-summary" class="review-summary"></p>
   <div id="review-good-box"><h3>👍 잘한 점</h3><ul id="review-good"></ul></div>
   <div id="review-improve-box"><h3>🔧 개선하면 좋은 점</h3><ul id="review-improve"></ul></div>
-  <p class="review-note">Cloudflare 무료 AI가 자동으로 남긴 리뷰예요. 가끔 틀릴 수 있으니 참고만 해 주세요.</p>
   <div class="patch-actions"><form method="dialog"><button type="submit" class="action" autofocus>닫기</button></form></div>
 </dialog>
 <dialog id="settle-dialog" class="patch-dialog settle-dialog" aria-labelledby="settle-title">
