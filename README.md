@@ -23,7 +23,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <img src="./docs/ui/card-width.svg" width="1024" height="1" alt="">
 <h3>⚔ 주간 아레나</h3>
 <!-- arena:start -->
-<img src="./assets/attendance/arena.svg?v=c45d010738" width="300" alt="전민규 3 대 2 최동영">
+<img src="./assets/attendance/arena.svg?v=b83d950338" width="300" alt="전민규 3 대 3 최동영">
 <p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날도 +1점.</p>
 <details><summary>지난 우승 기록</summary>
 <ul>
@@ -42,7 +42,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <tr><td colspan="2" align="center"><a href="https://www.acmicpc.net/problem/4458" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-baekjoon.png" width="216" alt="백준에서 풀기"></a></td></tr>
 <tr>
 <td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%EB%B0%B1%EC%A4%80/Bronze/4458.%20%EC%B2%AB%E2%80%85%EA%B8%80%EC%9E%90%EB%A5%BC%E2%80%85%EB%8C%80%EB%AC%B8%EC%9E%90%EB%A1%9C/%EC%B2%AB%E2%80%85%EA%B8%80%EC%9E%90%EB%A5%BC%E2%80%85%EB%8C%80%EB%AC%B8%EC%9E%90%EB%A1%9C.java">어떻게 풀었을까?</a></td>
-<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br>○ 오늘 문제를 풀지 않았어요!</td>
+<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/4458.%20%EC%B2%AB%E2%80%85%EA%B8%80%EC%9E%90%EB%A5%BC%E2%80%85%EB%8C%80%EB%AC%B8%EC%9E%90%EB%A1%9C/%EC%B2%AB%E2%80%85%EA%B8%80%EC%9E%90%EB%A5%BC%E2%80%85%EB%8C%80%EB%AC%B8%EC%9E%90%EB%A1%9C.py">어떻게 풀었을까?</a></td>
 </tr>
 <tr><td colspan="2"><details><summary>힌트 보기</summary>
 <p>한 줄을 통째로 읽고 첫 문자만 바꾼 뒤 나머지는 그대로 붙여보세요.</p>
