@@ -133,7 +133,7 @@
 <circle cx="145" cy="344" r="9" fill="#89edb5"/><path d="M141 344l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <rect x="162" y="312" width="43" height="48" rx="6" fill="#172b40" stroke="#74e3e1"/>
 <text x="169" y="328" fill="#74e3e1" font-size="13" font-weight="760" text-anchor="start">31</text>
-<circle cx="174" cy="344" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>
+<circle cx="174" cy="344" r="9" fill="#c9acff"/><path d="M170 344l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <circle cx="193" cy="344" r="6" fill="none" stroke="#7d8da8" stroke-width="1.5"/>
 <circle cx="28" cy="381" r="9" fill="#74e3e1"/><path d="M24 381l3 3 5-6" stroke="#0d1425" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <text x="43" y="385" fill="#aebcd4" font-size="12" font-weight="400" text-anchor="start">출석</text>
