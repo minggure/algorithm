@@ -23,7 +23,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <img src="./docs/ui/card-width.svg" width="1024" height="1" alt="">
 <h3>⚔ 주간 아레나</h3>
 <!-- arena:start -->
-<img src="./assets/attendance/arena.svg?v=6f1476b629" width="300" alt="전민규 4 대 3 최동영">
+<img src="./assets/attendance/arena.svg?v=a5793d6866" width="300" alt="전민규 4 대 4 최동영">
 <p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날도 +1점.</p>
 <details><summary>지난 우승 기록</summary>
 <ul>
@@ -36,16 +36,16 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <!-- arena:end -->
 </td></tr>
 <tr><td colspan="2" align="center">
-<p><strong><a href="https://school.programmers.co.kr/learn/courses/30/lessons/120893">대문자와 소문자 ↗</a></strong></p>
-<p><strong>Lv.0</strong> · 프로그래머스 120893번 · 30/90일차</p>
+<p><strong><a href="https://www.acmicpc.net/problem/2902">KMP는 왜 KMP일까? ↗</a></strong></p>
+<p><strong>Bronze II</strong> · 백준 2902번 · 31/90일차</p>
 </td></tr>
-<tr><td colspan="2" align="center"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/120893" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-programmers.png" width="216" alt="프로그래머스에서 풀기"></a></td></tr>
+<tr><td colspan="2" align="center"><a href="https://www.acmicpc.net/problem/2902" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-baekjoon.png" width="216" alt="백준에서 풀기"></a></td></tr>
 <tr>
-<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/120893.%20%EB%8C%80%EB%AC%B8%EC%9E%90%EC%99%80%E2%80%85%EC%86%8C%EB%AC%B8%EC%9E%90/%EB%8C%80%EB%AC%B8%EC%9E%90%EC%99%80%E2%80%85%EC%86%8C%EB%AC%B8%EC%9E%90.java">어떻게 풀었을까?</a></td>
+<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br>○ 오늘 문제를 풀지 않았어요!</td>
 <td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br>○ 오늘 문제를 풀지 않았어요!</td>
 </tr>
 <tr><td colspan="2"><details><summary>힌트 보기</summary>
-<p>문자를 하나씩 검사하고, 각 문자의 대소문자를 바꿔 결과에 추가해보세요.</p>
+<p>맨 처음과 하이픈 바로 뒤에 나오는 문자를 모으면 돼요.</p>
 </details></td></tr>
 </table>
 
@@ -54,6 +54,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 
 | 일차 | 날짜 (KST) | 문제 | 전민규 | 최동영 |
 | --- | --- | --- | --- | --- |
+| 30 | 2026-12-31 | 프로그래머스 120893 · [대문자와 소문자](https://school.programmers.co.kr/learn/courses/30/lessons/120893) | ✅ [풀이 보기](./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/120893.%20%EB%8C%80%EB%AC%B8%EC%9E%90%EC%99%80%E2%80%85%EC%86%8C%EB%AC%B8%EC%9E%90/%EB%8C%80%EB%AC%B8%EC%9E%90%EC%99%80%E2%80%85%EC%86%8C%EB%AC%B8%EC%9E%90.java) | — |
 | 29 | 2026-12-30 | 백준 4458 · [첫 글자를 대문자로](https://www.acmicpc.net/problem/4458) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/4458.%20%EC%B2%AB%E2%80%85%EA%B8%80%EC%9E%90%EB%A5%BC%E2%80%85%EB%8C%80%EB%AC%B8%EC%9E%90%EB%A1%9C/%EC%B2%AB%E2%80%85%EA%B8%80%EC%9E%90%EB%A5%BC%E2%80%85%EB%8C%80%EB%AC%B8%EC%9E%90%EB%A1%9C.java) | ✅ [풀이 보기](./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/4458.%20%EC%B2%AB%E2%80%85%EA%B8%80%EC%9E%90%EB%A5%BC%E2%80%85%EB%8C%80%EB%AC%B8%EC%9E%90%EB%A1%9C/%EC%B2%AB%E2%80%85%EA%B8%80%EC%9E%90%EB%A5%BC%E2%80%85%EB%8C%80%EB%AC%B8%EC%9E%90%EB%A1%9C.py) |
 | 28 | 2026-12-29 | 프로그래머스 12943 · [콜라츠 추측](https://school.programmers.co.kr/learn/courses/30/lessons/12943) | ✅ [풀이 보기](./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/1/12943.%20%EC%BD%9C%EB%9D%BC%EC%B8%A0%E2%80%85%EC%B6%94%EC%B8%A1/%EC%BD%9C%EB%9D%BC%EC%B8%A0%E2%80%85%EC%B6%94%EC%B8%A1.java) | ✅ [풀이 보기](./ehdduddl/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/1/12943.%20%EC%BD%9C%EB%9D%BC%EC%B8%A0%E2%80%85%EC%B6%94%EC%B8%A1/%EC%BD%9C%EB%9D%BC%EC%B8%A0%E2%80%85%EC%B6%94%EC%B8%A1.py) |
 | 27 | 2026-12-28 | 백준 1978 · [소수 찾기](https://www.acmicpc.net/problem/1978) | ✅ [풀이 보기](./minggure/%EB%B0%B1%EC%A4%80/Bronze/1978.%20%EC%86%8C%EC%88%98%E2%80%85%EC%B0%BE%EA%B8%B0/%EC%86%8C%EC%88%98%E2%80%85%EC%B0%BE%EA%B8%B0.java) | ✅ [풀이 보기](./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/1978.%20%EC%86%8C%EC%88%98%E2%80%85%EC%B0%BE%EA%B8%B0/%EC%86%8C%EC%88%98%E2%80%85%EC%B0%BE%EA%B8%B0.py) |
