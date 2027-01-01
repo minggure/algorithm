@@ -23,7 +23,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <img src="./docs/ui/card-width.svg" width="1024" height="1" alt="">
 <h3>⚔ 주간 아레나</h3>
 <!-- arena:start -->
-<img src="./assets/attendance/arena.svg?v=a5793d6866" width="300" alt="전민규 4 대 4 최동영">
+<img src="./assets/attendance/arena.svg?v=3887110f83" width="300" alt="전민규 4 대 5 최동영">
 <p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날도 +1점.</p>
 <details><summary>지난 우승 기록</summary>
 <ul>
@@ -42,7 +42,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <tr><td colspan="2" align="center"><a href="https://www.acmicpc.net/problem/2902" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-baekjoon.png" width="216" alt="백준에서 풀기"></a></td></tr>
 <tr>
 <td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br>○ 오늘 문제를 풀지 않았어요!</td>
-<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br>○ 오늘 문제를 풀지 않았어요!</td>
+<td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./ehdduddl/%EB%B0%B1%EC%A4%80/Bronze/2902.%20KMP%EB%8A%94%E2%80%85%EC%99%9C%E2%80%85KMP%EC%9D%BC%EA%B9%8C%EF%BC%9F/KMP%EB%8A%94%E2%80%85%EC%99%9C%E2%80%85KMP%EC%9D%BC%EA%B9%8C%EF%BC%9F.py">어떻게 풀었을까?</a></td>
 </tr>
 <tr><td colspan="2"><details><summary>힌트 보기</summary>
 <p>맨 처음과 하이픈 바로 뒤에 나오는 문자를 모으면 돼요.</p>
