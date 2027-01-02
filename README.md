@@ -23,7 +23,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 <img src="./docs/ui/card-width.svg" width="1024" height="1" alt="">
 <h3>⚔ 주간 아레나</h3>
 <!-- arena:start -->
-<img src="./assets/attendance/arena.svg?v=8e05f53aa6" width="300" alt="전민규 5 대 5 최동영">
+<img src="./assets/attendance/arena.svg?v=7f18844472" width="300" alt="전민규 6 대 5 최동영">
 <p>한국시간 자정까지 오늘의 문제를 풀면 +1점, 미풀이면 −1점. 출석 패스를 쓴 날도 +1점.</p>
 <details><summary>지난 우승 기록</summary>
 <ul>
@@ -41,7 +41,7 @@ https://algorithm-study-live.algorithm-study-site.workers.dev/#archive
 </td></tr>
 <tr><td colspan="2" align="center"><a href="https://school.programmers.co.kr/learn/courses/30/lessons/181904" target="_blank" rel="noopener noreferrer"><img src="./docs/ui/solve-programmers.png" width="216" alt="프로그래머스에서 풀기"></a></td></tr>
 <tr>
-<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br>○ 오늘 문제를 풀지 않았어요!</td>
+<td width="50%" align="center" valign="top"><strong>🔴 전민규</strong> · Java<br><strong>✅ 오늘의 문제풀이 완료!</strong><br><a href="./minggure/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/0/181904.%20%EC%84%B8%EB%A1%9C%E2%80%85%EC%9D%BD%EA%B8%B0/%EC%84%B8%EB%A1%9C%E2%80%85%EC%9D%BD%EA%B8%B0.java">어떻게 풀었을까?</a></td>
 <td width="50%" align="center" valign="top"><strong>🔵 최동영</strong> · Python<br>○ 오늘 문제를 풀지 않았어요!</td>
 </tr>
 <tr><td colspan="2"><details><summary>힌트 보기</summary>
